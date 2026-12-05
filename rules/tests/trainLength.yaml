@@ -1,0 +1,35 @@
+# Freight train length without special permission (rinf-atlas#161): the results of rule trainLength (docs/qa/README.md, "Rule tests").
+# Tracks are Turtle about <urn:track> (prefixes era:, lclc: and xsd: are declared by the loader);
+# train values use the units and keys of the planner's Vehicle.values.
+rule: trainLength
+cases:
+  - expect: pass
+    why: both have a value and the constraint holds
+    track: |
+      <urn:track> era:maxPermittedTrainLength 740 .
+    train: {"trainLength": 600}
+  - expect: fail
+    why: both have a value and the constraint does not hold
+    track: |
+      <urn:track> era:maxPermittedTrainLength 740 .
+    train: {"trainLength": 800}
+  - expect: not_applicable
+    why: RINF requires the value on TEN-T freight lines only, so no value publishes no limit
+    track: |
+      <urn:track> a era:RunningTrack .
+    train: {"trainLength": 600}
+  - expect: not_checked
+    why: the train has no value
+    track: |
+      <urn:track> era:maxPermittedTrainLength 740 .
+    train: {}
+  - expect: not_applicable
+    why: a passenger train is not concerned by the freight limit
+    track: |
+      <urn:track> era:maxPermittedTrainLength 400 .
+    train: {"trainLength": 600, "service": ["http://w3id.org/rinf-routing/ns#PassengerService"]}
+  - expect: fail
+    why: a freight train longer than the limit needs a special permission
+    track: |
+      <urn:track> era:maxPermittedTrainLength 400 .
+    train: {"trainLength": 600, "service": ["http://w3id.org/rinf-routing/ns#FreightService"]}

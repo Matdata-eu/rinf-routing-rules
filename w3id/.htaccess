@@ -1,0 +1,45 @@
+# # /rinf-routing/
+#
+# Identifiers minted by RINF Routing, a planner for international rail
+# journeys on the EU Register of Infrastructure (RINF):
+#
+#   https://w3id.org/rinf-routing/ns#      the RINF Routing vocabulary
+#   https://w3id.org/rinf-routing/rules#   the vehicle compatibility rules
+#   https://w3id.org/rinf-routing/graph/   the named graphs it writes
+#
+# Source: https://github.com/Matdata-eu/rinf-routing-rules
+#
+# ## Contact
+# This space is administered by:
+#
+# Mathias Vanden Auweele
+# GitHub username: MathiasVDA
+
+RewriteEngine on
+
+# --- Vocabulary: /ns ------------------------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^ns$ https://matdata-eu.github.io/rinf-routing-rules/ns.ttl [R=303,L]
+RewriteRule ^ns\.ttl$ https://matdata-eu.github.io/rinf-routing-rules/ns.ttl [R=303,L]
+RewriteRule ^ns$ https://matdata-eu.github.io/rinf-routing-rules/ns.html [R=303,L]
+
+# --- Compatibility rules: /rules -----------------------------------------
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.ttl [R=303,L]
+RewriteRule ^rules\.ttl$ https://matdata-eu.github.io/rinf-routing-rules/rules.ttl [R=303,L]
+RewriteRule ^rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.html [R=303,L]
+
+# --- Named graphs: /graph/... --------------------------------------------
+# The rules graph holds rules.ttl. The others are internal to RINF Routing,
+# built from RINF; they lead to the overview page.
+
+RewriteCond %{HTTP_ACCEPT} text/turtle
+RewriteRule ^graph/rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.ttl [R=303,L]
+RewriteRule ^graph/rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.html [R=303,L]
+RewriteRule ^graph/ https://matdata-eu.github.io/rinf-routing-rules/ [R=303,L]
+
+# --- Everything else -----------------------------------------------------
+
+RewriteRule ^$ https://matdata-eu.github.io/rinf-routing-rules/ [R=302,L]

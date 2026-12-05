@@ -1,0 +1,45 @@
+# RINF Routing rules
+
+The vehicle compatibility rules that [RINF Routing](https://w3id.org/rinf-routing/) and
+[RINF Atlas](https://github.com/Matdata-eu/rinf-atlas) use to check a train against the EU
+Register of Infrastructure (RINF), and the vocabulary they are written in.
+
+| Path | What |
+|---|---|
+| [`rules/rules.ttl`](rules/rules.ttl) | The rules: one `compat:Rule` per characteristic, in TripleTrail's `compat:` vocabulary, with the `rr:` classification (category, derogable, scope, mitigations, messages). Namespace `http://w3id.org/rinf-routing/rules#`. |
+| [`rules/tests/`](rules/tests) | Per rule, a track and a train for each result: pass, fail, unknown, not checked. |
+| [`ontology/rr.ttl`](ontology/rr.ttl) | The RINF Routing vocabulary. Namespace `http://w3id.org/rinf-routing/ns#`. |
+| [`ontology/rr-shapes.ttl`](ontology/rr-shapes.ttl) | SHACL shapes: what every rule must carry. |
+| [`docs/rules.md`](docs/rules.md) | The authoring guide: outcome levels, every rule construct, the checklist for a change. |
+
+The terms resolve: `https://w3id.org/rinf-routing/ns#key` and `https://w3id.org/rinf-routing/rules#axleLoad`
+open their entry on this repository's GitHub Pages site, or the Turtle with `Accept: text/turtle`.
+
+## Using the rules
+
+Vendor a tag, never `main`. RINF Routing (`scripts/sync-rules.sh`) and RINF Atlas
+(`scripts/sync-rules.sh`) each copy a tagged version and check in CI that their copy matches the
+pin. The rules use only public sources: RINF, ERATV, the ERA vocabulary and published
+regulations. Nothing from paid standards.
+
+## Changing a rule
+
+Follow the checklist in [docs/rules.md](docs/rules.md#checklist-for-a-new-or-changed-rule), then
+run the checks:
+
+```sh
+pip install -r requirements.txt
+pytest -q                 # the rules conform to the shapes; every rule has its cases
+python scripts/site.py    # the Pages site, in _site/
+```
+
+Note the change in [CHANGELOG.md](CHANGELOG.md) and tag a release (`vX.Y.Z`: a new rule or a
+changed result is a minor version, a renamed key or a removed term a major one). The tag
+publishes the Pages site.
+
+## Licence
+
+The rules, the vocabulary, the shapes, the cases and the documentation are licensed under the
+[Creative Commons Attribution 4.0 International licence](LICENSE) (CC BY 4.0). Attribute as
+"RINF Routing rules, Matdata (https://github.com/Matdata-eu/rinf-routing-rules)". The scripts and
+tests may also be used under the same licence.
