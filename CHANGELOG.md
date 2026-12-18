@@ -6,6 +6,10 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Changed
+- `wheelSetGauge`: 1520 mm and 1524 mm wheelsets fit each other's track (`rr:alsoFits`), with
+  test cases for both directions (Matdata-eu/viaferra#697).
+
 ## [1.0.0] - 2026-12-06
 
 ### Added
