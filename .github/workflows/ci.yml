@@ -24,3 +24,5 @@ jobs:
         run: pytest -q
       - name: The Pages site builds
         run: python scripts/site.py _site
+      - name: The rules explorer builds and its examples give the expected results
+        run: python scripts/explorer.py dist
