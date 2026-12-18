@@ -186,7 +186,8 @@
       box.appendChild(h('p', { cls: 'muted', text: 'Click a track on the map to see each rule\u2019s finding for it.' }));
       box.appendChild(h('div', { cls: 'tech' }, h('div', { cls: 'tech-grid' },
         code('Train profile', 'what the planner writes for this train', c.profile),
-        code('SHACL shapes', 'the rules compiled for this train', c.shapes))));
+        code('SHACL shapes', 'compiled by TripleTrail for this train', c.shapes),
+        code('How the shapes were made', 'SPARQL to TripleTrail, once per rule', D.compileQuery, true))));
       return;
     }
     var t = c.tracks[seg.id];
@@ -195,8 +196,9 @@
     box.appendChild(h('div', { cls: 'tech' }, h('div', { cls: 'tech-grid' },
       code('Track', 'RINF data, made up', seg.turtle),
       code('Train profile', 'what the planner writes for this train', c.profile),
-      code('SHACL shapes', 'the rules compiled for this train, one node shape each', c.shapes, true),
-      code('SHACL report', 'pySHACL on the five tracks', c.report, true))));
+      code('SHACL shapes', 'compiled by TripleTrail for this train, one node shape per rule', c.shapes, true),
+      code('SHACL report', 'TripleTrail\u2019s validator on the five tracks', c.report, true),
+      code('How the shapes were made', 'SPARQL to TripleTrail, once per rule', D.compileQuery, true))));
   }
 
   function findingsList(findings) {
@@ -253,8 +255,8 @@
       code('The rule', 'rules.ttl', rule.turtle, true),
       code('Track', 'RINF data, made up', col.turtle),
       code('Train profile', 'what the planner writes', row.profile),
-      code('SHACL shape', 'compiled for this train', row.shapes, true),
-      code('SHACL report', 'pySHACL on every track of the table', row.report, true))));
+      code('SHACL shape', 'compiled by TripleTrail for this train', row.shapes, true),
+      code('SHACL report', 'TripleTrail\u2019s validator on every track of the table', row.report, true))));
   }
   renderMatrix();
 

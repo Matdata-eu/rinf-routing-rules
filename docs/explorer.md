@@ -22,15 +22,17 @@ python scripts/explorer.py dist      # then open dist/index.html
   `scripts/explorer.py` (`SEGMENTS`, `CHOICES`, `MATRICES`). For each train the script writes the
   train profile the planner writes (`engine/stopgap/profiles.py`: nothing for a rule whose
   `compat:noneValue` or `rr:notApplicableWhen` the train has; `rr:alsoFits` values added),
-  compiles each rule into SHACL the way TripleTrail does (`tripletrail-shacl` `compat.rs`:
-  `sh:hasValue` with an `sh:or` so a missing value passes, ranges as `sh:minInclusive` and so on),
-  runs pySHACL on the tracks, and turns the report into results and levels. The explorer gives
-  each rule its own node shape so the report names the rule; TripleTrail puts them in one.
+  has TripleTrail compile each rule for that train (the `tripletrail` Python package in process,
+  `rail:compatibilityShapes`, the shapes its route filter uses), validates the tracks with
+  TripleTrail's SHACL validator, and turns the report into results and levels. Each rule is
+  compiled on its own (`pgr:shape <urn:shape:key>`) so the report names the rule; a route filter
+  compiles them into one shape.
 - The build stops when a result differs from `EXPECT` in the script, so a rule change that
   changes an example is noticed in CI rather than on the site.
 
-The examples compile only `sh:hasValue`, `sh:in` and the range constraints. Rules with options,
-records, ranks or braking distances are shown in the catalogue with their cases, not compiled.
+The train profile (what the planner writes for a train) is written by the script for the rules
+the examples use: power supply, track gauge, gauging profile and train length. Other rules are
+shown in the catalogue with their cases.
 
 ## Hosting: Cloudflare Pages
 
@@ -44,7 +46,7 @@ in GitHub). Set up once in the Cloudflare dashboard:
    `dist`.
 4. Environment variable `PYTHON_VERSION` = `3.12` (production and preview).
 5. Save and deploy. Every other branch and pull request gets a preview URL.
-6. **Custom domains**: add the domain (proposed `rules.viaferra.eu`); Cloudflare adds the DNS
+6. **Custom domains**: `rules.viaferra.eu`; Cloudflare adds the DNS
    record when the zone is on the same account.
 7. Optional: **Metrics → Web Analytics** on the project (cookieless, as on viaferra.eu).
 

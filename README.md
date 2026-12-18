@@ -1,8 +1,18 @@
 # RINF Routing rules
 
-The vehicle compatibility rules that [RINF Routing](https://w3id.org/rinf-routing/) and
+The vehicle compatibility rules that [ViaFerra](https://viaferra.eu) (formerly RINF Routing) and
 [RINF Atlas](https://github.com/Matdata-eu/rinf-atlas) use to check a train against the EU
 Register of Infrastructure (RINF), and the vocabulary they are written in.
+
+**See them at work: [rules.viaferra.eu](https://rules.viaferra.eu)**, the rules explorer. Build a
+train and see which made-up tracks it can use and why, compare diesel and electric trains on
+electrified and non-electrified lines, and browse every rule with its examples. Switch to SHACL
+mode to see the shapes [TripleTrail](https://tripletrail.eu) compiles each rule to for a train,
+and its validation report.
+
+To plan real journeys with these rules on the whole EU network, with alternatives, handovers,
+drivers and exceptional transport, use **[ViaFerra](https://viaferra.eu)**
+([try it free](https://app.viaferra.eu)).
 
 | Path | What |
 |---|---|
@@ -11,7 +21,7 @@ Register of Infrastructure (RINF), and the vocabulary they are written in.
 | [`ontology/rr.ttl`](ontology/rr.ttl) | The RINF Routing vocabulary. Namespace `http://w3id.org/rinf-routing/ns#`. |
 | [`ontology/rr-shapes.ttl`](ontology/rr-shapes.ttl) | SHACL shapes: what every rule must carry. |
 | [`docs/rules.md`](docs/rules.md) | The authoring guide: outcome levels, every rule construct, the checklist for a change. |
-| [`explorer/`](explorer), [`docs/explorer.md`](docs/explorer.md) | The rules explorer on Cloudflare Pages: the rules in plain words, with examples checked in SHACL. |
+| [`explorer/`](explorer), [`docs/explorer.md`](docs/explorer.md) | The rules explorer at [rules.viaferra.eu](https://rules.viaferra.eu) (Cloudflare Pages): the rules in plain words, with examples checked by TripleTrail. |
 
 The terms resolve: `https://w3id.org/rinf-routing/ns#key` and `https://w3id.org/rinf-routing/rules#axleLoad`
 open their entry on this repository's GitHub Pages site, or the Turtle with `Accept: text/turtle`.
@@ -34,7 +44,7 @@ run the checks:
 pip install -r requirements.txt
 pytest -q                 # the rules conform to the shapes; every rule has its cases
 python scripts/site.py    # the GitHub Pages site (w3id targets), in _site/
-python scripts/explorer.py # the rules explorer (Cloudflare Pages), in dist/
+python scripts/explorer.py # the rules explorer (rules.viaferra.eu), in dist/
 ```
 
 Note the change in [CHANGELOG.md](CHANGELOG.md) and tag a release (`vX.Y.Z`: a new rule or a

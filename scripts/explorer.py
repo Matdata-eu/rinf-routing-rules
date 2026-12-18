@@ -3,11 +3,12 @@ first in plain words (a train, a few tracks, a result), then as the SHACL that c
 
     python scripts/explorer.py dist
 
-Everything shown is read from rules/rules.ttl, ontology/rr.ttl and rules/tests/. The SHACL in
-the examples is compiled here the way TripleTrail compiles a compat:Rule for one train (see
-tripletrail's docs/routing.md, "compat:"), and every example result is the outcome of running
-that SHACL with pySHACL on the example tracks: the plain result and the technical one cannot
-drift apart. The build fails when a result differs from what the example expects.
+Everything shown is read from rules/rules.ttl, ontology/rr.ttl and rules/tests/. The examples
+run on TripleTrail itself (the `tripletrail` Python package, in process): it compiles each rule
+for the example train into SHACL (rail:compatibilityShapes, as its route filter does) and
+validates the example tracks against those shapes, and every result on the page comes from that
+report, so the plain result and the technical one cannot drift apart. The build fails when a
+result differs from what the example expects.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from pyshacl import validate
+import tripletrail as tt
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import RDF, RDFS, SH
@@ -229,57 +230,6 @@ def rule_by_key(key: str):
     return next(r for r in RULES.subjects(RDF.type, COMPAT.Rule) if text(RULES, r, RR.key) == key)
 
 
-def shape_ttl(key: str, values: list, targets: list[str]) -> str:
-    """One rule compiled for one train, as TripleTrail compiles it (tripletrail-shacl compat.rs),
-    in its own node shape so the report names the rule."""
-    r = rule_by_key(key)
-    path, _ = path_ttl(r)
-    kind = RULES.value(r, COMPAT.constraint)
-    lbl = text(RULES, r, RDFS.label)
-    head = (
-        f"<urn:shape:{key}> a sh:NodeShape ;\n"
-        f"    rdfs:seeAlso rule:{key} ;\n"
-        f"    sh:targetNode {', '.join(targets)} ;\n"
-    )
-    shown = ", ".join(label(v) for v in values)
-    if kind == SH.hasValue:
-        if len(values) == 1:
-            has = f"sh:hasValue {term_ttl(values[0])}"
-        else:
-            has = (
-                "sh:qualifiedValueShape [ sh:in ( "
-                + " ".join(term_ttl(v) for v in values)
-                + " ) ] ; sh:qualifiedMinCount 1"
-            )
-        need = shown if len(values) == 1 else f"one of {shown}"
-        return (
-            head
-            + f'    sh:message "{lbl}: the train needs {need}" ;\n'
-            + "    # a track without a value passes the filter; the report calls it unknown\n"
-            + f"    sh:or ( [ sh:path {path} ; sh:maxCount 0 ]\n"
-            + f"            [ sh:path {path} ; {has} ] ) .\n"
-        )
-    if kind in (SH.minInclusive, SH.maxInclusive, SH.minExclusive, SH.maxExclusive):
-        nums = [int(v) for v in values]
-        bound = max(nums) if kind in (SH.minInclusive, SH.minExclusive) else min(nums)
-        words = {SH.minInclusive: "at least", SH.minExclusive: "more than",
-                 SH.maxInclusive: "at most", SH.maxExclusive: "less than"}[kind]
-        return (
-            head
-            + f"    sh:property <urn:shape:{key}:track> .\n"
-            + f"<urn:shape:{key}:track> sh:path {path} ; {qname(kind)} {bound} ;\n"
-            + f'    sh:message "{lbl}: the track must allow {words} {bound}" .\n'
-        )
-    if kind == SH.in_:
-        return (
-            head
-            + f"    sh:property <urn:shape:{key}:track> .\n"
-            + f"<urn:shape:{key}:track> sh:path {path} ; sh:in ( {' '.join(term_ttl(v) for v in values)} ) ;\n"
-            + f'    sh:message "{lbl}: every track value is one of {shown}" .\n'
-        )
-    raise ValueError(f"{key}: the explorer compiles hasValue, in and ranges only")
-
-
 def has_value(track_ttl: str, track: str, key: str) -> bool:
     g = Graph().parse(data=PREFIX_TTL + track_ttl, format="turtle")
     _, preds = path_ttl(rule_by_key(key))
@@ -308,20 +258,66 @@ def report_ttl(results: Graph) -> str:
         out.add((rep, SH.conforms, results.value(rep, SH.conforms)))
         for res in results.objects(rep, SH.result):
             out.add((rep, SH.result, res))
-            for p in (SH.focusNode, SH.sourceShape, SH.resultMessage, SH.sourceConstraintComponent, SH.resultSeverity):
+            for p in (SH.focusNode, SH.resultPath, SH.value, SH.sourceShape, SH.resultMessage, SH.sourceConstraintComponent):
                 v = results.value(res, p)
-                if v is not None:
+                if v is not None and not (p == SH.sourceShape and isinstance(v, BNode)):
                     out.add((res, p, v))
     ttl = out.serialize(format="turtle")
     return "\n".join(line for line in ttl.splitlines() if not line.startswith("@prefix")).strip()
 
 
+COMPILE = """PREFIX pgr: <http://w3id.org/tripletrail/pgr#>
+PREFIX rail: <http://w3id.org/tripletrail/rail#>
+INSERT { GRAPH <urn:shapes> { ?s ?p ?o } } WHERE {
+  SERVICE <http://w3id.org/tripletrail/pgr> {
+    [] pgr:function rail:compatibilityShapes ;
+       pgr:vehicle <urn:train> ;
+       pgr:rules <urn:rules:KEY> ;
+       pgr:shape <urn:shape:KEY> ;
+       pgr:subject ?s ; pgr:predicate ?p ; pgr:object ?o .
+  }
+}"""
+
+
+def rule_graph(key: str) -> str:
+    """One rule with its blank nodes (paths, options), as N-Triples, for its own rules graph."""
+    g = RULES.cbd(rule_by_key(key))
+    return g.serialize(format="nt")
+
+
+def pretty(nt: str) -> str:
+    """Shapes as readable Turtle: named shapes first, blank nodes and lists nested."""
+    g = Graph().parse(data=nt, format="nt")
+
+    def obj(o, ind: str) -> str:
+        if isinstance(o, BNode):
+            if (o, RDF.first, None) in g:
+                items = list(Collection(g, o))
+                inner = ind + "    "
+                return "(\n" + "\n".join(inner + obj(i, inner) for i in items) + "\n" + ind + ")"
+            return "[\n" + props(o, ind + "    ") + "\n" + ind + "]"
+        return term_ttl(o)
+
+    def props(sub, ind: str) -> str:
+        order = {RDF.type: 0, RDFS.seeAlso: 1, SH.targetNode: 9}
+        preds = sorted(set(g.predicates(sub)), key=lambda p: (order.get(p, 5), str(p)))
+        lines = []
+        for p in preds:
+            objs = sorted(g.objects(sub, p), key=str)
+            name = "a" if p == RDF.type else qname(p)
+            lines.append(ind + name + " " + ", ".join(obj(o, ind) for o in objs))
+        return " ;\n".join(lines)
+
+    named = sorted({s_ for s_ in g.subjects() if isinstance(s_, URIRef)}, key=str)
+    return "\n\n".join(f"<{s_}>\n" + props(s_, "    ") + " ." for s_ in named)
+
+
 def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str, str]) -> dict:
-    """Check one train against tracks for the rules `keys`: the train profile, the compiled
-    shapes, the SHACL report, and per track and rule the result and its sentence."""
+    """Check one train against tracks for the rules `keys` with TripleTrail: the train profile,
+    the shapes TripleTrail compiles each rule to for the train (rail:compatibilityShapes), its
+    SHACL report on the tracks, and per track and rule the result and its sentence."""
     data = "\n".join(tracks.values())
-    shapes, stmts, notes, skipped = [], [], [], {}
-    targets = [f"<{t}>" for t in tracks]
+    stmts, notes, skipped, compiled = [], [], {}, []
     for key in keys:
         r = rule_by_key(key)
         values, result, reason = profile_values(key, train)
@@ -330,7 +326,7 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
             skipped[key] = (result, reason)
             notes.append(f"# {key}: nothing written. {reason}")
             continue
-        shapes.append(shape_ttl(key, values, targets))
+        compiled.append(key)
         own = train.get(key) or []
         note = f"  # {', '.join(label(v) for v in own)}, and what it fits (rr:alsoFits)" if len(values) > len(own) else ""
         stmts.append((f"{vpath} {', '.join(term_ttl(v) for v in values)}", note))
@@ -338,14 +334,32 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
     for i, (stmt, note) in enumerate(stmts):
         body.append(f"    {stmt}{' .' if i == len(stmts) - 1 else ' ;'}{note}")
     profile_ttl = "\n".join(body + notes)
-    shapes_ttl = "\n".join(shapes)
-    data_g = Graph().parse(data=PREFIX_TTL + data, format="turtle")
-    shapes_g = Graph().parse(data=PREFIX_TTL + (shapes_ttl or "<urn:shape:none> a sh:NodeShape ."), format="turtle")
-    _, results, _ = validate(data_g, shacl_graph=shapes_g, inference="none")
-    failing = {
-        (str(results.value(res, SH.focusNode)), str(results.value(res, SH.sourceShape)).split(":track")[0])
-        for res in results.subjects(RDF.type, SH.ValidationResult)
-    }
+
+    e = tt.Engine()
+    e.load(PREFIX_TTL + data, "text/turtle", to_graph=tt.NamedNode("urn:tracks"))
+    e.load(PREFIX_TTL + profile_ttl, "text/turtle")
+    for key in compiled:
+        e.load(rule_graph(key), "application/n-triples", to_graph=tt.NamedNode(f"urn:rules:{key}"))
+        e.update(COMPILE.replace("KEY", key))
+        targets = " ".join(f"<urn:shape:{key}> <{SH.targetNode}> <{t}> ." for t in tracks)
+        e.update(f"INSERT DATA {{ GRAPH <urn:shapes> {{ {targets} }} }}")
+    shapes_nt = e.dump(format=tt.RdfFormat.N_TRIPLES, from_graph=tt.NamedNode("urn:shapes")).decode() if compiled else ""
+    failing = set()
+    report_g = Graph()
+    if compiled:
+        report = e.validate(tt.NamedNode("urn:shapes"), data_graph=tt.NamedNode("urn:tracks"))
+        report_g.parse(data=report.serialize(format=tt.RdfFormat.TURTLE).decode(), format="turtle")
+        see_also = tt.NamedNode(str(RDFS.seeAlso))
+        for res in report.results:
+            shape = res["source_shape"]
+            if isinstance(shape, tt.NamedNode) and shape.value.startswith("urn:shape:"):
+                key = shape.value[len("urn:shape:") :]
+            else:  # a property shape: TripleTrail names its rule with rdfs:seeAlso
+                rules = e.objects(shape, see_also, tt.NamedNode("urn:shapes"))
+                key = text(RULES, URIRef(rules[0].value), RR.key) if rules else None
+            failing.add((res["focus_node"].value, key))
+    else:
+        report_g.parse(data="@prefix sh: <http://www.w3.org/ns/shacl#> . [] a sh:ValidationReport ; sh:conforms true .", format="turtle")
     per_track = {}
     for t, ttl in tracks.items():
         findings = []
@@ -353,7 +367,7 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
             r = rule_by_key(key)
             if key in skipped:
                 result, why = skipped[key]
-            elif (t, f"urn:shape:{key}") in failing:
+            elif (t, key) in failing:
                 result, why = "fail", ""
             elif not has_value(ttl, t, key):
                 missing_na = RULES.value(r, RR.whenMissing) == RR.NotApplicable
@@ -386,8 +400,8 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
         per_track[t] = {"level": max(f["level"] for f in findings), "findings": findings}
     return {
         "profile": profile_ttl,
-        "shapes": shapes_ttl or "# no shape: no rule concerns this train",
-        "report": report_ttl(results),
+        "shapes": pretty(shapes_nt) if compiled else "# no shape: no rule concerns this train",
+        "report": report_ttl(report_g),
         "tracks": per_track,
     }
 
@@ -643,6 +657,7 @@ def main(out: Path) -> None:
         "demo": demo,
         "matrices": mats,
         "rules": catalogue(),
+        "compileQuery": COMPILE.replace("KEY", "energySupplySystem"),
         "version": text(VOCAB, URIRef("http://w3id.org/rinf-routing/ns"), URIRef("http://www.w3.org/2002/07/owl#versionInfo")),
     }
     (out / "data.js").write_text("window.RULES_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
