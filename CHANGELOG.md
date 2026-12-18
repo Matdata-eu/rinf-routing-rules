@@ -7,9 +7,11 @@ Atlas vendor a tag.
 ## Unreleased
 
 ### Added
-- The rules explorer (`explorer/`, `scripts/explorer.py`, docs/explorer.md): a static site for
-  Cloudflare Pages that shows the rules in plain words, with a train builder, one-rule tables and
-  every rule's cases, and in SHACL mode the compiled shapes and the pySHACL report for each example.
+- The rules explorer at https://rules.viaferra.eu (`explorer/`, `scripts/explorer.py`,
+  docs/explorer.md): a static site on Cloudflare Pages that shows the rules in plain words, with
+  a train builder, one-rule tables and every rule's cases, and in SHACL mode the shapes
+  TripleTrail compiles each rule to for the example train and its SHACL report. The examples run
+  on TripleTrail (the `tripletrail` Python package) at build time.
 
 ### Changed
 - `wheelSetGauge`: 1520 mm and 1524 mm wheelsets fit each other's track (`rr:alsoFits`), with

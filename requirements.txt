@@ -2,3 +2,4 @@ rdflib>=7.1
 pyshacl>=0.30
 pytest>=8
 pyyaml>=6
+tripletrail>=0.4.1
