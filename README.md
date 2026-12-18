@@ -20,7 +20,9 @@ open their entry on this repository's GitHub Pages site, or the Turtle with `Acc
 Vendor a tag, never `main`. RINF Routing (`scripts/sync-rules.sh`) and RINF Atlas
 (`scripts/sync-rules.sh`) each copy a tagged version and check in CI that their copy matches the
 pin. The rules use only public sources: RINF, ERATV, the ERA vocabulary and published
-regulations. Nothing from paid standards.
+regulations. Nothing from paid standards, with one exception: some `gaugingProfile` fit
+relations (which profile fits inside which) were derived from EN 15273-1. They record only the
+relation, no dimensions or text from the standard.
 
 ## Changing a rule
 
