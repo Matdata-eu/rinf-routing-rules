@@ -11,6 +11,7 @@ Register of Infrastructure (RINF), and the vocabulary they are written in.
 | [`ontology/rr.ttl`](ontology/rr.ttl) | The RINF Routing vocabulary. Namespace `http://w3id.org/rinf-routing/ns#`. |
 | [`ontology/rr-shapes.ttl`](ontology/rr-shapes.ttl) | SHACL shapes: what every rule must carry. |
 | [`docs/rules.md`](docs/rules.md) | The authoring guide: outcome levels, every rule construct, the checklist for a change. |
+| [`explorer/`](explorer), [`docs/explorer.md`](docs/explorer.md) | The rules explorer on Cloudflare Pages: the rules in plain words, with examples checked in SHACL. |
 
 The terms resolve: `https://w3id.org/rinf-routing/ns#key` and `https://w3id.org/rinf-routing/rules#axleLoad`
 open their entry on this repository's GitHub Pages site, or the Turtle with `Accept: text/turtle`.
@@ -32,7 +33,8 @@ run the checks:
 ```sh
 pip install -r requirements.txt
 pytest -q                 # the rules conform to the shapes; every rule has its cases
-python scripts/site.py    # the Pages site, in _site/
+python scripts/site.py    # the GitHub Pages site (w3id targets), in _site/
+python scripts/explorer.py # the rules explorer (Cloudflare Pages), in dist/
 ```
 
 Note the change in [CHANGELOG.md](CHANGELOG.md) and tag a release (`vX.Y.Z`: a new rule or a

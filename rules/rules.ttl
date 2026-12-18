@@ -53,6 +53,13 @@ rule:wheelSetGauge a compat:Rule ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:OtherRoute, rr:Transloading ;
+    # 1520 and 1524 mm run on each other's track: Finnish stock ran to Russia, and Estonia
+    # publishes 1524 mm where Baltic 1520 mm stock runs every day (Mathias, viaferra#697).
+    rr:alsoFits
+        [ rr:value <http://data.europa.eu/949/concepts/nominal-track-gauges/40> ;   # "1520"
+          rr:fits <http://data.europa.eu/949/concepts/nominal-track-gauges/50> ] ,  # "1524"
+        [ rr:value <http://data.europa.eu/949/concepts/nominal-track-gauges/50> ;   # "1524"
+          rr:fits <http://data.europa.eu/949/concepts/nominal-track-gauges/40> ] ;  # "1520"
     sh:message "The track gauge is {edge} and the train runs on {vehicle}."@en ;
     rr:messageWhenMissing "RINF has no track gauge for this track."@en .
 
