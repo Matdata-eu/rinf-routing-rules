@@ -76,18 +76,70 @@ rule:gaugingProfile a compat:Rule ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:OtherRoute, rr:ExceptionalTransport, rr:Transloading ;
-    # A vehicle built to a profile also fits the larger ones: G1 ⊂ GA ⊂ GB ⊂ GC (architect, #229).
-    # Public source: the reference heights in https://en.wikipedia.org/wiki/Loading_gauge
-    # (G1 4.28 m, GA 4.32 m, GC 4.65 m static). ERA's gaugings scheme states no containment itself.
-    # G2, GB1/GB2 and the national profiles match only themselves: no free source states what
-    # they contain or fit in (architect, rinf-atlas#166).
+    # A vehicle built to a profile also fits the profiles listed after it (direct steps; the
+    # planner takes the closure). Only fit relations, no dimensions (Matdata-eu/viaferra#696).
+    # - G1 ⊂ GA ⊂ GB ⊂ GC: architect, #229.
+    # - SEa takes G1, G2, GA, GB and NO1, SEc takes GC: Trafikverket, Järnvägsnätsbeskrivning
+    #   2025, 2.3.4.
+    # - EBV1-4 are the Swiss profiles (AB-EBV Art. 18/47, O1-O4): G1 runs everywhere, GB fits O2,
+    #   GC fits O4 (EU-CH Inland Transport Committee Decision 1/2024, CH-TSI INF-001); O3 encloses
+    #   O2 (AB-EBV sheets 8 N and 9 N). GA on O1 only with restrictions: not mapped.
+    # - BE1-3, FR-3.3, DE1-3, NL1-2, Z-GČD, GB ⊂ GB1 ⊂ GB2 ⊂ GC ⊂ GEC14, G2 ⊂ GC, and the
+    #   1668 mm families PTb ⊂ PTb+ ⊂ PTc and GHE16 ⊂ GEA16 ⊂ GEB16 ⊂ GEC16: EN 15273-1:2013
+    #   Annex C and Table E.1, by comparing reference profiles where the standard states no
+    #   relation (Mathias, 2026-12-18). Not mapped: GA on FR-3.3 and GC on NL2 (a few mm short),
+    #   lower-part profiles (GI*, GEI*), and profiles outside EN 15273 (BE4, UK, IRL, GCZ3, ZOV 7,
+    #   EBV2/3_reduziert, AF*/AI*, metre gauge, tram-train).
     rr:alsoFits
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/40> ;   # "G1"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/10> ] ,  # "GA"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/10> ,    # "GA"
+                  <http://data.europa.eu/949/concepts/gaugings/431> ,   # "EBV1"
+                  <http://data.europa.eu/949/concepts/gaugings/120> ,   # "FR-3.3"
+                  <http://data.europa.eu/949/concepts/gaugings/190> ] , # "DE1"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/10> ;   # "GA"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/20> ] ,  # "GB"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/20> ,    # "GB"
+                  <http://data.europa.eu/949/concepts/gaugings/60> ,    # "G2"
+                  <http://data.europa.eu/949/concepts/gaugings/90> ] ,  # "BE1"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/20> ;   # "GB"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ] ;  # "GC"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ,    # "GC"
+                  <http://data.europa.eu/949/concepts/gaugings/100> ,   # "BE2"
+                  <http://data.europa.eu/949/concepts/gaugings/110> ,   # "BE3"
+                  <http://data.europa.eu/949/concepts/gaugings/50> ,    # "DE3"
+                  <http://data.europa.eu/949/concepts/gaugings/170> ,   # "SEa"
+                  <http://data.europa.eu/949/concepts/gaugings/432> ,   # "EBV2"
+                  <http://data.europa.eu/949/concepts/gaugings/429> ,   # "EBV3"
+                  <http://data.europa.eu/949/concepts/gaugings/70> ] ,  # "GB1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/70> ;   # "GB1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/80> ] ,  # "GB2"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/80> ;   # "GB2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ] ,  # "GC"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/60> ;   # "G2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ,    # "GC"
+                  <http://data.europa.eu/949/concepts/gaugings/110> ,   # "BE3"
+                  <http://data.europa.eu/949/concepts/gaugings/200> ,   # "DE2"
+                  <http://data.europa.eu/949/concepts/gaugings/50> ,    # "DE3"
+                  <http://data.europa.eu/949/concepts/gaugings/400> ,   # "NL1"
+                  <http://data.europa.eu/949/concepts/gaugings/410> ,   # "NL2"
+                  <http://data.europa.eu/949/concepts/gaugings/170> ,   # "SEa"
+                  <http://data.europa.eu/949/concepts/gaugings/210> ,   # "Z-GČD"
+                  <http://data.europa.eu/949/concepts/gaugings/420> ] , # "GČD"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/30> ;   # "GC"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/180> ,   # "SEc"
+                  <http://data.europa.eu/949/concepts/gaugings/430> ,   # "EBV4"
+                  <http://data.europa.eu/949/concepts/gaugings/540> ] , # "GEC14"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/n01> ;  # "NO1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/170> ] ,       # "SEa"
+        # 1668 mm families: Portugal and Spain
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/130> ;  # "PTb"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/140> ] , # "PTb+"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/140> ;  # "PTb+"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/150> ] , # "PTc"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/270> ;  # "GHE16"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/280> ] , # "GEA16"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/280> ;  # "GEA16"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/290> ] , # "GEB16"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/290> ;  # "GEB16"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/300> ] ; # "GEC16"
     # points that need a specific gauging check: a fitting profile is not
     # enough there (rr:checkPath, rinf-atlas#162)
     rr:checkPath era:gaugingCheckLocation, era:gaugingTransversalDocument ;
