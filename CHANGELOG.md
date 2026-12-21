@@ -15,6 +15,7 @@ Atlas vendor a tag.
   a train builder, one-rule tables and every rule's cases, and in SHACL mode the shapes
   TripleTrail compiles each rule to for the example train and its SHACL report. The examples run
   on TripleTrail (the `tripletrail` Python package) at build time.
+- The rules explorer has a canonical address, `robots.txt`, a sitemap and a real 404 page.
 
 ### Changed
 - An `rr:impliedValue` applies only where RINF states nothing about the parameter the rule reads:
