@@ -23,3 +23,8 @@ cases:
     track: |
       <urn:track> era:wheelSetGauge <http://data.europa.eu/949/concepts/nominal-track-gauges/30> .
     train: {}
+  - expect: unknown
+    why: a track that states its gauge does not apply, a placeholder or an "auf Anfrage" track (rr:whenNotApplicable, viaferra#698)
+    track: |
+      <urn:track> era:notApplicable era:wheelSetGauge .
+    train: {"wheelSetGauge": ["http://data.europa.eu/949/concepts/nominal-track-gauges/30"]}

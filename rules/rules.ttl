@@ -50,6 +50,10 @@ rule:wheelSetGauge a compat:Rule ;
     compat:vehiclePath era:wheelSetGauge ;
     compat:edgePath era:wheelSetGauge ;
     compat:constraint sh:hasValue ;
+    # Every running track has a gauge: RINF states it not applicable on placeholder tracks (NL,
+    # IT, FI, LV) and on Germany's 19,225 "auf Anfrage" tracks, which say nothing else either.
+    # Unknown, not a pass (architect, viaferra#698).
+    rr:whenNotApplicable rr:Unknown ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:OtherRoute, rr:Transloading ;
@@ -253,13 +257,17 @@ rule:energySupplySystem a compat:Rule ;
         rr:when <http://data.europa.eu/949/concepts/contact-line-systems/40> ;
         rr:value <http://data.europa.eu/949/concepts/contact-line-systems/40> ;
     ] ;
-    # or says the energy supply system or the contact line does not apply to the track, or the
-    # contact line says its type does not apply (rinf-atlas#155; PROD 2026-12-05: 8,032 tracks,
-    # mostly 0054, and 1,109 contact lines). A contact line type other than "not electrified"
-    # without a voltage, or era:notYetAvailable, stays unknown.
+    # or says the energy supply system or the contact line does not apply to the track
+    # (rinf-atlas#155; PROD 2026-12-05: 8,032 tracks, mostly 0054). A contact line type other
+    # than "not electrified" without a voltage stays unknown. What the contact line itself states
+    # about its energy supply system beats an implied value: era:notYetAvailable is unknown
+    # (1,619 MAV contact lines of type /40 in electrified stations, viaferra#698).
     rr:impliedValue [ rr:path era:notApplicable ; rr:when era:energySupplySystem ; rr:value cls:40 ] ,
-        [ rr:path era:notApplicable ; rr:when era:contactLineSystem ; rr:value cls:40 ] ,
-        [ rr:path ( era:contactLineSystem era:notApplicable ) ; rr:when era:contactLineSystemType ; rr:value cls:40 ] ;
+        [ rr:path era:notApplicable ; rr:when era:contactLineSystem ; rr:value cls:40 ] ;
+    # A contact line that states its energy supply system does not apply is unknown, not "not
+    # electrified": on PROD (2026-12-21) RINF says so only on placeholder tracks that deny every
+    # parameter, the gauge too (435 NL, 412 IT, 241 FI, 2 LV; architect, viaferra#698).
+    rr:whenNotApplicable rr:Unknown ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:RaisedPantographs ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;

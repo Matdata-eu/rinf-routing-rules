@@ -68,10 +68,20 @@ cases:
     track: |
       <urn:track> era:notApplicable era:contactLineSystem .
     train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
-  - expect: fail
-    why: an electric-only train where the contact line says its type does not apply
+  - expect: unknown
+    why: a placeholder track whose contact line says its type and energy supply system do not apply, as ProRail, RFI and FTIA publish them (rr:whenNotApplicable, viaferra#698)
+    track: |
+      <urn:track> era:notApplicable era:wheelSetGauge, era:maximumPermittedSpeed ; era:contactLineSystem <urn:cls> . <urn:cls> era:notApplicable era:contactLineSystemType, era:energySupplySystem .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
+  - expect: unknown
+    why: the contact line says only that its type does not apply, which is not "not electrified" (viaferra#698)
     track: |
       <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:notApplicable era:contactLineSystemType .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
+  - expect: unknown
+    why: a contact line of type "not electrified" whose energy supply system is not yet available, as MAV publishes them in electrified stations; the statement beats the implied value (viaferra#698)
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> ; era:notYetAvailable era:energySupplySystem .
     train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
   - expect: unknown
     why: the contact line's data is not yet available

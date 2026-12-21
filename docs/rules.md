@@ -18,9 +18,9 @@ Applied to one infrastructure element and one train, a rule returns one result
 |---|---|
 | `pass` | Both sides have a value and the constraint holds |
 | `fail` | Both sides have a value and the constraint does not hold. A track that declares the rule's `compat:noneValue` (for example "not electrified") has a value |
-| `unknown` | The infrastructure has no value |
+| `unknown` | The infrastructure has no value, or states it is not yet available. A rule with `rr:whenNotApplicable rr:Unknown` is unknown too where the track states the parameter not applicable |
 | `not_checked` | The train has no value |
-| `not_applicable` | The rule's scope selects no vehicle of the train, or the train's values include the `compat:noneValue` (own traction: a diesel or bi-mode train needs no power supply, whatever the track says). Never lowers a level |
+| `not_applicable` | The rule's scope selects no vehicle of the train, or the train's values include the `compat:noneValue` (own traction: a diesel or bi-mode train needs no power supply, whatever the track says), or the track states `era:notApplicable` for the parameter the rule reads (rinf-atlas#212; not for a rule with `rr:whenNotApplicable rr:Unknown`). Never lowers a level |
 
 ## What a rule carries
 
@@ -272,12 +272,17 @@ on that rule's path ("not electrified") makes the rule not applicable, with the 
 (#142). A track that says nothing there is unknown, as missing data is. Only the planner's
 evaluator reads it.
 
-A track states "not electrified" in one of four ways, each read as the power supply's none
+A track states "not electrified" in one of three ways, each read as the power supply's none
 value through `rr:impliedValue` (rinf-atlas#155): the contact line type "Not electrified"
-(`contact-line-systems/40`), `era:notApplicable era:energySupplySystem` or
-`era:notApplicable era:contactLineSystem` on the track, or `era:notApplicable
-era:contactLineSystemType` on its contact line. A contact line of another type without a
-voltage, and `era:notYetAvailable`, stay unknown. The contact line type rule leaves "Not
+(`contact-line-systems/40`), or `era:notApplicable era:energySupplySystem` or
+`era:notApplicable era:contactLineSystem` on the track. A contact line of another type without a
+voltage stays unknown. An implied value applies only where RINF states nothing about the
+parameter the rule reads on the node its path reaches (architect, viaferra#698): a contact line
+of type "Not electrified" that says its energy supply system is `era:notYetAvailable` is
+unknown (MÁV publishes 1,619 of them in electrified stations), and one that says its energy
+supply system is `era:notApplicable` is unknown too (`rr:whenNotApplicable rr:Unknown`): ProRail,
+RFI and FTIA say so only on placeholder tracks that deny every parameter, the gauge included.
+"Contact line type not applicable" alone no longer means not electrified. The contact line type rule leaves "Not
 electrified" to the power supply (`rr:unknownValue`), so one track does not fail twice.
 
 ### Estimates
@@ -354,6 +359,11 @@ plain comparison:
 - `rr:whenMissing rr:NotApplicable`: a track without the value publishes no limit, so the rule
   is not applicable there for the reason `rr:missingReason`, not unknown (ADR 0004). Every other
   rule keeps unknown.
+- `rr:whenNotApplicable rr:Unknown`, its counterpart for a track that states
+  `era:notApplicable` for the parameter: the rule is unknown there, not not applicable. Set on
+  power supply and track gauge, which every running track has; RINF states them not applicable
+  on placeholder tracks and on Germany's "auf Anfrage" tracks (architect, viaferra#698). Every
+  other rule keeps not applicable (rinf-atlas#212).
 - A failure is operational (level C) and suggests `rr:SpecialPermission`: the train needs a
   special permission from the infrastructure manager.
 
