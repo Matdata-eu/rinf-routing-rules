@@ -191,7 +191,7 @@ rr:requires a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range xsd:bo
     rdfs:comment "true: the rule compares a piece of equipment the track may require. The train says true or false, the track true where it requires it. With compat:constraint sh:in the train's true means the values (true false) and its false (false), so TripleTrail leaves out a track that requires the equipment for a train without it, and a train with it runs everywhere." .
 rr:impliedValue a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "implied value" ;
-    rdfs:comment "A track value said another way: a track without a value on the edge path that has rr:when on rr:path (era:notApplicable era:redLightsRequired) has rr:value. Read by the planner's evaluator only; TripleTrail lets the track pass as if it had no value." .
+    rdfs:comment "A track value said another way: a track without a value on the edge path that has rr:when on rr:path (era:notApplicable era:redLightsRequired) has rr:value. It applies only where RINF states nothing about the parameter the rule reads, the last step of compat:edgePath, on the node that path reaches: a value, era:notApplicable or era:notYetAvailable there always beats an implied value (architect, Matdata-eu/viaferra#698). Read by the planner's evaluator only; TripleTrail lets the track pass as if it had no value." .
 rr:path a owl:ObjectProperty ; rdfs:label "path" ; rdfs:comment "A SHACL path from the track, for rr:impliedValue." .
 rr:when a owl:ObjectProperty ; rdfs:label "when" ; rdfs:comment "The value rr:path must reach, for rr:impliedValue." .
 rr:alsoFits a owl:ObjectProperty ; rdfs:domain compat:Rule ;
@@ -247,6 +247,11 @@ rr:whenMissing a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:comment "What a track without a value for the rule means. Only rr:NotApplicable: the finding is not applicable, for the reason rr:missingReason, where RINF requires the value on part of the network only, so its absence is not missing data (the TEN-T freight train length; architect, rinf-atlas#161, ADR 0004). A rule without it is unknown (level B) where the track has no value." .
 rr:NotApplicable a owl:NamedIndividual ; rdfs:label "not applicable" ;
     rdfs:comment "rr:whenMissing: a missing track value makes the rule not applicable." .
+rr:whenNotApplicable a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "when not applicable" ;
+    rdfs:comment "What a track that states era:notApplicable for the parameter the rule reads (the last step of compat:edgePath) means, the counterpart of rr:whenMissing. Without it the rule is not applicable there (architect, rinf-atlas#212). Only rr:Unknown: the statement is treated as missing data, so the rule is unknown (level B), for power supply and track gauge, which every running track has; RINF states them not applicable on placeholder tracks that deny every parameter (architect, Matdata-eu/viaferra#698)." .
+rr:Unknown a owl:NamedIndividual ; rdfs:label "unknown" ;
+    rdfs:comment "rr:whenNotApplicable: a track that states the parameter not applicable is unknown for the rule." .
 rr:service a owl:DatatypeProperty ;
     rdfs:label "service" ;
     rdfs:comment "Whether the train is a passenger or a freight train (rr:PassengerService, rr:FreightService), entered for the whole train (rule service). ERA has no vehicle type property for it." .

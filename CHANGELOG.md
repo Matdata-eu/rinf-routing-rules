@@ -7,6 +7,9 @@ Atlas vendor a tag.
 ## Unreleased
 
 ### Added
+- `rr:whenNotApplicable rr:Unknown`, the counterpart of `rr:whenMissing`: a track that states the
+  rule's parameter not applicable is unknown for the rule rather than not applicable
+  (Matdata-eu/viaferra#698).
 - The rules explorer at https://rules.viaferra.eu (`explorer/`, `scripts/explorer.py`,
   docs/explorer.md): a static site on Cloudflare Pages that shows the rules in plain words, with
   a train builder, one-rule tables and every rule's cases, and in SHACL mode the shapes
@@ -14,6 +17,18 @@ Atlas vendor a tag.
   on TripleTrail (the `tripletrail` Python package) at build time.
 
 ### Changed
+- An `rr:impliedValue` applies only where RINF states nothing about the parameter the rule reads:
+  a value, `era:notApplicable` or `era:notYetAvailable` there beats it (Matdata-eu/viaferra#698).
+  A contact line of type "Not electrified" whose energy supply system is not yet available is now
+  unknown for `energySupplySystem`, not a failure (1,619 MÁV contact lines in electrified
+  stations).
+- `energySupplySystem`: a contact line that says its type does not apply no longer means "not
+  electrified", and one that says its energy supply system does not apply is unknown
+  (`rr:whenNotApplicable rr:Unknown`). On PROD both appear only on placeholder tracks that deny
+  every parameter, the gauge too: 435 in NL, 412 IT, 241 FI, 2 LV (viaferra#698).
+- `wheelSetGauge`: a track that states its gauge does not apply is unknown, not not applicable
+  (`rr:whenNotApplicable rr:Unknown`): the same placeholder tracks and Germany's 19,225 "auf
+  Anfrage" tracks (viaferra#698).
 - `wheelSetGauge`: 1520 mm and 1524 mm wheelsets fit each other's track (`rr:alsoFits`), with
   test cases for both directions (Matdata-eu/viaferra#697).
 - `gaugingProfile`: national gauging profiles now take the UIC profiles that fit them
