@@ -6,7 +6,7 @@ rule compiles to for that train, and the SHACL report on the tracks.
 
 | Path | What |
 |---|---|
-| [`explorer/`](../explorer) | The page: `index.html`, `app.js`, `style.css`, fonts (IBM Plex, SIL Open Font Licence), `_headers` for Cloudflare Pages |
+| [`explorer/`](../explorer) | The page: `index.html`, `app.js`, `style.css`, fonts (IBM Plex, SIL Open Font Licence), `_headers` for Cloudflare Pages, `robots.txt` and `sitemap.xml`. Without `404.html`, Pages answers every unknown address with the home page |
 | [`scripts/explorer.py`](../scripts/explorer.py) | The build: copies `explorer/` and writes `data.js` from `rules/rules.ttl`, `ontology/rr.ttl` and `rules/tests/` |
 
 ```sh
