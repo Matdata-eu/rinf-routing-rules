@@ -17,6 +17,13 @@ Atlas vendor a tag.
   on TripleTrail (the `tripletrail` Python package) at build time.
 - The rules explorer has a canonical address, `robots.txt`, a sitemap and a real 404 page.
 
+### Fixed
+- `energySupplySystem`: a contact line of type "Not electrified" that also says its energy supply
+  system does not apply is not electrified again, instead of unknown. v1.1.0 read about 20,000
+  running tracks without wires that way (DE 8,422, FR 5,190, CZ 2,466, PL 1,697, SK 1,524), so an
+  electric train could be routed over them. The new `rr:over era:notApplicable` on an
+  `rr:impliedValue` says which RINF statement it still applies over (Matdata-eu/viaferra#792).
+
 ### Changed
 - An `rr:impliedValue` applies only where RINF states nothing about the parameter the rule reads:
   a value, `era:notApplicable` or `era:notYetAvailable` there beats it (Matdata-eu/viaferra#698).

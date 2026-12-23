@@ -279,9 +279,13 @@ value through `rr:impliedValue` (rinf-atlas#155): the contact line type "Not ele
 voltage stays unknown. An implied value applies only where RINF states nothing about the
 parameter the rule reads on the node its path reaches (architect, viaferra#698): a contact line
 of type "Not electrified" that says its energy supply system is `era:notYetAvailable` is
-unknown (MÁV publishes 1,619 of them in electrified stations), and one that says its energy
-supply system is `era:notApplicable` is unknown too (`rr:whenNotApplicable rr:Unknown`): ProRail,
-RFI and FTIA say so only on placeholder tracks that deny every parameter, the gauge included.
+unknown (MÁV publishes 1,619 of them in electrified stations). `rr:over era:notApplicable` on the
+implied value is the exception: a contact line of type "Not electrified" that also says its energy
+supply system is `era:notApplicable` says the same thing twice, and is not electrified (about
+20,000 running tracks, among them most of Germany's and France's lines without wires;
+viaferra#792). Without that type, `era:notApplicable` alone is unknown (`rr:whenNotApplicable
+rr:Unknown`): ProRail, RFI and FTIA say so on placeholder tracks that deny every parameter, the
+gauge included.
 "Contact line type not applicable" alone no longer means not electrified. The contact line type rule leaves "Not
 electrified" to the power supply (`rr:unknownValue`), so one track does not fail twice.
 
