@@ -58,7 +58,8 @@ LABELS = {
     str(CLS["40"]): "not electrified",
     str(GAUGE["30"]): "1435 mm",
     str(GAUGE["40"]): "1520 mm",
-    str(GAUGE["50"]): "1668 mm",
+    str(GAUGE["50"]): "1524 mm",
+    str(GAUGE["70"]): "1668 mm",
     str(GAUGING["40"]): "G1",
     str(GAUGING["10"]): "GA",
     str(GAUGING["20"]): "GB",
@@ -224,7 +225,7 @@ def profile_values(key: str, train: dict):
             return None, "not_applicable", text(RULES, r, RR.notApplicableReason) + "."
     nones = set(RULES.objects(r, COMPAT.noneValue))
     if nones & set(values):
-        return None, "not_applicable", "The train has its own traction (diesel): it does not need a power supply here."
+        return None, "not_applicable", "The train has its own energy supply (diesel): it does not need an electrified line here."
     return also_fits(r, values), None, ""
 
 
@@ -449,7 +450,7 @@ ROUTES = [
 ROUTE_KEYS = ["wheelSetGauge", "energySupplySystem", "gaugingProfile", "trainLength"]
 CHOICES = {
     "traction": [
-        ("diesel", "Diesel locomotive", "Own traction: runs with or without a contact line", [CLS["40"]]),
+        ("diesel", "Diesel locomotive", "Own energy supply: runs with or without a contact line", [CLS["40"]]),
         ("ac25", "Electric, 25 kV AC", "Needs a contact line at AC 25 kV 50 Hz", [ESS.AC10]),
         ("ac15", "Electric, 15 kV AC", "Needs a contact line at AC 15 kV 16.7 Hz", [ESS.AC20]),
         ("bimode", "Bi-mode, 25 kV AC + diesel", "Electric where it can, diesel where it must", [ESS.AC10, CLS["40"]]),
@@ -538,17 +539,20 @@ MATRICES = [
         "key": "wheelSetGauge",
         "title": "Track gauge",
         "intro": "The wheelsets must match the distance between the rails. There is no way around it on the same "
-        "train: change the bogies, or move the load to another train.",
+        "train: change the bogies, or move the load to another train. 1520 mm and 1524 mm are the exception: wagons built for "
+        "one run on the other.",
         "set_by": "every vehicle",
         "trains": [
             ("Standard gauge wagons", "wagon", [GAUGE["30"]]),
             ("Broad gauge (1520 mm) wagons", "wagon", [GAUGE["40"]]),
-            ("Iberian gauge wagons", "wagon", [GAUGE["50"]]),
+            ("Finnish gauge (1524 mm) wagons", "wagon", [GAUGE["50"]]),
+            ("Iberian gauge (1668 mm) wagons", "wagon", [GAUGE["70"]]),
         ],
         "tracks": [
             ("1435 mm", dict(gauge=GAUGE["30"])),
             ("1520 mm", dict(gauge=GAUGE["40"])),
-            ("1668 mm", dict(gauge=GAUGE["50"])),
+            ("1524 mm", dict(gauge=GAUGE["50"])),
+            ("1668 mm", dict(gauge=GAUGE["70"])),
             ("RINF has no gauge", dict()),
         ],
     },
@@ -622,7 +626,11 @@ EXPECT = {
     ("energySupplySystem", "Electric 3 kV DC"): "EEAE",
     ("energySupplySystem", "Multi-system 25 kV + 3 kV"): "EAAE",
     ("energySupplySystem", "Bi-mode 25 kV + diesel"): "AAAA",
-    ("wheelSetGauge", "Standard gauge wagons"): "AEEB",
+    # 1520 and 1524 mm fit each other (rr:alsoFits), nothing else crosses over
+    ("wheelSetGauge", "Standard gauge wagons"): "AEEEB",
+    ("wheelSetGauge", "Broad gauge (1520 mm) wagons"): "EAAEB",
+    ("wheelSetGauge", "Finnish gauge (1524 mm) wagons"): "EAAEB",
+    ("wheelSetGauge", "Iberian gauge (1668 mm) wagons"): "EEEAB",
     ("gaugingProfile", "G1 wagons"): "AAAB",
     ("gaugingProfile", "GA wagons"): "AAAB",
     ("gaugingProfile", "GB wagons"): "DAAB",
@@ -638,7 +646,9 @@ def verify(mats: list[dict], demo: dict) -> None:
         for row in m["trains"]:
             want = EXPECT.get((m["key"], row["name"]))
             got = "".join(row["tracks"][c["id"]]["level"] for c in m["tracks"])
-            if want and want != got:
+            if want is None:
+                raise SystemExit(f"{m['key']} / {row['name']}: no expected result in EXPECT")
+            if want != got:
                 raise SystemExit(f"{m['key']} / {row['name']}: expected {want}, SHACL gave {got}")
     worst = {k: max(c["tracks"][t]["level"] for t in c["tracks"]) for k, c in demo["combos"].items()}
     assert worst["diesel|GA|740|freight"] == "C", worst["diesel|GA|740|freight"]  # mountain line too short
