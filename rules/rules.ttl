@@ -251,6 +251,7 @@ rule:energySupplySystem a compat:Rule ;
     compat:edgePath ( era:contactLineSystem era:energySupplySystem ) ;
     compat:constraint sh:hasValue ;
     compat:noneValue <http://data.europa.eu/949/concepts/contact-line-systems/40> ;
+    rr:noneReason "The train has its own energy supply (diesel): it does not need an electrified line here"@en ;
     # RINF says "not electrified" with the contact line's type, without an energy supply system.
     # Most managers add that the energy supply system does not apply, which says the same, so the
     # type counts there too (rr:over): about 20,000 running tracks on PROD of 2026-12-23, of
@@ -289,6 +290,7 @@ rule:contactLineSystemType a compat:Rule ;
     compat:edgePath ( era:contactLineSystem era:contactLineSystemType ) ;
     compat:constraint sh:in ;
     compat:noneValue cls:40 ;
+    rr:noneReason "The train has its own energy supply (diesel): it does not need a contact line here"@en ;
     # "not electrified" is the power supply rule's to judge: here it counts as no value, which
     # rr:noneFrom turns into not applicable
     rr:unknownValue cls:40 ;

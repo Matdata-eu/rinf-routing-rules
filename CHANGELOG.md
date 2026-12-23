@@ -6,11 +6,17 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Added
+- `rr:noneReason`: why a rule with `compat:noneValue` does not concern a train that has that
+  value. On `energySupplySystem` and `contactLineSystemType`: the train has its own energy supply.
+  No result changes.
+
 ### Changed
 - The vocabulary and rules pages and Turtle files are on https://rules.viaferra.eu only (`/ns`,
   `/rules`), and the w3id.org redirects point there. GitHub Pages is no longer used.
-- The rules explorer says that a diesel train has its own energy supply and does not need an
-  electrified line, instead of "own traction" and "power supply".
+- The rules explorer takes its sentences from `rules.ttl` and the names of power supplies, gauges
+  and profiles from ERA (`ontology/era-labels.ttl`, `scripts/era_labels.py`). Its own sentences
+  are marked "Explanation".
 
 ### Fixed
 - The rules explorer used ERA's code for 1524 mm as 1668 mm, so it showed 1520 mm and Iberian

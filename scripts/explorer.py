@@ -23,7 +23,7 @@ import yaml
 import tripletrail as tt
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
-from rdflib.namespace import RDF, RDFS, SH
+from rdflib.namespace import RDF, RDFS, SH, SKOS
 
 import term_pages
 
@@ -49,23 +49,6 @@ PREFIXES = {
 }
 PREFIX_TTL = "".join(f"PREFIX {p}: <{ns}>\n" for p, ns in PREFIXES.items())
 
-# Labels of the ERA concepts the examples use (ERA's SKOS schemes; codes checked in #125).
-LABELS = {
-    str(ESS.AC10): "AC 25 kV 50 Hz",
-    str(ESS.AC20): "AC 15 kV 16.7 Hz",
-    str(ESS.DC30): "DC 3 kV",
-    str(ESS.DC40): "DC 1.5 kV",
-    str(CLS["40"]): "not electrified",
-    str(GAUGE["30"]): "1435 mm",
-    str(GAUGE["40"]): "1520 mm",
-    str(GAUGE["50"]): "1524 mm",
-    str(GAUGE["70"]): "1668 mm",
-    str(GAUGING["40"]): "G1",
-    str(GAUGING["10"]): "GA",
-    str(GAUGING["20"]): "GB",
-    str(GAUGING["30"]): "GC",
-}
-
 # The five outcome levels, worded as the app and viaferra.eu word them.
 LEVELS = {
     "A": ("Compatible", "Every rule that applies was checked and passed."),
@@ -83,6 +66,7 @@ LEVELS = {
 
 RULES = Graph().parse(ROOT / "rules" / "rules.ttl")
 VOCAB = Graph().parse(ROOT / "ontology" / "rr.ttl")
+ERA_LABELS = Graph().parse(ROOT / "ontology" / "era-labels.ttl")  # scripts/era_labels.py
 
 
 def text(g: Graph, s, p) -> str:
@@ -94,10 +78,13 @@ def text(g: Graph, s, p) -> str:
 
 
 def label(term) -> str:
-    """A concept's label, a vocabulary term's label, or the IRI's last part."""
+    """ERA's name of a concept, a vocabulary term's label, or the IRI's last part."""
     s = str(term)
-    if s in LABELS:
-        return LABELS[s]
+    if s.startswith(str(ERA) + "concepts/"):
+        name = ERA_LABELS.value(URIRef(s), SKOS.prefLabel)
+        if name is None:
+            raise SystemExit(f"no name for <{s}> in ontology/era-labels.ttl: see scripts/era_labels.py")
+        return str(name)
     found = text(VOCAB, URIRef(s), RDFS.label)
     if found:
         return found
@@ -225,7 +212,7 @@ def profile_values(key: str, train: dict):
             return None, "not_applicable", text(RULES, r, RR.notApplicableReason) + "."
     nones = set(RULES.objects(r, COMPAT.noneValue))
     if nones & set(values):
-        return None, "not_applicable", "The train has its own energy supply (diesel): it does not need an electrified line here."
+        return None, "not_applicable", text(RULES, r, RR.noneReason) + "."
     return also_fits(r, values), None, ""
 
 
@@ -383,7 +370,7 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
             vehicle = ", ".join(label(v) for v in train.get(key) or [])
             if result == "fail":
                 why = text(RULES, r, SH.message).format(
-                    edge=edge.replace("not electrified", "no power (the line is not electrified)"),
+                    edge=edge,
                     vehicle=vehicle,
                     setBy=set_by.get(key, "the train"),
                     element="this track",
@@ -399,7 +386,10 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
                 "not_checked": "B",
                 "fail": "C" if cat == RR.Operational else ("D" if derog else "E"),
             }[result]
-            findings.append({"rule": key, "label": text(RULES, r, RDFS.label), "result": result, "level": level, "text": why})
+            finding = {"rule": key, "label": text(RULES, r, RDFS.label), "result": result, "level": level, "text": why}
+            if result in ("pass", "not_checked"):  # the rules have no sentence for these
+                finding["site"] = True
+            findings.append(finding)
         per_track[t] = {"level": max(f["level"] for f in findings), "findings": findings}
     return {
         "profile": profile_ttl,
@@ -451,14 +441,14 @@ ROUTE_KEYS = ["wheelSetGauge", "energySupplySystem", "gaugingProfile", "trainLen
 CHOICES = {
     "traction": [
         ("diesel", "Diesel locomotive", "Own energy supply: runs with or without a contact line", [CLS["40"]]),
-        ("ac25", "Electric, 25 kV AC", "Needs a contact line at AC 25 kV 50 Hz", [ESS.AC10]),
-        ("ac15", "Electric, 15 kV AC", "Needs a contact line at AC 15 kV 16.7 Hz", [ESS.AC20]),
-        ("bimode", "Bi-mode, 25 kV AC + diesel", "Electric where it can, diesel where it must", [ESS.AC10, CLS["40"]]),
+        ("ac25", f"Electric, {label(ESS.AC10)}", f"Needs a contact line at {label(ESS.AC10)}", [ESS.AC10]),
+        ("ac15", f"Electric, {label(ESS.AC20)}", f"Needs a contact line at {label(ESS.AC20)}", [ESS.AC20]),
+        ("bimode", f"Bi-mode, {label(ESS.AC10)} + diesel", "Electric where it can, diesel where it must", [ESS.AC10, CLS["40"]]),
     ],
     "gauging": [
-        ("GA", "GA wagons", "Low loads: fit GA, GB and GC lines", [GAUGING["10"]]),
-        ("GB", "GB wagons", "Fit GB and GC lines", [GAUGING["20"]]),
-        ("GC", "GC wagons", "High cube containers or swap bodies: GC lines only", [GAUGING["30"]]),
+        ("GA", f"{label(GAUGING['10'])} wagons", "Low loads: fit GA, GB and GC lines", [GAUGING["10"]]),
+        ("GB", f"{label(GAUGING['20'])} wagons", "Fit GB and GC lines", [GAUGING["20"]]),
+        ("GC", f"{label(GAUGING['30'])} wagons", "High cube containers or swap bodies: GC lines only", [GAUGING["30"]]),
     ],
     "length": [
         ("450", "450 m", "A short train", [450]),
@@ -475,8 +465,8 @@ def facts(p: dict) -> str:
     """A track's values in a few words, for the map."""
     return " · ".join(
         [
-            "not electrified" if p.get("not_electrified") else LABELS[str(p["energy"])].replace(" 50 Hz", ""),
-            "/".join(LABELS[str(g)] for g in p["gauging"]) if p.get("gauging") else "no profile in RINF",
+            label(CLS["40"]) if p.get("not_electrified") else label(p["energy"]),
+            "/".join(label(g) for g in p["gauging"]) if p.get("gauging") else "no profile in RINF",
             f"{p['length']} m",
         ]
     )
@@ -523,16 +513,14 @@ MATRICES = [
         "set_by": "the locomotive",
         "trains": [
             ("Diesel", "diesel", [CLS["40"]]),
-            ("Electric 25 kV AC", "electric", [ESS.AC10]),
-            ("Electric 3 kV DC", "electric", [ESS.DC30]),
-            ("Multi-system 25 kV + 3 kV", "electric", [ESS.AC10, ESS.DC30]),
-            ("Bi-mode 25 kV + diesel", "bimode", [ESS.AC10, CLS["40"]]),
+            (f"Electric, {label(ESS.AC10)}", "electric", [ESS.AC10]),
+            (f"Electric, {label(ESS.DC30)}", "electric", [ESS.DC30]),
+            (f"Electric, {label(ESS.AC10)} and {label(ESS.DC30)}", "electric", [ESS.AC10, ESS.DC30]),
+            (f"Bi-mode, {label(ESS.AC10)} and diesel", "bimode", [ESS.AC10, CLS["40"]]),
         ],
         "tracks": [
-            ("Not electrified", dict(not_electrified=True)),
-            ("25 kV 50 Hz AC", dict(energy=ESS.AC10)),
-            ("3 kV DC", dict(energy=ESS.DC30)),
-            ("15 kV 16.7 Hz AC", dict(energy=ESS.AC20)),
+            (label(CLS["40"]), dict(not_electrified=True)),
+            *((label(e), dict(energy=e)) for e in (ESS.AC10, ESS.DC30, ESS.AC20)),
         ],
     },
     {
@@ -542,17 +530,9 @@ MATRICES = [
         "train: change the bogies, or move the load to another train. 1520 mm and 1524 mm are the exception: wagons built for "
         "one run on the other.",
         "set_by": "every vehicle",
-        "trains": [
-            ("Standard gauge wagons", "wagon", [GAUGE["30"]]),
-            ("Broad gauge (1520 mm) wagons", "wagon", [GAUGE["40"]]),
-            ("Finnish gauge (1524 mm) wagons", "wagon", [GAUGE["50"]]),
-            ("Iberian gauge (1668 mm) wagons", "wagon", [GAUGE["70"]]),
-        ],
+        "trains": [(f"{label(GAUGE[c])} mm wagons", "wagon", [GAUGE[c]]) for c in ("30", "40", "50", "70")],
         "tracks": [
-            ("1435 mm", dict(gauge=GAUGE["30"])),
-            ("1520 mm", dict(gauge=GAUGE["40"])),
-            ("1524 mm", dict(gauge=GAUGE["50"])),
-            ("1668 mm", dict(gauge=GAUGE["70"])),
+            *((f"{label(GAUGE[c])} mm", dict(gauge=GAUGE[c])) for c in ("30", "40", "50", "70")),
             ("RINF has no gauge", dict()),
         ],
     },
@@ -563,16 +543,9 @@ MATRICES = [
         "also fits the larger ones (G1 inside GA inside GB inside GC). A train that is too large can still run as "
         "exceptional transport.",
         "set_by": "the wagons",
-        "trains": [
-            ("G1 wagons", "wagon", [GAUGING["40"]]),
-            ("GA wagons", "wagon", [GAUGING["10"]]),
-            ("GB wagons", "wagon", [GAUGING["20"]]),
-            ("GC wagons", "wagon", [GAUGING["30"]]),
-        ],
+        "trains": [(f"{label(GAUGING[c])} wagons", "wagon", [GAUGING[c]]) for c in ("40", "10", "20", "30")],
         "tracks": [
-            ("GA line", dict(gauging=[GAUGING["10"]])),
-            ("GB line", dict(gauging=[GAUGING["20"]])),
-            ("GC line", dict(gauging=[GAUGING["30"]])),
+            *((f"{label(GAUGING[c])} line", dict(gauging=[GAUGING[c]])) for c in ("10", "20", "30")),
             ("RINF has no profile", dict()),
         ],
     },
@@ -622,15 +595,15 @@ def matrices() -> list[dict]:
 EXPECT = {
     # power supply: diesel everywhere, electric only on its own system
     ("energySupplySystem", "Diesel"): "AAAA",
-    ("energySupplySystem", "Electric 25 kV AC"): "EAEE",
-    ("energySupplySystem", "Electric 3 kV DC"): "EEAE",
-    ("energySupplySystem", "Multi-system 25 kV + 3 kV"): "EAAE",
-    ("energySupplySystem", "Bi-mode 25 kV + diesel"): "AAAA",
+    ("energySupplySystem", "Electric, AC 25kV-50Hz"): "EAEE",
+    ("energySupplySystem", "Electric, DC 3kV"): "EEAE",
+    ("energySupplySystem", "Electric, AC 25kV-50Hz and DC 3kV"): "EAAE",
+    ("energySupplySystem", "Bi-mode, AC 25kV-50Hz and diesel"): "AAAA",
     # 1520 and 1524 mm fit each other (rr:alsoFits), nothing else crosses over
-    ("wheelSetGauge", "Standard gauge wagons"): "AEEEB",
-    ("wheelSetGauge", "Broad gauge (1520 mm) wagons"): "EAAEB",
-    ("wheelSetGauge", "Finnish gauge (1524 mm) wagons"): "EAAEB",
-    ("wheelSetGauge", "Iberian gauge (1668 mm) wagons"): "EEEAB",
+    ("wheelSetGauge", "1435 mm wagons"): "AEEEB",
+    ("wheelSetGauge", "1520 mm wagons"): "EAAEB",
+    ("wheelSetGauge", "1524 mm wagons"): "EAAEB",
+    ("wheelSetGauge", "1668 mm wagons"): "EEEAB",
     ("gaugingProfile", "G1 wagons"): "AAAB",
     ("gaugingProfile", "GA wagons"): "AAAB",
     ("gaugingProfile", "GB wagons"): "DAAB",

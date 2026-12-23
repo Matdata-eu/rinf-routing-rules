@@ -14,6 +14,20 @@ pip install -r requirements.txt
 python scripts/explorer.py dist      # then open dist/index.html
 ```
 
+## Where the texts come from
+
+The site is there to check the rules with, so a wrong name or sentence on it means the source is
+wrong:
+
+- results: TripleTrail running `rules/rules.ttl` on the examples;
+- a finding's sentence: `sh:message`, `rr:messageWhenMissing`, `rr:noneReason`,
+  `rr:notApplicableReason` or `rr:missingReason` of the rule;
+- names of power supplies, gauges and gauging profiles: ERA's `skos:prefLabel`, in
+  [`ontology/era-labels.ttl`](../ontology/era-labels.ttl). `python scripts/era_labels.py` reads
+  them again, `--check` compares. The build stops on a concept without a name;
+- the sentence of a pass, and of a train without a value, has no source in the rules. The page
+  marks it "Explanation". The introductions are the site's own words too.
+
 ## Where the examples come from
 
 - **All rules** lists every `compat:Rule` with its label, comment, class, scope, mitigations,

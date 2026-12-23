@@ -20,6 +20,7 @@ drivers and exceptional transport, use **[ViaFerra](https://viaferra.eu)**
 | [`rules/tests/`](rules/tests) | Per rule, a track and a train for each result: pass, fail, unknown, not checked. |
 | [`ontology/rr.ttl`](ontology/rr.ttl) | The RINF Routing vocabulary. Namespace `http://w3id.org/rinf-routing/ns#`. |
 | [`ontology/rr-shapes.ttl`](ontology/rr-shapes.ttl) | SHACL shapes: what every rule must carry. |
+| [`ontology/era-labels.ttl`](ontology/era-labels.ttl) | ERA's names of the concepts the explorer shows, written by `scripts/era_labels.py`. |
 | [`docs/rules.md`](docs/rules.md) | The authoring guide: outcome levels, every rule construct, the checklist for a change. |
 | [`explorer/`](explorer), [`docs/explorer.md`](docs/explorer.md) | The rules explorer at [rules.viaferra.eu](https://rules.viaferra.eu) (Cloudflare Pages): the rules in plain words, with examples checked by TripleTrail. |
 

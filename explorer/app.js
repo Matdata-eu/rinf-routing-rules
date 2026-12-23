@@ -206,7 +206,7 @@
     findings.forEach(function (f) {
       ul.appendChild(h('li', null, chip(f.level), h('div', null,
         h('b', { text: f.label + ' ' }), h('span', { cls: 'res ' + f.result, text: RESULT_WORDS[f.result] }),
-        h('p', { text: f.text }),
+        h('p', { text: f.text }, f.site ? h('span', { cls: 'site-note', text: 'Explanation' }) : null),
         h('div', { cls: 'tech' }, h('a', { href: '#rule-' + f.rule, text: 'rule:' + f.rule + ' in the catalogue' })))));
     });
     return ul;
