@@ -107,6 +107,7 @@ code, pre, .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; }
 .chip.E { background: var(--lE-bg); color: var(--lE-ink); } .chip.NA { background: var(--na-bg); color: var(--na-ink); }
 .res { display: inline-block; font-size: .75rem; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; padding: 1px 8px; border-radius: 999px; }
 .res.pass { background: var(--lA-bg); color: var(--lA-ink); } .res.fail { background: var(--lE-bg); color: var(--lE-ink); }
+.site-note { margin-left: 8px; font-size: .75rem; color: var(--muted); border: 1px solid var(--border); padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
 .res.unknown, .res.not_checked { background: var(--lB-bg); color: var(--lB-ink); } .res.not_applicable { background: var(--na-bg); color: var(--na-ink); }
 
 /* sections */

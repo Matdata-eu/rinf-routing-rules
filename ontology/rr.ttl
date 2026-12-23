@@ -245,6 +245,9 @@ rr:rule a owl:ObjectProperty ; rdfs:range compat:Rule ;
 rr:notApplicableReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "not applicable reason" ;
     rdfs:comment "Why a rule with rr:notApplicableWhen does not concern the train (It is a passenger train)." .
+rr:noneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "none reason" ;
+    rdfs:comment "Why a rule with compat:noneValue does not concern a train that has that value (it has its own energy supply): the finding is not applicable, with this reason. Shown by the rules explorer." .
 rr:whenMissing a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "when missing" ;
     rdfs:comment "What a track without a value for the rule means. Only rr:NotApplicable: the finding is not applicable, for the reason rr:missingReason, where RINF requires the value on part of the network only, so its absence is not missing data (the TEN-T freight train length; architect, rinf-atlas#161, ADR 0004). A rule without it is unknown (level B) where the track has no value." .

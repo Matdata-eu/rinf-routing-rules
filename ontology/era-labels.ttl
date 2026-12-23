@@ -1,0 +1,106 @@
+# Written by scripts/era_labels.py from https://graph.data.era.europa.eu/repositories/rinf-plus; do not edit.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+<http://data.europa.eu/949/concepts/contact-line-systems/10> skos:prefLabel "Overhead contact line (OCL)"@en .
+<http://data.europa.eu/949/concepts/contact-line-systems/20> skos:prefLabel "Third Rail"@en .
+<http://data.europa.eu/949/concepts/contact-line-systems/30> skos:prefLabel "Fourth Rail"@en .
+<http://data.europa.eu/949/concepts/contact-line-systems/40> skos:prefLabel "Not electrified"@en .
+<http://data.europa.eu/949/concepts/contact-line-systems/ContactLineSystems> skos:prefLabel "Contact Line Systems"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/AC10> skos:prefLabel "AC 25kV-50Hz"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/AC20> skos:prefLabel "AC 15kV-16.7Hz"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/DC30> skos:prefLabel "DC 3kV"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/DC40> skos:prefLabel "DC 1.5kV"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/DC60> skos:prefLabel "DC 750V"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/DC70> skos:prefLabel "DC 650V"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/DC80> skos:prefLabel "DC 600 V"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/DC90> skos:prefLabel "DC 850V"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/EnergySupplySystems> skos:prefLabel "Energy Supply Systems"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/notFitted> skos:prefLabel "Not Fitted"@en .
+<http://data.europa.eu/949/concepts/gaugings/10> skos:prefLabel "GA"@en .
+<http://data.europa.eu/949/concepts/gaugings/100> skos:prefLabel "BE2"@en .
+<http://data.europa.eu/949/concepts/gaugings/110> skos:prefLabel "BE3"@en .
+<http://data.europa.eu/949/concepts/gaugings/111> skos:prefLabel "BE4"@en .
+<http://data.europa.eu/949/concepts/gaugings/120> skos:prefLabel "FR-3.3"@en .
+<http://data.europa.eu/949/concepts/gaugings/130> skos:prefLabel "PTb"@en .
+<http://data.europa.eu/949/concepts/gaugings/140> skos:prefLabel "PTb+"@en .
+<http://data.europa.eu/949/concepts/gaugings/150> skos:prefLabel "PTc"@en .
+<http://data.europa.eu/949/concepts/gaugings/160> skos:prefLabel "FIN1"@en .
+<http://data.europa.eu/949/concepts/gaugings/170> skos:prefLabel "SEa"@en .
+<http://data.europa.eu/949/concepts/gaugings/180> skos:prefLabel "SEc"@en .
+<http://data.europa.eu/949/concepts/gaugings/190> skos:prefLabel "DE1"@en .
+<http://data.europa.eu/949/concepts/gaugings/20> skos:prefLabel "GB"@en .
+<http://data.europa.eu/949/concepts/gaugings/200> skos:prefLabel "DE2"@en .
+<http://data.europa.eu/949/concepts/gaugings/210> skos:prefLabel "Z-GCD"@en .
+<http://data.europa.eu/949/concepts/gaugings/220> skos:prefLabel "UK1"@en .
+<http://data.europa.eu/949/concepts/gaugings/230> skos:prefLabel "UK1[D]"@en .
+<http://data.europa.eu/949/concepts/gaugings/240> skos:prefLabel "W6"@en .
+<http://data.europa.eu/949/concepts/gaugings/250> skos:prefLabel "FS"@en .
+<http://data.europa.eu/949/concepts/gaugings/260> skos:prefLabel "S"@en .
+<http://data.europa.eu/949/concepts/gaugings/270> skos:prefLabel "GHE16"@en .
+<http://data.europa.eu/949/concepts/gaugings/280> skos:prefLabel "GEA16"@en .
+<http://data.europa.eu/949/concepts/gaugings/290> skos:prefLabel "GEB16"@en .
+<http://data.europa.eu/949/concepts/gaugings/30> skos:prefLabel "GC"@en .
+<http://data.europa.eu/949/concepts/gaugings/300> skos:prefLabel "GEC16"@en .
+<http://data.europa.eu/949/concepts/gaugings/310> skos:prefLabel "IRL1"@en .
+<http://data.europa.eu/949/concepts/gaugings/320> skos:prefLabel "IRL2"@en .
+<http://data.europa.eu/949/concepts/gaugings/330> skos:prefLabel "IRL3"@en .
+<http://data.europa.eu/949/concepts/gaugings/340> skos:prefLabel "GI1"@en .
+<http://data.europa.eu/949/concepts/gaugings/341> skos:prefLabel "FR-3.4.1"@en .
+<http://data.europa.eu/949/concepts/gaugings/342> skos:prefLabel "FR-3.4.2"@en .
+<http://data.europa.eu/949/concepts/gaugings/350> skos:prefLabel "GI2"@en .
+<http://data.europa.eu/949/concepts/gaugings/360> skos:prefLabel "GI3"@en .
+<http://data.europa.eu/949/concepts/gaugings/370> skos:prefLabel "GEE10"@en .
+<http://data.europa.eu/949/concepts/gaugings/380> skos:prefLabel "GED10"@en .
+<http://data.europa.eu/949/concepts/gaugings/389> skos:prefLabel "AFG"@en .
+<http://data.europa.eu/949/concepts/gaugings/390> skos:prefLabel "AFM 423"@en .
+<http://data.europa.eu/949/concepts/gaugings/40> skos:prefLabel "G1"@en .
+<http://data.europa.eu/949/concepts/gaugings/400> skos:prefLabel "NL1"@en .
+<http://data.europa.eu/949/concepts/gaugings/410> skos:prefLabel "NL2"@en .
+<http://data.europa.eu/949/concepts/gaugings/411> skos:prefLabel "M30"@en .
+<http://data.europa.eu/949/concepts/gaugings/412> skos:prefLabel "M80"@en .
+<http://data.europa.eu/949/concepts/gaugings/413> skos:prefLabel "Tram-train 2.40"@en .
+<http://data.europa.eu/949/concepts/gaugings/414> skos:prefLabel "Tram-train 2.65"@en .
+<http://data.europa.eu/949/concepts/gaugings/415> skos:prefLabel "Métrique BA"@en .
+<http://data.europa.eu/949/concepts/gaugings/416> skos:prefLabel "Métrique SGV"@en .
+<http://data.europa.eu/949/concepts/gaugings/417> skos:prefLabel "Métrique Cerd."@en .
+<http://data.europa.eu/949/concepts/gaugings/418> skos:prefLabel "GB:GČD"@en .
+<http://data.europa.eu/949/concepts/gaugings/419> skos:prefLabel "GCZ3"@en .
+<http://data.europa.eu/949/concepts/gaugings/420> skos:prefLabel "GČD"@en .
+<http://data.europa.eu/949/concepts/gaugings/421> skos:prefLabel "GEI1"@en .
+<http://data.europa.eu/949/concepts/gaugings/422> skos:prefLabel "GEI2"@en .
+<http://data.europa.eu/949/concepts/gaugings/423> skos:prefLabel "GEI3"@en .
+<http://data.europa.eu/949/concepts/gaugings/424> skos:prefLabel "GEI14"@en .
+<http://data.europa.eu/949/concepts/gaugings/425> skos:prefLabel "AFM 425"@en .
+<http://data.europa.eu/949/concepts/gaugings/426> skos:prefLabel "EBV2_reduziert"@en .
+<http://data.europa.eu/949/concepts/gaugings/427> skos:prefLabel "AFM 427"@en .
+<http://data.europa.eu/949/concepts/gaugings/428> skos:prefLabel "EBV3_reduziert"@en .
+<http://data.europa.eu/949/concepts/gaugings/429> skos:prefLabel "EBV3"@en .
+<http://data.europa.eu/949/concepts/gaugings/430> skos:prefLabel "EBV4"@en .
+<http://data.europa.eu/949/concepts/gaugings/431> skos:prefLabel "EBV1"@en .
+<http://data.europa.eu/949/concepts/gaugings/432> skos:prefLabel "EBV2"@en .
+<http://data.europa.eu/949/concepts/gaugings/433> skos:prefLabel "AF4.0 – EP"@en .
+<http://data.europa.eu/949/concepts/gaugings/434> skos:prefLabel "AF4.1 – EP"@en .
+<http://data.europa.eu/949/concepts/gaugings/435> skos:prefLabel "AF4.2 – EP"@en .
+<http://data.europa.eu/949/concepts/gaugings/436> skos:prefLabel "AF4.0 – IP"@en .
+<http://data.europa.eu/949/concepts/gaugings/437> skos:prefLabel "AF4.1 – IP"@en .
+<http://data.europa.eu/949/concepts/gaugings/438> skos:prefLabel "AF4.2 – IP"@en .
+<http://data.europa.eu/949/concepts/gaugings/50> skos:prefLabel "DE3"@en .
+<http://data.europa.eu/949/concepts/gaugings/510> skos:prefLabel "AI4.0-E"@en .
+<http://data.europa.eu/949/concepts/gaugings/520> skos:prefLabel "AI4.0-I"@en .
+<http://data.europa.eu/949/concepts/gaugings/530> skos:prefLabel "GE14"@en .
+<http://data.europa.eu/949/concepts/gaugings/540> skos:prefLabel "GEC14"@en .
+<http://data.europa.eu/949/concepts/gaugings/541> skos:prefLabel "ZOV 7"@en .
+<http://data.europa.eu/949/concepts/gaugings/60> skos:prefLabel "G2"@en .
+<http://data.europa.eu/949/concepts/gaugings/70> skos:prefLabel "GB1"@en .
+<http://data.europa.eu/949/concepts/gaugings/80> skos:prefLabel "GB2"@en .
+<http://data.europa.eu/949/concepts/gaugings/90> skos:prefLabel "BE1"@en .
+<http://data.europa.eu/949/concepts/gaugings/GaugingProfiles> skos:prefLabel "Gauging Profiles"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/10> skos:prefLabel "750"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/20> skos:prefLabel "1000"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/30> skos:prefLabel "1435"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/40> skos:prefLabel "1520"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/50> skos:prefLabel "1524"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/60> skos:prefLabel "1600"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/70> skos:prefLabel "1668"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/80> skos:prefLabel "760"@en .
+<http://data.europa.eu/949/concepts/nominal-track-gauges/NominalTrackGauges> skos:prefLabel "Nominal Track Gauges"@en .
