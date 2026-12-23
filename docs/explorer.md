@@ -50,5 +50,6 @@ in GitHub). Set up once in the Cloudflare dashboard:
    record when the zone is on the same account.
 7. Optional: **Metrics → Web Analytics** on the project (cookieless, as on viaferra.eu).
 
-GitHub Pages stays as it is: it serves the vocabulary and rules pages that the w3id.org
-identifiers redirect to (`scripts/site.py`, `.github/workflows/pages.yml`).
+The same site serves the vocabulary and the rules as pages and as Turtle (`/ns`, `/rules`,
+`/ns.ttl`, `/rules.ttl`, `/shapes.ttl`; `scripts/term_pages.py`): the w3id.org identifiers redirect
+there (`w3id/.htaccess`). Like the explorer, they show `main`; a tag's files are on GitHub.

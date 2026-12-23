@@ -6,6 +6,10 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Changed
+- The vocabulary and rules pages and Turtle files are on https://rules.viaferra.eu only (`/ns`,
+  `/rules`), and the w3id.org redirects point there. GitHub Pages is no longer used.
+
 ## [1.1.1] - 2026-12-23
 
 ### Added

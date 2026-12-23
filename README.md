@@ -24,7 +24,7 @@ drivers and exceptional transport, use **[ViaFerra](https://viaferra.eu)**
 | [`explorer/`](explorer), [`docs/explorer.md`](docs/explorer.md) | The rules explorer at [rules.viaferra.eu](https://rules.viaferra.eu) (Cloudflare Pages): the rules in plain words, with examples checked by TripleTrail. |
 
 The terms resolve: `https://w3id.org/rinf-routing/ns#key` and `https://w3id.org/rinf-routing/rules#axleLoad`
-open their entry on this repository's GitHub Pages site, or the Turtle with `Accept: text/turtle`.
+open their entry on [rules.viaferra.eu](https://rules.viaferra.eu), or the Turtle with `Accept: text/turtle`.
 
 ## Using the rules
 
@@ -43,8 +43,7 @@ run the checks:
 ```sh
 pip install -r requirements.txt
 pytest -q                 # the rules conform to the shapes; every rule has its cases
-python scripts/site.py    # the GitHub Pages site (w3id targets), in _site/
-python scripts/explorer.py # the rules explorer (rules.viaferra.eu), in dist/
+python scripts/explorer.py # rules.viaferra.eu: the explorer and the w3id targets, in dist/
 ```
 
 Note the change in [CHANGELOG.md](CHANGELOG.md) and tag a release (`vX.Y.Z`: a new rule or a

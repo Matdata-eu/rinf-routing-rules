@@ -1,14 +1,12 @@
-"""Build the GitHub Pages site: the vocabulary and the rules as Turtle and as HTML pages whose
-anchors are the terms' local names, so https://w3id.org/rinf-routing/ns#key lands on the term.
-
-    python scripts/site.py _site
+"""The vocabulary and the rules as Turtle and as HTML pages whose anchors are the terms' local
+names, so https://w3id.org/rinf-routing/ns#key lands on the term. scripts/explorer.py writes them
+into the site it builds (rules.viaferra.eu).
 """
 
 from __future__ import annotations
 
 import html
 import shutil
-import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal, Namespace, URIRef
@@ -105,28 +103,10 @@ def rules(g: Graph) -> str:
     )
 
 
-def main(out: Path) -> None:
-    if out.exists():
-        shutil.rmtree(out)
-    out.mkdir(parents=True)
-    vocab = Graph().parse(ROOT / "ontology" / "rr.ttl")
-    rule_set = Graph().parse(ROOT / "rules" / "rules.ttl")
+def write(out: Path) -> None:
+    """The Turtle files and the term pages the w3id.org identifiers redirect to."""
     shutil.copy(ROOT / "ontology" / "rr.ttl", out / "ns.ttl")
     shutil.copy(ROOT / "ontology" / "rr-shapes.ttl", out / "shapes.ttl")
     shutil.copy(ROOT / "rules" / "rules.ttl", out / "rules.ttl")
-    (out / "ns.html").write_text(vocabulary(vocab))
-    (out / "rules.html").write_text(rules(rule_set))
-    (out / "index.html").write_text(
-        _page(
-            "RINF Routing rules and vocabulary",
-            "The vehicle compatibility rules RINF Routing and RINF Atlas check trains against the EU "
-            'Register of Infrastructure (RINF) with, and the vocabulary they use: <a href="rules.html">rules</a>, '
-            '<a href="ns.html">vocabulary</a>, <a href="shapes.ttl">SHACL shapes</a>.',
-            "",
-        )
-    )
-    (out / ".nojekyll").write_text("")
-
-
-if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "_site"))
+    (out / "ns.html").write_text(vocabulary(Graph().parse(ROOT / "ontology" / "rr.ttl")))
+    (out / "rules.html").write_text(rules(Graph().parse(ROOT / "rules" / "rules.ttl")))
