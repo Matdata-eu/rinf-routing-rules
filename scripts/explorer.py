@@ -225,7 +225,7 @@ def profile_values(key: str, train: dict):
             return None, "not_applicable", text(RULES, r, RR.notApplicableReason) + "."
     nones = set(RULES.objects(r, COMPAT.noneValue))
     if nones & set(values):
-        return None, "not_applicable", "The train has its own traction (diesel): it does not need a power supply here."
+        return None, "not_applicable", "The train has its own energy supply (diesel): it does not need an electrified line here."
     return also_fits(r, values), None, ""
 
 
@@ -450,7 +450,7 @@ ROUTES = [
 ROUTE_KEYS = ["wheelSetGauge", "energySupplySystem", "gaugingProfile", "trainLength"]
 CHOICES = {
     "traction": [
-        ("diesel", "Diesel locomotive", "Own traction: runs with or without a contact line", [CLS["40"]]),
+        ("diesel", "Diesel locomotive", "Own energy supply: runs with or without a contact line", [CLS["40"]]),
         ("ac25", "Electric, 25 kV AC", "Needs a contact line at AC 25 kV 50 Hz", [ESS.AC10]),
         ("ac15", "Electric, 15 kV AC", "Needs a contact line at AC 15 kV 16.7 Hz", [ESS.AC20]),
         ("bimode", "Bi-mode, 25 kV AC + diesel", "Electric where it can, diesel where it must", [ESS.AC10, CLS["40"]]),
