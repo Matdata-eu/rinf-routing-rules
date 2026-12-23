@@ -22,7 +22,10 @@ jobs:
       - run: pip install -r requirements.txt
       - name: The rules conform to the shapes, every rule has its cases
         run: pytest -q
-      - name: The Pages site builds
-        run: python scripts/site.py _site
       - name: The rules explorer builds and its examples give the expected results
         run: python scripts/explorer.py dist
+      - name: The w3id.org identifiers lead to pages of the site
+        run: |
+          for page in $(grep -o 'rules.viaferra.eu/[a-z.]*' w3id/.htaccess | cut -d/ -f2 | sort -u); do
+            test -s "dist/$page" || test -s "dist/$page.html" || { echo "::error::no $page in dist"; exit 1; }
+          done

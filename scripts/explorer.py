@@ -25,6 +25,8 @@ from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import RDF, RDFS, SH
 
+import term_pages
+
 ROOT = Path(__file__).resolve().parents[1]
 RR = Namespace("http://w3id.org/rinf-routing/ns#")
 RULE = Namespace("http://w3id.org/rinf-routing/rules#")
@@ -661,10 +663,7 @@ def main(out: Path) -> None:
         "version": text(VOCAB, URIRef("http://w3id.org/rinf-routing/ns"), URIRef("http://www.w3.org/2002/07/owl#versionInfo")),
     }
     (out / "data.js").write_text("window.RULES_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
-    # the Turtle, so the explorer's links work on its own domain too
-    shutil.copy(ROOT / "rules" / "rules.ttl", out / "rules.ttl")
-    shutil.copy(ROOT / "ontology" / "rr.ttl", out / "ns.ttl")
-    shutil.copy(ROOT / "ontology" / "rr-shapes.ttl", out / "shapes.ttl")
+    term_pages.write(out)  # the Turtle and the term pages: the w3id.org targets
     print(f"explorer: {len(data['rules'])} rules, {len(demo['combos'])} trains in the demo -> {out}")
 
 

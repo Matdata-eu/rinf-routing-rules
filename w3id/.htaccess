@@ -20,26 +20,26 @@ RewriteEngine on
 # --- Vocabulary: /ns ------------------------------------------------------
 
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^ns$ https://matdata-eu.github.io/rinf-routing-rules/ns.ttl [R=303,L]
-RewriteRule ^ns\.ttl$ https://matdata-eu.github.io/rinf-routing-rules/ns.ttl [R=303,L]
-RewriteRule ^ns$ https://matdata-eu.github.io/rinf-routing-rules/ns.html [R=303,L]
+RewriteRule ^ns$ https://rules.viaferra.eu/ns.ttl [R=303,L]
+RewriteRule ^ns\.ttl$ https://rules.viaferra.eu/ns.ttl [R=303,L]
+RewriteRule ^ns$ https://rules.viaferra.eu/ns [R=303,L]
 
 # --- Compatibility rules: /rules -----------------------------------------
 
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.ttl [R=303,L]
-RewriteRule ^rules\.ttl$ https://matdata-eu.github.io/rinf-routing-rules/rules.ttl [R=303,L]
-RewriteRule ^rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.html [R=303,L]
+RewriteRule ^rules$ https://rules.viaferra.eu/rules.ttl [R=303,L]
+RewriteRule ^rules\.ttl$ https://rules.viaferra.eu/rules.ttl [R=303,L]
+RewriteRule ^rules$ https://rules.viaferra.eu/rules [R=303,L]
 
 # --- Named graphs: /graph/... --------------------------------------------
 # The rules graph holds rules.ttl. The others are internal to RINF Routing,
 # built from RINF; they lead to the overview page.
 
 RewriteCond %{HTTP_ACCEPT} text/turtle
-RewriteRule ^graph/rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.ttl [R=303,L]
-RewriteRule ^graph/rules$ https://matdata-eu.github.io/rinf-routing-rules/rules.html [R=303,L]
-RewriteRule ^graph/ https://matdata-eu.github.io/rinf-routing-rules/ [R=303,L]
+RewriteRule ^graph/rules$ https://rules.viaferra.eu/rules.ttl [R=303,L]
+RewriteRule ^graph/rules$ https://rules.viaferra.eu/rules [R=303,L]
+RewriteRule ^graph/ https://rules.viaferra.eu/ [R=303,L]
 
 # --- Everything else -----------------------------------------------------
 
-RewriteRule ^$ https://matdata-eu.github.io/rinf-routing-rules/ [R=302,L]
+RewriteRule ^$ https://rules.viaferra.eu/ [R=302,L]
