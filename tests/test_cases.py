@@ -2,7 +2,7 @@
 
 The cases in rules/tests/<key>.yaml are data: a Turtle track and a train per result. This test
 checks they are complete and well formed, and that each rule's messages render with both
-values. RINF Routing's evaluator runs them and checks each result.
+values. tests/test_checker.py runs them, and so does ViaFerra's evaluator.
 """
 
 from __future__ import annotations
@@ -97,6 +97,10 @@ def test_messages_render_with_both_values(key):
     elif (rule, RR.brakingDistance, None) in RULES:
         # the train's side is a deceleration or a declared distance: the estimate's note names it (#316)
         assert "EDGE" in text
+    elif len(list(RULES.objects(rule, COMPAT.field))) > 1:
+        # a record compares several values at once (raised pantographs and their spacing): a bare list
+        # of them reads as nonsense, so the sentence says what is not allowed
+        assert "TRAIN" in text and "Wagon 12" in text
     else:
         assert "EDGE" in text and "TRAIN" in text
     missing = next(m for m in RULES.objects(rule, RR.messageWhenMissing) if m.language == "en")

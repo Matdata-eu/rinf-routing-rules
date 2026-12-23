@@ -4,14 +4,25 @@ A static site that shows what the rules say: first in plain words (a train, a fe
 result), then, in SHACL mode, the Turtle of the rule, the train profile, the SHACL shapes the
 rule compiles to for that train, and the SHACL report on the tracks.
 
+| Page | What |
+|---|---|
+| `/` | Try a train: a route on five made-up tracks |
+| `/one-rule` | One rule at a time: a small table for four rules |
+| `/all-rules` | Every rule with one example that fits and one that does not. `/all-rules#<key>` has the rule's table, its special cases and, in SHACL mode, the shape TripleTrail checked |
+| `/how-it-works` | From a rule to a level |
+| `/ns`, `/rules` | The terms, for the w3id.org identifiers |
+
 | Path | What |
 |---|---|
-| [`explorer/`](../explorer) | The page: `index.html`, `app.js`, `style.css`, fonts (IBM Plex, SIL Open Font Licence), `_headers` for Cloudflare Pages, `robots.txt` and `sitemap.xml`. Without `404.html`, Pages answers every unknown address with the home page |
-| [`scripts/explorer.py`](../scripts/explorer.py) | The build: copies `explorer/` and writes `data.js` from `rules/rules.ttl`, `ontology/rr.ttl` and `rules/tests/` |
+| [`explorer/`](../explorer) | `layout.html` (header and footer), `pages/` (one file per page, its title, menu name, description and scripts on top), `site.js` (shared), a script per page, `style.css`, fonts (IBM Plex, SIL Open Font Licence), `_headers` for Cloudflare Pages, `robots.txt`. Without `404.html`, Pages answers every unknown address with the home page |
+| [`scripts/explorer.py`](../scripts/explorer.py) | The build: writes the pages, `sitemap.xml` and `data/*.js` from `rules/rules.ttl`, `ontology/` and `rules/tests/` |
+| [`scripts/examples.py`](../scripts/examples.py) | The trains and tracks of the All rules tables, and the test cases in words |
+| [`scripts/checker.py`](../scripts/checker.py) | The result of one rule for one train on one track |
 
 ```sh
 pip install -r requirements.txt
-python scripts/explorer.py dist      # then open dist/index.html
+python scripts/explorer.py dist
+npx wrangler pages dev dist          # serves /all-rules from all-rules.html, as Cloudflare does
 ```
 
 ## Where the texts come from
@@ -22,16 +33,23 @@ wrong:
 - results: TripleTrail running `rules/rules.ttl` on the examples;
 - a finding's sentence: `sh:message`, `rr:messageWhenMissing`, `rr:noneReason`,
   `rr:notApplicableReason` or `rr:missingReason` of the rule;
-- names of power supplies, gauges and gauging profiles: ERA's `skos:prefLabel`, in
+- names of values: ERA's `skos:prefLabel`, in
   [`ontology/era-labels.ttl`](../ontology/era-labels.ttl). `python scripts/era_labels.py` reads
-  them again, `--check` compares. The build stops on a concept without a name;
+  them again, `--check` compares. Where ERA has no name, or only a code ("1" for ETCS L1, "Y+2"
+  for SIL 2), [`ontology/explorer-names.ttl`](../ontology/explorer-names.ttl) has one, with an
+  explanation where the term needs it. The build stops on a concept without a name;
 - the sentence of a pass, and of a train without a value, has no source in the rules. The page
   marks it "Explanation". The introductions are the site's own words too.
 
 ## Where the examples come from
 
-- **All rules** lists every `compat:Rule` with its label, comment, class, scope, mitigations,
-  messages and the cases in `rules/tests/<key>.yaml`. A new rule shows up without any change here.
+- **All rules**: `scripts/checker.py` resolves what TripleTrail does not read (implied and unknown
+  values, options, linked tunnels, a train without the system, not applicable), and has TripleTrail
+  compile the rule for the train and validate the track, for every comparison. The braking distance
+  is computed, since SHACL cannot. `tests/test_checker.py` runs every case of `rules/tests`
+  through it. A new rule shows up with its cases; give it a table in `scripts/examples.py`.
+  `scripts/examples_expected.yaml` holds the levels of the tables: the build stops when one
+  changes, and `python scripts/explorer.py dist --accept` takes the new ones. Review that diff.
 - **Try a train** and **One rule at a time** use made-up tracks and trains defined in
   `scripts/explorer.py` (`SEGMENTS`, `CHOICES`, `MATRICES`). For each train the script writes the
   train profile the planner writes (`engine/stopgap/profiles.py`: nothing for a rule whose
@@ -43,10 +61,6 @@ wrong:
   compiles them into one shape.
 - The build stops when a result differs from `EXPECT` in the script, so a rule change that
   changes an example is noticed in CI rather than on the site.
-
-The train profile (what the planner writes for a train) is written by the script for the rules
-the examples use: power supply, track gauge, gauging profile and train length. Other rules are
-shown in the catalogue with their cases.
 
 ## Hosting: Cloudflare Pages
 

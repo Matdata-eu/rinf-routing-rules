@@ -2,6 +2,8 @@
 first in plain words (a train, a few tracks, a result), then as the SHACL that checks it.
 
     python scripts/explorer.py dist
+    python scripts/explorer.py dist --accept    after a rule change: take the new results of the
+                                                tables as the expected ones (review the diff)
 
 Everything shown is read from rules/rules.ttl, ontology/rr.ttl and rules/tests/. The examples
 run on TripleTrail itself (the `tripletrail` Python package, in process): it compiles each rule
@@ -9,12 +11,16 @@ for the example train into SHACL (rail:compatibilityShapes, as its route filter 
 validates the example tracks against those shapes, and every result on the page comes from that
 report, so the plain result and the technical one cannot drift apart. The build fails when a
 result differs from what the example expects.
+
+"Try a train" and "One rule at a time" run here, on whole tracks. The "All rules" page has examples
+for every rule: scripts/examples.py lists them and scripts/checker.py works them out.
 """
 
 from __future__ import annotations
 
 import itertools
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -25,7 +31,9 @@ from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
 from rdflib.namespace import RDF, RDFS, SH, SKOS
 
+import examples
 import term_pages
+from checker import Checker
 
 ROOT = Path(__file__).resolve().parents[1]
 RR = Namespace("http://w3id.org/rinf-routing/ns#")
@@ -67,6 +75,8 @@ LEVELS = {
 RULES = Graph().parse(ROOT / "rules" / "rules.ttl")
 VOCAB = Graph().parse(ROOT / "ontology" / "rr.ttl")
 ERA_LABELS = Graph().parse(ROOT / "ontology" / "era-labels.ttl")  # scripts/era_labels.py
+NAMES = Graph().parse(ROOT / "ontology" / "explorer-names.ttl")  # where ERA has none, or only a code
+EXPECTED = ROOT / "scripts" / "examples_expected.yaml"  # the results of the tables, per train
 
 
 def text(g: Graph, s, p) -> str:
@@ -78,10 +88,15 @@ def text(g: Graph, s, p) -> str:
 
 
 def label(term) -> str:
-    """ERA's name of a concept, a vocabulary term's label, or the IRI's last part."""
+    """ERA's name of a concept (or the site's, ontology/explorer-names.ttl), a vocabulary term's
+    label, or the IRI's last part."""
     s = str(term)
+    if isinstance(term, Literal):
+        return s
+    if s.startswith("urn:"):  # a made-up track's own parts
+        return s.rsplit(":", 1)[-1]
     if s.startswith(str(ERA) + "concepts/"):
-        name = ERA_LABELS.value(URIRef(s), SKOS.prefLabel)
+        name = NAMES.value(URIRef(s), SKOS.prefLabel) or ERA_LABELS.value(URIRef(s), SKOS.prefLabel)
         if name is None:
             raise SystemExit(f"no name for <{s}> in ontology/era-labels.ttl: see scripts/era_labels.py")
         return str(name)
@@ -129,48 +144,54 @@ def snippets() -> dict[str, str]:
 
 
 def catalogue() -> list[dict]:
-    snips = snippets()
+    snips, checker = snippets(), Checker(RULES, label)
+    tables = examples.tables(label)
     rules = []
-    for r in RULES.subjects(RDF.type, COMPAT.Rule):
-        key = text(RULES, r, RR.key)
+    for key, r in checker.by_key.items():
         name = str(r)[len(str(RULE)) :]
         case_file = ROOT / "rules" / "tests" / f"{key}.yaml"
         cases = yaml.safe_load(case_file.read_text())["cases"] if case_file.exists() else []
-        mitigations = sorted(
-            RULES.objects(r, RR.mitigation), key=lambda m: int(VOCAB.value(m, RR.rank) or 99)
-        )
-        category = RULES.value(r, RR.category)
+        if key not in tables and key not in examples.SITUATIONS:
+            print(f"explorer: {key} has no table in scripts/examples.py, only its cases")
+        mitigations = sorted(RULES.objects(r, RR.mitigation), key=lambda m: int(VOCAB.value(m, RR.rank) or 99))
+        technical = RULES.value(r, RR.category) == RR.Technical
         derogable = str(RULES.value(r, RR.derogable)).lower() == "true"
         rules.append(
             {
                 "key": key,
-                "name": name,
                 "label": text(RULES, r, RDFS.label) or key,
-                "comment": text(RULES, r, RDFS.comment),
+                "comment": re.sub(r"\s*\((rr:|rinf-atlas)[^)]*\)", "", text(RULES, r, RDFS.comment)),
                 "group": text(RULES, r, RR.paramGroup) or "Other",
                 "order": int(RULES.value(r, RR.order) or 999),
-                "category": "technical" if category == RR.Technical else "operational",
-                "derogable": derogable,
-                "level": ("D" if derogable else "E") if category == RR.Technical else "C",
-                "scope": label(RULES.value(r, RR.scope)),
-                "unit": text(RULES, r, RR.unit),
+                "level": ("D" if derogable else "E") if technical else "C",
                 "mitigations": [label(m) for m in mitigations],
-                "message": text(RULES, r, SH.message),
-                "missing": text(RULES, r, RR.messageWhenMissing),
-                "constraint": qname(RULES.value(r, COMPAT.constraint)),
                 "turtle": snips.get(name, ""),
-                "cases": [
-                    {
-                        "expect": c["expect"],
-                        "why": c.get("why", ""),
-                        "track": c["track"].strip(),
-                        "train": json.dumps(c["train"], ensure_ascii=False),
-                    }
-                    for c in cases
-                ],
+                **examples.page(checker, key, cases, tables.get(key), label, NAMES, pretty),
             }
         )
-    return sorted(rules, key=lambda x: (x["order"], x["key"]))
+    rules.sort(key=lambda x: (x["order"], x["key"]))
+    groups = list(dict.fromkeys(x["group"] for x in rules))
+    return sorted(rules, key=lambda x: groups.index(x["group"]))
+
+
+def verify_tables(rules: list[dict], accept: bool) -> None:
+    """Stop when a table's result is not the one in EXPECTED: a rule change has to be seen."""
+    got = {
+        x["key"]: {t["n"]: "".join(c["l"] for c in row) for t, row in zip(x["trains"], x["cells"])} for x in rules if "cells" in x
+    }
+    if accept:
+        head = "# The level of each result in the All rules tables, track by track. Written by\n# scripts/explorer.py --accept; review the diff.\n"
+        EXPECTED.write_text(head + yaml.safe_dump(got, allow_unicode=True, width=200))
+        return
+    want = yaml.safe_load(EXPECTED.read_text())
+    wrong = [
+        f"{k} / {t}: expected {want.get(k, {}).get(t)}, got {got.get(k, {}).get(t)}"
+        for k in sorted({*want, *got})
+        for t in {**want.get(k, {}), **got.get(k, {})}
+        if want.get(k, {}).get(t) != got.get(k, {}).get(t)
+    ]
+    if wrong:
+        raise SystemExit("\n".join(wrong) + "\nIf the rule change is meant to do this, run with --accept.")
 
 
 # ---------------------------------------------------------------------------------------------
@@ -586,7 +607,7 @@ def matrices() -> list[dict]:
                 train["service"] = t[3]
             res = check(train, tracks, [m["key"]], {m["key"]: m["set_by"]})
             rows.append({"name": name, "icon": icon, **res})
-        out.append({k: m[k] for k in ("key", "title", "intro")} | {"tracks": cols, "trains": rows})
+        out.append({k: m[k] for k in ("key", "title", "intro")} | {"turtle": snippets()[m["key"]]} | {"tracks": cols, "trains": rows})
     return out
 
 
@@ -629,26 +650,65 @@ def verify(mats: list[dict], demo: dict) -> None:
     assert worst["bimode|GC|450|passenger"] == "D"  # GC on the GB mountain line
 
 
-def main(out: Path) -> None:
+# --- the pages --------------------------------------------------------------------------------
+
+PAGES = ("index", "one-rule", "all-rules", "how-it-works")  # in the order of the menu
+SITE = "https://rules.viaferra.eu/"
+
+
+def write_pages(out: Path, values: dict[str, str]) -> None:
+    """explorer/pages/*.html in explorer/layout.html. A page starts with its title, its name in the
+    menu, its description and its scripts, one per line, as `<!-- key: value -->`."""
+    layout = (ROOT / "explorer" / "layout.html").read_text()
+    pages = {}
+    for name in PAGES:
+        source = (ROOT / "explorer" / "pages" / f"{name}.html").read_text()
+        meta = dict(re.findall(r"^<!-- (\w+): (.*) -->$", source, re.M))
+        pages[name] = (meta, re.sub(r"^<!-- \w+: .* -->\n", "", source, flags=re.M))
+    for name, (meta, body) in pages.items():
+        path = "" if name == "index" else name
+        nav = "\n".join(
+            f'      <a href="/{"" if n == "index" else n}"{" aria-current=\"page\"" if n == name else ""}>{m["menu"]}</a>'
+            for n, (m, _) in pages.items()
+        )
+        scripts = "\n".join(f'<script src="/{x}"></script>' for x in meta["scripts"].split())
+        html = layout.replace("{{body}}", body.rstrip())
+        for k, v in {**meta, **values, "url": SITE + path, "nav": nav, "scripts": scripts}.items():
+            html = html.replace("{{" + k + "}}", v)
+        if "{{" in html:
+            raise SystemExit(f"{name}.html: no value for {html[html.index('{{') :][:40]}")
+        (out / f"{name}.html").write_text(html)
+    urls = "\n".join(f"  <url><loc>{SITE}{'' if n == 'index' else n}</loc></url>" for n in PAGES)
+    (out / "sitemap.xml").write_text(
+        f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}\n</urlset>\n'
+    )
+
+
+def main(out: Path, accept: bool = False) -> None:
     if out.exists():
         shutil.rmtree(out)
-    shutil.copytree(ROOT / "explorer", out)
+    shutil.copytree(ROOT / "explorer", out, ignore=shutil.ignore_patterns("pages", "layout.html"))
     mats = matrices()
     demo = route_demo()
     verify(mats, demo)
+    rules = catalogue()
+    verify_tables(rules, accept)
+    common = {"levels": {k: {"short": v[0], "help": v[1]} for k, v in LEVELS.items()}}
     data = {
-        "levels": {k: {"short": v[0], "help": v[1]} for k, v in LEVELS.items()},
-        "prefixes": PREFIX_TTL,
-        "demo": demo,
-        "matrices": mats,
-        "rules": catalogue(),
-        "compileQuery": COMPILE.replace("KEY", "energySupplySystem"),
-        "version": text(VOCAB, URIRef("http://w3id.org/rinf-routing/ns"), URIRef("http://www.w3.org/2002/07/owl#versionInfo")),
+        "try": {**common, "demo": demo, "compileQuery": COMPILE.replace("KEY", "energySupplySystem")},
+        "one-rule": {**common, "matrices": mats},
+        "all-rules": {**common, "rules": rules},
     }
-    (out / "data.js").write_text("window.RULES_DATA = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")) + ";\n")
+    (out / "data").mkdir()
+    for name, content in data.items():
+        text_ = json.dumps(content, ensure_ascii=False, separators=(",", ":"))
+        (out / "data" / f"{name}.js").write_text(f"window.RULES_DATA = {text_};\n")
+    version = text(VOCAB, URIRef("http://w3id.org/rinf-routing/ns"), URIRef("http://www.w3.org/2002/07/owl#versionInfo"))
+    write_pages(out, {"rules": str(len(rules)), "version": f"v{version}" if version else ""})
     term_pages.write(out)  # the Turtle and the term pages: the w3id.org targets
-    print(f"explorer: {len(data['rules'])} rules, {len(demo['combos'])} trains in the demo -> {out}")
+    print(f"explorer: {len(rules)} rules, {len(demo['combos'])} trains in the demo -> {out}")
 
 
 if __name__ == "__main__":
-    main(Path(sys.argv[1] if len(sys.argv) > 1 else "dist"))
+    args = [a for a in sys.argv[1:] if a != "--accept"]
+    main(Path(args[0] if args else "dist"), accept="--accept" in sys.argv)

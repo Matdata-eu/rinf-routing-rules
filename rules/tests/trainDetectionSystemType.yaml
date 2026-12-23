@@ -6,22 +6,22 @@ cases:
   - expect: pass
     why: both have a value and the constraint holds
     track: |
-      <urn:track> era:trainDetectionSystem <urn:tds1>, <urn:tds2> . <urn:tds1> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/track-circuit> . <urn:tds2> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/wheeldetector> .
-    train: {"trainDetectionSystemType": ["http://data.europa.eu/949/concepts/train-detection/track-circuit", "http://data.europa.eu/949/concepts/train-detection/wheeldetector", "http://data.europa.eu/949/concepts/train-detection/loop"]}
+      <urn:track> era:trainDetectionSystem <urn:tds1>, <urn:tds2> . <urn:tds1> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/10> . <urn:tds2> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/20> .
+    train: {"trainDetectionSystemType": ["http://data.europa.eu/949/concepts/train-detection/10", "http://data.europa.eu/949/concepts/train-detection/20", "http://data.europa.eu/949/concepts/train-detection/30"]}
   - expect: fail
     why: both have a value and the constraint does not hold
     track: |
-      <urn:track> era:trainDetectionSystem <urn:tds1>, <urn:tds2> . <urn:tds1> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/track-circuit> . <urn:tds2> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/wheeldetector> .
-    train: {"trainDetectionSystemType": ["http://data.europa.eu/949/concepts/train-detection/track-circuit"]}
+      <urn:track> era:trainDetectionSystem <urn:tds1>, <urn:tds2> . <urn:tds1> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/10> . <urn:tds2> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/20> .
+    train: {"trainDetectionSystemType": ["http://data.europa.eu/949/concepts/train-detection/10"]}
   - expect: unknown
     why: the track has no value
     track: |
       <urn:track> a era:RunningTrack .
-    train: {"trainDetectionSystemType": ["http://data.europa.eu/949/concepts/train-detection/track-circuit", "http://data.europa.eu/949/concepts/train-detection/wheeldetector", "http://data.europa.eu/949/concepts/train-detection/loop"]}
+    train: {"trainDetectionSystemType": ["http://data.europa.eu/949/concepts/train-detection/10", "http://data.europa.eu/949/concepts/train-detection/20", "http://data.europa.eu/949/concepts/train-detection/30"]}
   - expect: not_checked
     why: the train has no value
     track: |
-      <urn:track> era:trainDetectionSystem <urn:tds1>, <urn:tds2> . <urn:tds1> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/track-circuit> . <urn:tds2> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/wheeldetector> .
+      <urn:track> era:trainDetectionSystem <urn:tds1>, <urn:tds2> . <urn:tds1> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/10> . <urn:tds2> era:trainDetectionSystemType <http://data.europa.eu/949/concepts/train-detection/20> .
     train: {}
   - expect: pass
     why: ERATV's axle counters stand for RINF's wheel detector (rr:valueAlias)

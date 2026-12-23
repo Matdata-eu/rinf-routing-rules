@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{{url}}">
+<meta property="og:site_name" content="ViaFerra">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<script>
+  // theme and mode before the first paint
+  (function () {
+    var t = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#10273F" stroke="#2c4a69"/><path d="M9 13 22.5 52 37.5 13h16" fill="none" stroke="#FFF" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M31.6 29H47" stroke="#F5B700" stroke-width="6.5" stroke-linecap="round"/></svg>
+      <span>Rules explorer<small>RINF Routing rules · by ViaFerra</small></span>
+    </a>
+    <nav aria-label="Pages">
+{{nav}}
+    </nav>
+    <div class="mode" role="group" aria-label="Show">
+      <button type="button" data-mode="plain" aria-pressed="true">Plain words</button>
+      <button type="button" data-mode="shacl" aria-pressed="false">SHACL</button>
+    </div>
+    <button class="icon-btn" type="button" id="theme" aria-label="Switch light or dark theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn btn-signal cta-top" href="https://app.viaferra.eu" rel="noopener">Try ViaFerra</a>
+  </div>
+</header>
+
+<main id="main">
+{{body}}
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>RINF Routing rules {{version}}, by <a href="https://matdata.eu" rel="noopener">MatData</a>, the makers of <a href="https://viaferra.eu" rel="noopener">ViaFerra</a>.<br>Rules, vocabulary and cases: <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>. Data sources: ERA's RINF, ERATV and the ERA vocabulary.</p>
+    <p>The trains and tracks here are made up to show the rules.<br>For real routes on the EU network, <a href="https://app.viaferra.eu" rel="noopener">try ViaFerra</a>.</p>
+  </div>
+</footer>
+
+{{scripts}}
+</body>
+</html>

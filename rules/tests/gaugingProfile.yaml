@@ -6,20 +6,20 @@ cases:
   - expect: pass
     why: both have a value and the constraint holds
     track: |
-      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/GC> .
-    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/GC"]}
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
   - expect: fail
     why: both have a value and the constraint does not hold
     track: |
-      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/GC> .
-    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/GA"]}
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/10> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
   - expect: unknown
     why: the track has no value
     track: |
       <urn:track> a era:RunningTrack .
-    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/GC"]}
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
   - expect: not_checked
     why: the train has no value
     track: |
-      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/GC> .
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
     train: {}

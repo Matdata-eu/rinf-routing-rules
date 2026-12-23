@@ -7,11 +7,22 @@ Atlas vendor a tag.
 ## Unreleased
 
 ### Added
+- The rules explorer has examples for every rule: a page per rule with a table of trains against
+  tracks, its special cases and the reason of each result (`/all-rules`). "Try a train", "One rule
+  at a time" and "How it works" are pages of their own; old links still work.
+- `scripts/checker.py` checks a rule with every construct of docs/rules.md, on TripleTrail, and
+  `tests/test_checker.py` runs all cases of `rules/tests` with it. Until now only ViaFerra ran them.
 - `rr:noneReason`: why a rule with `compat:noneValue` does not concern a train that has that
   value. On `energySupplySystem` and `contactLineSystemType`: the train has its own energy supply.
   No result changes.
 
 ### Changed
+- Sentences that read badly once the values were filled in are reworded: `energySupplySystem`,
+  `raisedPantographs`, `etcsLevel`, `safeConsistLength`, `magneticBrake`, `eddyCurrentBrake`,
+  `regenerativeBrake` and `fireCategory`. `raisedPantographs` no longer has `{edge}`, which was a
+  bare list of counts and distances. The comment of `etcsLevel` says that a train without ETCS is
+  not compatible where ETCS is the only system. No result changes.
+- Test cases use codes from ERA's lists where they had made-up ones.
 - The vocabulary and rules pages and Turtle files are on https://rules.viaferra.eu only (`/ns`,
   `/rules`), and the w3id.org redirects point there. GitHub Pages is no longer used.
 - The rules explorer takes its sentences from `rules.ttl` and the names of power supplies, gauges

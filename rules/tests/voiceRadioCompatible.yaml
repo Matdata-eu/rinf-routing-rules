@@ -10,7 +10,7 @@ cases:
     why: the leading cab has not passed the track's value
     track: |
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
-    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/30"]}
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/80"]}
   - expect: unknown
     why: the track has no value
     track: |
