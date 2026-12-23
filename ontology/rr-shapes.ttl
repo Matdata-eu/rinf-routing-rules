@@ -6,6 +6,7 @@
 @prefix rr:     <http://w3id.org/rinf-routing/ns#> .
 @prefix rrsh:   <http://w3id.org/rinf-routing/shapes#> .
 @prefix compat: <http://w3id.org/tripletrail/compat#> .
+@prefix era:    <http://data.europa.eu/949/> .
 @prefix sh:     <http://www.w3.org/ns/shacl#> .
 @prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
@@ -143,9 +144,10 @@ rrsh:impliedValue sh:path rr:impliedValue ;
     sh:node [
         sh:property [ sh:path rr:path ; sh:minCount 1 ; sh:maxCount 1 ] ,
             [ sh:path rr:when ; sh:minCount 1 ; sh:maxCount 1 ] ,
-            [ sh:path rr:value ; sh:minCount 1 ; sh:maxCount 1 ] ;
+            [ sh:path rr:value ; sh:minCount 1 ; sh:maxCount 1 ] ,
+            [ sh:path rr:over ; sh:in ( era:notApplicable era:notYetAvailable ) ] ;
     ] ;
-    sh:message "An rr:impliedValue has one rr:path, one rr:when and one rr:value." .
+    sh:message "An rr:impliedValue has one rr:path, one rr:when and one rr:value; its rr:over is era:notApplicable or era:notYetAvailable." .
 
 rrsh:option sh:path rr:option ;
     sh:node [

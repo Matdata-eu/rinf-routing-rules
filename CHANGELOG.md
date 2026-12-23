@@ -6,6 +6,20 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+## [1.1.1] - 2026-12-23
+
+### Added
+- The rules explorer has a canonical address, `robots.txt`, a sitemap and a real 404 page.
+
+### Fixed
+- `energySupplySystem`: a contact line of type "Not electrified" that also says its energy supply
+  system does not apply is not electrified again, instead of unknown. v1.1.0 read about 20,000
+  running tracks without wires that way (DE 8,422, FR 5,190, CZ 2,466, PL 1,697, SK 1,524), so an
+  electric train could be routed over them. The new `rr:over era:notApplicable` on an
+  `rr:impliedValue` says which RINF statement it still applies over (Matdata-eu/viaferra#792).
+
+## [1.1.0] - 2026-12-21
+
 ### Added
 - `rr:whenNotApplicable rr:Unknown`, the counterpart of `rr:whenMissing`: a track that states the
   rule's parameter not applicable is unknown for the rule rather than not applicable
@@ -15,14 +29,6 @@ Atlas vendor a tag.
   a train builder, one-rule tables and every rule's cases, and in SHACL mode the shapes
   TripleTrail compiles each rule to for the example train and its SHACL report. The examples run
   on TripleTrail (the `tripletrail` Python package) at build time.
-- The rules explorer has a canonical address, `robots.txt`, a sitemap and a real 404 page.
-
-### Fixed
-- `energySupplySystem`: a contact line of type "Not electrified" that also says its energy supply
-  system does not apply is not electrified again, instead of unknown. v1.1.0 read about 20,000
-  running tracks without wires that way (DE 8,422, FR 5,190, CZ 2,466, PL 1,697, SK 1,524), so an
-  electric train could be routed over them. The new `rr:over era:notApplicable` on an
-  `rr:impliedValue` says which RINF statement it still applies over (Matdata-eu/viaferra#792).
 
 ### Changed
 - An `rr:impliedValue` applies only where RINF states nothing about the parameter the rule reads:
