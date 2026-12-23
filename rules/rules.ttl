@@ -276,7 +276,7 @@ rule:energySupplySystem a compat:Rule ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:RaisedPantographs ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
-    sh:message "The track supplies {edge} and the vehicle expects {vehicle}."@en ;
+    sh:message "Power supply on the track: {edge}. The train runs on: {vehicle}."@en ;
     rr:messageWhenMissing "RINF has no power supply system for this track."@en .
 
 rule:contactLineSystemType a compat:Rule ;
@@ -503,7 +503,7 @@ rule:raisedPantographs a compat:Rule ;
     rr:category rr:Operational ;
     rr:scope rr:RaisedPantographs ;
     rr:mitigation rr:ReplanTrain, rr:OtherRoute ;
-    sh:message "At the train's speed the track allows {edge} (raised pantographs, spacing in m) and the train has {vehicle} raised, set by {setBy}."@en ;
+    sh:message "At the train's speed the track does not allow {vehicle} raised pantographs, or not this close together, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no raised pantograph requirement for this track at the train's speed."@en .
 
 # An input: not checked on its own, read by the raised pantographs rule's spacing field.
@@ -524,7 +524,7 @@ rule:pantographSpacing a rr:Input ;
 
 rule:etcsLevel a compat:Rule ;
     rdfs:label "ETCS level on board"@en ;
-    rdfs:comment "The track has one of the ETCS levels the on-board equipment supports. Or one of the train's class B systems (rr:anyOf). Pick \"No ETCS installed\" for a vehicle without ETCS: it runs where the track has level N, 0 or NTC, and a track that declares ETCS not applicable counts as level N."@en ;
+    rdfs:comment "The track has one of the ETCS levels the on-board equipment supports, or one of the train's class B systems (rr:anyOf). Pick \"No ETCS installed\" for a vehicle without ETCS: it runs on its class B system, and is not compatible where ETCS is the only system on the track."@en ;
     rr:key "etcsLevel" ;
     rr:order 70 ;
     rr:anyOf "trainProtection" ;
@@ -541,7 +541,7 @@ rule:etcsLevel a compat:Rule ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
-    sh:message "The track has ETCS {edge} and the leading cab supports {vehicle}, set by {setBy}."@en ;
+    sh:message "ETCS on the track: {edge}. ETCS in the leading cab: {vehicle}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no ETCS level for this track."@en .
 
 rule:etcsSystemCompatibility a compat:Rule ;
@@ -1089,7 +1089,7 @@ rule:safeConsistLength a compat:Rule ;
     rr:category rr:Operational ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
-    sh:message "The track needs safe consist length information ({edge}) and the leading cab gives {vehicle}, set by {setBy}."@en ;
+    sh:message "Safe consist length information the track needs: {edge}. In the leading cab: {vehicle}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF does not say whether this track needs safe consist length information."@en .
 
 rule:automaticDroppingDevice a compat:Rule ;
@@ -1183,7 +1183,7 @@ rule:magneticBrake a compat:Rule ;
     rr:category rr:Operational ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:ReplanTrain, rr:OtherRoute ;
-    sh:message "The track allows the magnetic track brake as {edge} and the train uses it as {vehicle}, set by {setBy}."@en ;
+    sh:message "Magnetic track brake on this track: {edge}. The train's magnetic track brake: {vehicle}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF does not say whether this track allows a magnetic track brake."@en .
 
 # An input: whether the vehicles can prevent the use of the brake (ERATV 4.7.4.1.2). A failure of
@@ -1221,7 +1221,7 @@ rule:eddyCurrentBrake a compat:Rule ;
     rr:category rr:Operational ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:ReplanTrain, rr:OtherRoute ;
-    sh:message "The track allows the eddy current brake as {edge} and the train uses it as {vehicle}, set by {setBy}."@en ;
+    sh:message "Eddy current brake on this track: {edge}. The train's eddy current brake: {vehicle}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF does not say whether this track allows an eddy current brake."@en .
 
 # An input: whether the vehicles can prevent the use of the brake (ERATV 4.7.4.3.2). A failure of
@@ -1259,7 +1259,7 @@ rule:regenerativeBrake a compat:Rule ;
     rr:category rr:Operational ;
     rr:scope rr:RaisedPantographs ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
-    sh:message "The contact line takes back braking energy as {edge} and the train's regenerative brake is {vehicle}, set by {setBy}."@en ;
+    sh:message "Feeding braking energy back into the contact line: {edge}. The train's regenerative brake: {vehicle}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF does not say whether this contact line takes back braking energy."@en .
 
 # ---- tunnels ----
@@ -1293,5 +1293,5 @@ rule:fireCategory a compat:Rule ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:OtherRoute, rr:ReplanTrain ;
-    sh:message "A tunnel of the track requires fire category {edge} and the train is {vehicle}, set by {setBy}."@en ;
+    sh:message "Fire safety category in a tunnel of this track: {edge}. The train: {vehicle}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no fire safety category for a tunnel of this track."@en .

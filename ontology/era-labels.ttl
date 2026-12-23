@@ -1,11 +1,73 @@
 # Written by scripts/era_labels.py from https://graph.data.era.europa.eu/repositories/rinf-plus; do not edit.
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
+<http://data.europa.eu/949/concepts/axle-monitoring/AxleBearingMonitoring> skos:prefLabel "Axle Bearing Condition Monitoring"@en .
+<http://data.europa.eu/949/concepts/axle-monitoring/eratv/Not_applicable_due_to_low_travelling_speed_acc_to_iDeBo_Assessment> skos:prefLabel "Not applicable due to low travelling speed (acc. to iDeBo-Assessment)"@en .
+<http://data.europa.eu/949/concepts/axle-monitoring/eratv/Onboard> skos:prefLabel "Onboard equipped (OP)"@en .
+<http://data.europa.eu/949/concepts/axle-monitoring/eratv/SpecificCase> skos:prefLabel "Other (to be provided)"@en .
+<http://data.europa.eu/949/concepts/axle-monitoring/eratv/Trackside> skos:prefLabel "Detectable by line side"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/10> skos:prefLabel "Overhead contact line (OCL)"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/20> skos:prefLabel "Third Rail"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/30> skos:prefLabel "Fourth Rail"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/40> skos:prefLabel "Not electrified"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/ContactLineSystems> skos:prefLabel "Contact Line Systems"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/10> skos:prefLabel "copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/20> skos:prefLabel "plain carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/30> skos:prefLabel "copper steel"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/40> skos:prefLabel "copper alloy"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/50> skos:prefLabel "impregnated carbon (% of metallic content)"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/60> skos:prefLabel "carbon with additive material"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/70> skos:prefLabel "carbon with cladded copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/80> skos:prefLabel "sintered copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/ContactStripMaterials> skos:prefLabel "Contact strip materials"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/1950-mm-sk-carbon-with-additive-material-1450-mm-it-si-carbon-with-additive-material-and-coated-with-copper> skos:prefLabel "1950 mm (SK): Carbon with additive material / 1450 mm (IT/SI): Carbon with additive material and coated with copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/1950-mm-sk-carbon-with-additive-material-1450-mm-si-carbon-with-additive-material-and-coated-with-copper> skos:prefLabel "1950 mm (SK): Carbon with additive material / 1450 mm (SI): Carbon with additive material and coated with copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/and-coated-with-copper> skos:prefLabel "and coated with copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon> skos:prefLabel "Carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-and-copper-kasperowsy-type> skos:prefLabel "Carbon and copper (Kasperowsy type)"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-and-steel> skos:prefLabel "Carbon and Steel"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-bh424c> skos:prefLabel "CARBON BH424C"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-loaded-copper-called-high-intensity> skos:prefLabel "Carbon loaded copper called \"high intensity\""@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-steel-grease> skos:prefLabel "carbon, steel, grease"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-additive-material> skos:prefLabel "Carbon with additive material"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-additive-material-and-coated-with-copper> skos:prefLabel "Carbon with additive material and coated with copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-additive-material-sk01acu> skos:prefLabel "carbon with additive material SK01ACu"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-cladded-copper> skos:prefLabel "Carbon with cladded copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-cladded-copper-kasperowski-type-> skos:prefLabel "Carbon with cladded copper ( Kasperowski type)"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-cladded-copper-steel-winter> skos:prefLabel "Carbon with cladded copper, Steel (winter)"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-copper-inserts> skos:prefLabel "Carbon with copper inserts"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-metal> skos:prefLabel "Carbon with metal"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/composite-carbon> skos:prefLabel "Composite Carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper> skos:prefLabel "Copper"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper-and-steel> skos:prefLabel "Copper and steel"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper-steel> skos:prefLabel "copper - steel"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper-the-locomotive-shall-be-equipped-with-carbon-contact-strips-before-13-06-2021> skos:prefLabel "Copper. The locomotive shall be equipped with carbon contact strips before 13/06/2021"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper-with-additive-material> skos:prefLabel "Copper with additive material"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/en-gjl-200> skos:prefLabel "EN-GJL-200"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/gemetalliseerd-kool> skos:prefLabel "Gemetalliseerd kool"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/graphite> skos:prefLabel "Graphite"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/graphite-carbon> skos:prefLabel "graphite carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/if-permitted-by-rinf-impregnated-carbon-with-cladded-copper-are-allowed> skos:prefLabel "If permitted by RINF: impregnated carbon with cladded copper are allowed"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/impregnated-carbon-with-additive-material> skos:prefLabel "Impregnated carbon with additive material"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/metalized-carbon> skos:prefLabel "metalized carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/metallised-carbon-sk85-cu> skos:prefLabel "metallised carbon SK85 Cu"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/metallized-carbon> skos:prefLabel "Metallized carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/mixed-material-kasperosky-type-> skos:prefLabel "Mixed material (Kasperosky type)"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/n-a-shoegear> skos:prefLabel "N/A - shoegear"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/n-a-third-rail-shoegear> skos:prefLabel "N/A Third Rail shoegear"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/none> skos:prefLabel "None"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/not-applicable> skos:prefLabel "Not applicable"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/plain-carbon> skos:prefLabel "Plain carbon"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/rh85m6> skos:prefLabel "RH85M6"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/sk85acu> skos:prefLabel "SK85ACu"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/spheroidal-graphite-cast-iron> skos:prefLabel "spheroidal graphite cast iron"@en .
+<http://data.europa.eu/949/concepts/contact-strip-materials/eratv/steel-winter-> skos:prefLabel "Steel (winter)"@en .
+<http://data.europa.eu/949/concepts/eddy-current-braking/10> skos:prefLabel "allowed"@en .
+<http://data.europa.eu/949/concepts/eddy-current-braking/20> skos:prefLabel "allowed under conditions"@en .
+<http://data.europa.eu/949/concepts/eddy-current-braking/30> skos:prefLabel "allowed only for emergency brake"@en .
+<http://data.europa.eu/949/concepts/eddy-current-braking/40> skos:prefLabel "allowed under conditions only for emergency brake"@en .
+<http://data.europa.eu/949/concepts/eddy-current-braking/50> skos:prefLabel "not allowed"@en .
+<http://data.europa.eu/949/concepts/eddy-current-braking/EddyCurrentBraking> skos:prefLabel "Eddy Current Braking"@en .
 <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> skos:prefLabel "AC 25kV-50Hz"@en .
 <http://data.europa.eu/949/concepts/energy-supply-systems/AC20> skos:prefLabel "AC 15kV-16.7Hz"@en .
 <http://data.europa.eu/949/concepts/energy-supply-systems/DC30> skos:prefLabel "DC 3kV"@en .
@@ -15,7 +77,175 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/energy-supply-systems/DC80> skos:prefLabel "DC 600 V"@en .
 <http://data.europa.eu/949/concepts/energy-supply-systems/DC90> skos:prefLabel "DC 850V"@en .
 <http://data.europa.eu/949/concepts/energy-supply-systems/EnergySupplySystems> skos:prefLabel "Energy Supply Systems"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1-2kv> skos:prefLabel "1.2kV"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1000V-ac-16-2-3hz> skos:prefLabel "1000V AC 16 2/3Hz"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1000v-ac-50hz> skos:prefLabel "1000V AC 50Hz"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/1500v-ac-50hz> skos:prefLabel "1500V AC 50Hz"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/3x400v-50hz> skos:prefLabel "3x400V 50Hz"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/autonomous> skos:prefLabel "Autonomous"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/dc-1-5kv-specific-case-fr> skos:prefLabel "DC 1.5kV (Specific Case FR)"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/hybrid> skos:prefLabel "hybrid"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/none-for-hauled-passenger-vehicles-and-special-vehicles> skos:prefLabel "None (for hauled passenger vehicles and special vehicles)"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/eratv/three-phase> skos:prefLabel "Three-phase alternator 28V 100A, 2 Accumulators in series connection, 24V Vehicle electrical system voltage"@en .
 <http://data.europa.eu/949/concepts/energy-supply-systems/notFitted> skos:prefLabel "Not Fitted"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/20> skos:prefLabel "1"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/30> skos:prefLabel "2"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/50> skos:prefLabel "0"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/60> skos:prefLabel "NTC"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/70> skos:prefLabel "ETCS under construction"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/80> skos:prefLabel "3"@en .
+<http://data.europa.eu/949/concepts/etcs-levels/ETCSLevels> skos:prefLabel "ETCS Levels"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/10> skos:prefLabel "Not Defined"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/101> skos:prefLabel "ESC-NL-01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/102> skos:prefLabel "ESC-NL-02"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/103> skos:prefLabel "ESC-NL-03"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/105> skos:prefLabel "ESC-NL-05"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/106> skos:prefLabel "ESC-NL-06"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/107> skos:prefLabel "ESC-NL-07"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/108> skos:prefLabel "ESC-NL-08"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/109> skos:prefLabel "ESC-NL-09"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/110> skos:prefLabel "ESC-NL-10"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/111> skos:prefLabel "ESC-NL-11"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/112> skos:prefLabel "ESC-NL-12"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/113> skos:prefLabel "ESC-NL-13"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/114> skos:prefLabel "ESC-NL-14"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/115> skos:prefLabel "ESC-NL-15"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/116> skos:prefLabel "ESC-NL-16"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/117> skos:prefLabel "ESC-NL-17"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/118> skos:prefLabel "ESC-NL-18"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/119> skos:prefLabel "ESC-NL-19"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/120> skos:prefLabel "ESC-NL-20"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/121> skos:prefLabel "ESC-NL-21"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/122> skos:prefLabel "ESC-NL-22"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/123> skos:prefLabel "ESC-NL-23"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/124> skos:prefLabel "ESC-NL-24"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/125> skos:prefLabel "ESC-NL-25"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/126> skos:prefLabel "ESC-NL-26"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/127> skos:prefLabel "ESC-NL-27"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/128> skos:prefLabel "ESC-NL-28"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/20> skos:prefLabel "ESC-EU-0"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/201> skos:prefLabel "ESC-FR-01-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/202> skos:prefLabel "ESC-FR-02-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/203> skos:prefLabel "ESC-FR-03-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/204> skos:prefLabel "ESC-FR-04-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/205> skos:prefLabel "ESC-FR-05-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/206> skos:prefLabel "ESC-FR-06-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/207> skos:prefLabel "ESC-FR-07-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/208> skos:prefLabel "ESC-FR-08-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/209> skos:prefLabel "ESC-FR-09-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/210> skos:prefLabel "ESC-FR-10-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/211> skos:prefLabel "ESC-FR-11-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/212> skos:prefLabel "ESC-FR-12-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/213> skos:prefLabel "ESC-FR-13-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/214> skos:prefLabel "ESC-FR-14-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/215> skos:prefLabel "ESC-FR-15-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/216> skos:prefLabel "ESC-FR-16-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/217> skos:prefLabel "ESC-FR-17-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/218> skos:prefLabel "ESC-FR-18-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/219> skos:prefLabel "ESC-FR-19-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/220> skos:prefLabel "ESC-FR-20-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/221> skos:prefLabel "ESC-FR-21-SF"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/222> skos:prefLabel "ESC-FR-22-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/223> skos:prefLabel "ESC-FR-23-LB"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/224> skos:prefLabel "ESC-FR-27-LGVEE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/225> skos:prefLabel "ESC-FR-28-LGVEE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/226> skos:prefLabel "ESC-FR-29-LGVEE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/227> skos:prefLabel "ESC-FR-30-LGVEE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/228> skos:prefLabel "ESC-FR-31-LGVEE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/229> skos:prefLabel "ESC-FR-32-LGVEE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/230> skos:prefLabel "ESC-BE-02-L2FS"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/231> skos:prefLabel "ESC-BE-03-L1LS"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/237> skos:prefLabel "ESC-IT-06-RFI-1.0_L2_AVp_DD_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/239> skos:prefLabel "ESC-PL-01-L1"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/240> skos:prefLabel "ESC-PL-02-L1LS"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/241> skos:prefLabel "ESC-PL-03-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/242> skos:prefLabel "ESC-PL-04-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/243> skos:prefLabel "ESC-NO-01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/245> skos:prefLabel "ESC-IT-09-RFI-2.0_L1_Cs_CHIASSO_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/246> skos:prefLabel "ESC-IT-10-RFI-2.1_L2_Cs_NOPD_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/247> skos:prefLabel "ESC-IT-11-RFI-2.0_L1_Cs_PTLU_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/248> skos:prefLabel "ESC-BE-01-L1FS"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/249> skos:prefLabel "ESC-BE-04-LGV3_4"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/250> skos:prefLabel "ESC-DK-01-East"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/251> skos:prefLabel "ESC-DK-02-West"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/252> skos:prefLabel "ESC-AT-01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/253> skos:prefLabel "ESC-FR-24-AA"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/254> skos:prefLabel "ESC-FR-25-AD"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/255> skos:prefLabel "ESC-FR-26-AE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/256> skos:prefLabel "ESC-FR-33-SEA"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/257> skos:prefLabel "ESC-FR-34-SEA"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/258> skos:prefLabel "ESC-FR-35-BPL"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/259> skos:prefLabel "ESC-FR-36-BPL"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/260> skos:prefLabel "ESC-IT-12-RFI-2.0_L1_Cs_ISDO_CH_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/261> skos:prefLabel "ESC-IT-13-RFI-2.0_L1_Cs_PTLU_CH_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/263> skos:prefLabel "ESC-IT-15-RFI_2.1_L1_Cs_VENTIMIGLIA_FR_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/266> skos:prefLabel "ESC-PL-05-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/267> skos:prefLabel "ESC-PL-06-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/268> skos:prefLabel "ESC-CZ-01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/269> skos:prefLabel "ESC-CZ-02"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/270> skos:prefLabel "ESC-RO-01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/271> skos:prefLabel "ESC-DE-01-B2_L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/272> skos:prefLabel "ESC-DE-02-B3_L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/273> skos:prefLabel "ESC-NO-02"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/280> skos:prefLabel "ESC-CH-01-L1LS"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/281> skos:prefLabel "ESC-CH-02-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/282> skos:prefLabel "ESC-CH-03-L1LSL2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/283> skos:prefLabel "ESC-LU-01-RFN"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/284> skos:prefLabel "ESC-LU-02-MSM"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/285> skos:prefLabel "ESC-LU-03-IG"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/286> skos:prefLabel "ESC-DE-03-B3_L1LS"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/287> skos:prefLabel "ESC-DE-05-B3-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/288> skos:prefLabel "ESC-DE-08-B3-L2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/289> skos:prefLabel "ESC-IT-24-RFI_B2_L2AV_AF_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/290> skos:prefLabel "ESC-IT-25-RFI_B2_L2AV_HR_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/291> skos:prefLabel "ESC-IT-26-RFI_B3_L2s_HR_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/292> skos:prefLabel "ESC-IT-27-RFI_B3_L2s_AF_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/293> skos:prefLabel "ESC-IT-28-RFI_2.1_L1_Cs_VENTIMIGLIA_IT_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/294> skos:prefLabel "ESC-IT-29-RFI_B3_L1LS_NAZIONALE_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/295> skos:prefLabel "ESC-IT-30-RFI_B3_L1RI_NAZIONALE_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/296> skos:prefLabel "ESC-IT-31-RFI_2.0_L1_Cs_ISDO_IT_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/297> skos:prefLabel "ESC-IT-32-RFI_2.0_L1_Cs_PTLU_IT_01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/298> skos:prefLabel "ESC-SI-01"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/299> skos:prefLabel "ESC-FR-38-LGVSE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/30> skos:prefLabel "ESC-SE-01-HiL2"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/300> skos:prefLabel "ESC-FR-39-LGVSE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/301> skos:prefLabel "ESC-FR-40-LGVSE"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/302> skos:prefLabel "ESC-ES-111"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/303> skos:prefLabel "ESC-ES-112"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/304> skos:prefLabel "ESC-ES-122"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/305> skos:prefLabel "ESC-ES-132"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/50> skos:prefLabel "ESC-SE-03-L3"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/60> skos:prefLabel "ESC-SE-04-HiL2B3"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/70> skos:prefLabel "ESC-SE-05-BoL2B3"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/71> skos:prefLabel "ESC-ES-211"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/72> skos:prefLabel "ESC-ES-221"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/73> skos:prefLabel "ESC-ES-231"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/74> skos:prefLabel "ESC-ES-232"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/75> skos:prefLabel "ESC-ES-241"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/76> skos:prefLabel "ESC-ES-251"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/77> skos:prefLabel "ESC-ES-262"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/78> skos:prefLabel "ESC-ES-271"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/79> skos:prefLabel "ESC-ES-281"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/80> skos:prefLabel "ESC-ES-292"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/81> skos:prefLabel "ESC-ES-311"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/82> skos:prefLabel "ESC-ES-312"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/83> skos:prefLabel "ESC-ES-321"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/84> skos:prefLabel "ESC-ES-332"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/85> skos:prefLabel "ESC-ES-341"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/86> skos:prefLabel "ESC-ES-351"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/87> skos:prefLabel "ESC-ES-381"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/88> skos:prefLabel "ESC-ES-412"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/89> skos:prefLabel "ESC-ES-422"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/90> skos:prefLabel "ESC-ES-432"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/91> skos:prefLabel "ESC-ES-441"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/92> skos:prefLabel "ESC-ES-511"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/93> skos:prefLabel "ESC-ES-521"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/94> skos:prefLabel "ESC-ES-541"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/95> skos:prefLabel "ESC-SE-07"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/96> skos:prefLabel "ESC-ES-442"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/ETCSSystemCompatibilities> skos:prefLabel "ETCS System Compatibilities"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/eratv/ESC-NP-CCS7-4a> skos:prefLabel "ESC-NP-CCS7.4a"@en .
+<http://data.europa.eu/949/concepts/etcs-system-compatibilities/eratv/Not-applicable> skos:prefLabel "Not applicable"@en .
 <http://data.europa.eu/949/concepts/gaugings/10> skos:prefLabel "GA"@en .
 <http://data.europa.eu/949/concepts/gaugings/100> skos:prefLabel "BE2"@en .
 <http://data.europa.eu/949/concepts/gaugings/110> skos:prefLabel "BE3"@en .
@@ -95,6 +325,102 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/gaugings/80> skos:prefLabel "GB2"@en .
 <http://data.europa.eu/949/concepts/gaugings/90> skos:prefLabel "BE1"@en .
 <http://data.europa.eu/949/concepts/gaugings/GaugingProfiles> skos:prefLabel "Gauging Profiles"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/csn-28-0312> skos:prefLabel "ČSN 28 0312"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/de3-lower-parts-gi2> skos:prefLabel "DE3 (Lower parts GI2)"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/dk1> skos:prefLabel "DK1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/g1-gi1> skos:prefLabel "G1+GI1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/g1-gi2> skos:prefLabel "G1/GI2"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/g1-gl1> skos:prefLabel "G1/Gl1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/g1-up-and-gi2-down> skos:prefLabel "G1 up and GI2 down"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/g1-with-gic2-upper-parts> skos:prefLabel "G1 with GIC2 upper parts"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/g2-gl1-with-timber-casette-20-feet> skos:prefLabel "G2/Gl1 (with timber cassette 20 feet)"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/galibo-renfe-01-10-86> skos:prefLabel "Galibo Renfe 01/10/86"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/gb-gi2> skos:prefLabel "GB/GI2"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/gb-m6> skos:prefLabel "GB-M6"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/gc-gl1> skos:prefLabel "GC/Gl1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/gl1> skos:prefLabel "Gl1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/n01> skos:prefLabel "NO1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/nl-dutch-network> skos:prefLabel "NL (Dutch network)"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/nntr-bek-1465-bilag-3> skos:prefLabel "NNTR BEK 1465 Bilag 3"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/ocf-02> skos:prefLabel "OCF-02"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/per-altesse-greater-3250-mm-previsto-505-1> skos:prefLabel "per altezze > a 3250 mm eccede il profilo max di costruzione previsto dalla fiche 505-1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/per-altesse-less-3250-mm-rispetta-uic-505-1> skos:prefLabel "Per altezze <= a 3250 mm rispetta la fiche UIC 505-1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/uic-505-1> skos:prefLabel "UIC 505-1"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/uic-505-1-excluding-doorsteps> skos:prefLabel "UIC 505-1 excluding the doorsteps."@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/w6a-uk-network> skos:prefLabel "W6a (UK network)"@en .
+<http://data.europa.eu/949/concepts/gaugings/eratv/w6a-upper-lower-sectors-uk-network> skos:prefLabel "W6a upper and lower sectors (UK network)"@en .
+<http://data.europa.eu/949/concepts/ice-conditions/IceConditions> skos:prefLabel "Ice Conditions"@en .
+<http://data.europa.eu/949/concepts/ice-conditions/Nominal> skos:prefLabel "Nominal"@en .
+<http://data.europa.eu/949/concepts/ice-conditions/S1> skos:prefLabel "S1"@en .
+<http://data.europa.eu/949/concepts/ice-conditions/S2> skos:prefLabel "S2"@en .
+<http://data.europa.eu/949/concepts/ice-conditions/S3> skos:prefLabel "S3"@en .
+<http://data.europa.eu/949/concepts/ice-conditions/Severe> skos:prefLabel "Severe"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/01> skos:prefLabel "UIC Radio Chapter 1-4"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/02> skos:prefLabel "UIC Radio Chapter 1-4+6"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/03> skos:prefLabel "UIC Radio Chapter 1- 4 + 6 [Irish system]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/04> skos:prefLabel "UIC Radio Chapter 1-4+6+7"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/05> skos:prefLabel "BR 1845"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/06> skos:prefLabel "BR 1609"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/07> skos:prefLabel "FS ETACS and GSM"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/08> skos:prefLabel "UIC Radio Chapter 1-4 [TTT radio system installed at Cascais line]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/09> skos:prefLabel "TTT radio system CP_N [RSC – Rádio Solo-Comboio]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/10> skos:prefLabel "PKP radio system"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/100> skos:prefLabel "None"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/11> skos:prefLabel "VR trainr"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/12> skos:prefLabel "TRS — The Czech Railways radio system"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/13> skos:prefLabel "LDZ radio system"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/14> skos:prefLabel "CH — Greek Railways radio system [VHF]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/15> skos:prefLabel "UIC Radio Chapter Bulgaria"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/16> skos:prefLabel "The Estonian radio system"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/17> skos:prefLabel "The Lithuanian radio system"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/18> skos:prefLabel "Analogue radio network simplex 450 MHz UIC [Channel C]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/19> skos:prefLabel "Analogue Radio Germany - UIC 751"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/20> skos:prefLabel "BOSCH [160 MHz]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/21> skos:prefLabel "GSM-P"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/22> skos:prefLabel "Analogue radio system simplex Multikom 160 MHz and 450 MHz"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/23> skos:prefLabel "OMEGA [160 MHz]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/24> skos:prefLabel "RDZ - in compliance with UIC 751-3"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/25> skos:prefLabel "RETB [voice]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/26> skos:prefLabel "Radio Network of CFR"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/27> skos:prefLabel "SRO [160 MHz]"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/28> skos:prefLabel "Shunting Radio Communication System"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/29> skos:prefLabel "ZUGFUNK 95"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/30> skos:prefLabel "ZUGFUNK 2000"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/31> skos:prefLabel "Analogue railway radio system [RDU] - in compliance with UIC 751-3"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/32> skos:prefLabel "SRD/SRV"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/33> skos:prefLabel "DMR"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/34> skos:prefLabel "Analogue radio network simplex/semiduplex 160 MHz"@en .
+<http://data.europa.eu/949/concepts/legacy-radio-systems/LegacyRadioSystems> skos:prefLabel "Legacy Radio Systems"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/10> skos:prefLabel "A"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/100> skos:prefLabel "D4xL"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/110> skos:prefLabel "E4"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/120> skos:prefLabel "E5"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/130> skos:prefLabel "RA1"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/140> skos:prefLabel "RA2"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/150> skos:prefLabel "RA3"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/160> skos:prefLabel "RA4"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/170> skos:prefLabel "RA5"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/180> skos:prefLabel "RA6"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/190> skos:prefLabel "RA7"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/20> skos:prefLabel "B1"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/200> skos:prefLabel "RA8"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/210> skos:prefLabel "RA9"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/220> skos:prefLabel "RA10"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/230> skos:prefLabel "HS17"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/30> skos:prefLabel "B2"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/40> skos:prefLabel "C2"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/50> skos:prefLabel "C3"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/60> skos:prefLabel "C4"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/70> skos:prefLabel "D2"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/80> skos:prefLabel "D3"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/90> skos:prefLabel "D4"@en .
+<http://data.europa.eu/949/concepts/load-capability-line-categories/LoadCapabilityLineCategories> skos:prefLabel "Load capability line categories"@en .
+<http://data.europa.eu/949/concepts/magnetic-braking/10> skos:prefLabel "allowed"@en .
+<http://data.europa.eu/949/concepts/magnetic-braking/20> skos:prefLabel "allowed under conditions"@en .
+<http://data.europa.eu/949/concepts/magnetic-braking/30> skos:prefLabel "allowed under conditions only for emergency brake"@en .
+<http://data.europa.eu/949/concepts/magnetic-braking/40> skos:prefLabel "allowed only for emergency brake"@en .
+<http://data.europa.eu/949/concepts/magnetic-braking/50> skos:prefLabel "not allowed"@en .
+<http://data.europa.eu/949/concepts/magnetic-braking/MagneticBraking> skos:prefLabel "Magnetic Braking"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/10> skos:prefLabel "750"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/20> skos:prefLabel "1000"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/30> skos:prefLabel "1435"@en .
@@ -104,3 +430,275 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/nominal-track-gauges/70> skos:prefLabel "1668"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/80> skos:prefLabel "760"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/NominalTrackGauges> skos:prefLabel "Nominal Track Gauges"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/10> skos:prefLabel "Not Defined"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/100> skos:prefLabel "RSC-PL-01-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/110> skos:prefLabel "RSC-ES-05-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/111> skos:prefLabel "RSC-ES-05.LEOPOL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/112> skos:prefLabel "RSC-ES-05.PEDORE-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/113> skos:prefLabel "RSC-ES-05.GENERAL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/114> skos:prefLabel "RSC-ES-03.GENERAL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/115> skos:prefLabel "RSC-ES-03.SPECIFIC-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/160> skos:prefLabel "RSC-CH-01-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/20> skos:prefLabel "RSC-EU-0"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/50> skos:prefLabel "RSC-ES-03-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/501> skos:prefLabel "RSC-ES-03.ALBALI-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/502> skos:prefLabel "RSC-ES-03.ANTGRA-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/503> skos:prefLabel "RSC-ES-03.CHATO-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/504> skos:prefLabel "RSC-ES-03.BAFI-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/505> skos:prefLabel "RSC-ES-03.CORMAL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/506> skos:prefLabel "RSC-ES-03.SAGTOL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/507> skos:prefLabel "RSC-ES-03.MADBCN-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/508> skos:prefLabel "RSC-ES-03.MADVLL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/509> skos:prefLabel "RSC-ES-03.MONMUR-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/510> skos:prefLabel "RSC-ES-03.MOTVLCALB-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/511> skos:prefLabel "RSC-ES-03.OLMPED-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/512> skos:prefLabel "RSC-ES-05.PLACACBAD-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/513> skos:prefLabel "RSC-ES-03.TORMOT-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/514> skos:prefLabel "RSC-ES-03.VALLEOBUR-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/515> skos:prefLabel "RSC-ES-03.VILTAR-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/516> skos:prefLabel "RSC-ES-05.HOSMAT-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/60> skos:prefLabel "RSC-ES-04-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/61> skos:prefLabel "RSC-ES-04.LAXAVA-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/62> skos:prefLabel "RSC-ES-04.ORESAN-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/63> skos:prefLabel "RSC-ES-04.ARAVIL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/64> skos:prefLabel "RSC-ES-04.GENERAL-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/70> skos:prefLabel "RSC-SE-01-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/80> skos:prefLabel "RSC-FR-01-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/90> skos:prefLabel "RSC-AT-01-D"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/RadioSystemCompatibilitiesData> skos:prefLabel "Radio System Compatibilities Data"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/eratv/RSC-NP-CCS7-4a> skos:prefLabel "RSC-NP-CCS7.4a"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-data/eratv/not-applicable> skos:prefLabel "Not applicable"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/10> skos:prefLabel "Not Defined"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/100> skos:prefLabel "RSC-AT-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/110> skos:prefLabel "RSC-BE-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/120> skos:prefLabel "RSC-RO-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/130> skos:prefLabel "RSC-ES-05-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/140> skos:prefLabel "RSC-DE-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/150> skos:prefLabel "RSC-LU-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/160> skos:prefLabel "RSC-CH-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/180> skos:prefLabel "RSC-PT-02-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/190> skos:prefLabel "RSC-PL-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> skos:prefLabel "RSC-EU-0"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> skos:prefLabel "RSC-ES-03-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60> skos:prefLabel "RSC-ES-04-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/70> skos:prefLabel "RSC-SE-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/80> skos:prefLabel "RSC-FR-01-V"@en .
+<http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/RadioSystemCompatibilitiesVoice> skos:prefLabel "Radio System Compatibilities Voice"@en .
+<http://data.europa.eu/949/concepts/regenerative-braking/10> skos:prefLabel "allowed"@en .
+<http://data.europa.eu/949/concepts/regenerative-braking/20> skos:prefLabel "allowed under conditions"@en .
+<http://data.europa.eu/949/concepts/regenerative-braking/30> skos:prefLabel "allowed only for emergency brake"@en .
+<http://data.europa.eu/949/concepts/regenerative-braking/40> skos:prefLabel "allowed under conditions only for emergency brake"@en .
+<http://data.europa.eu/949/concepts/regenerative-braking/50> skos:prefLabel "not allowed"@en .
+<http://data.europa.eu/949/concepts/regenerative-braking/RegenerativeBraking> skos:prefLabel "Regenerative Braking"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/10> skos:prefLabel "Requires Cat. A"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/20> skos:prefLabel "Requires Cat. B"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/30> skos:prefLabel "none"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/Categories> skos:prefLabel "Rolling Stock Fire Categories"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/10> skos:prefLabel "Cat. A"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/20> skos:prefLabel "Cat. B"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/no-category-acceptable-in-unnels-shorter-then-1km> skos:prefLabel "No category (Acceptable in tunnels shorter then 1 km)"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/not-applicable> skos:prefLabel "Not applicable"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/otm> skos:prefLabel "OTM"@en .
+<http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/srt-tsi> skos:prefLabel "SRT TSI Freight Locomotive / Self-propelling Unit"@en .
+<http://data.europa.eu/949/concepts/safe-consist-length/00> skos:prefLabel "N"@en .
+<http://data.europa.eu/949/concepts/safe-consist-length/02> skos:prefLabel "Y+2"@en .
+<http://data.europa.eu/949/concepts/safe-consist-length/04> skos:prefLabel "Y+4"@en .
+<http://data.europa.eu/949/concepts/safe-consist-length/SafeConsistLengthNecessary> skos:prefLabel "Safe Consistent Length required with SIL"@en .
+<http://data.europa.eu/949/concepts/temperature-ranges/10> skos:prefLabel "T1"@en .
+<http://data.europa.eu/949/concepts/temperature-ranges/20> skos:prefLabel "T2"@en .
+<http://data.europa.eu/949/concepts/temperature-ranges/30> skos:prefLabel "T3"@en .
+<http://data.europa.eu/949/concepts/temperature-ranges/40> skos:prefLabel "Tx"@en .
+<http://data.europa.eu/949/concepts/temperature-ranges/TemperatureRanges> skos:prefLabel "Temperature ranges"@en .
+<http://data.europa.eu/949/concepts/train-detection/10> skos:prefLabel "track circuit"@en .
+<http://data.europa.eu/949/concepts/train-detection/20> skos:prefLabel "wheel detector"@en .
+<http://data.europa.eu/949/concepts/train-detection/30> skos:prefLabel "Loop"@en .
+<http://data.europa.eu/949/concepts/train-detection/A0_TC> skos:prefLabel "Band A0 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A10_TC> skos:prefLabel "Band A10 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A11_TC> skos:prefLabel "Band A11 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A1_AC> skos:prefLabel "Band A1 for Axle Counters"@en .
+<http://data.europa.eu/949/concepts/train-detection/A1_TC> skos:prefLabel "Band A1 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A2_AC> skos:prefLabel "Band A2 for Axle Counters"@en .
+<http://data.europa.eu/949/concepts/train-detection/A2_TC> skos:prefLabel "Band A2 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A3_AC> skos:prefLabel "Band A3 for Axle Counters"@en .
+<http://data.europa.eu/949/concepts/train-detection/A3_TC> skos:prefLabel "Band A3 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A4_TC> skos:prefLabel "Band A4 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A5_TC> skos:prefLabel "Band A5 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A6_TC> skos:prefLabel "Band A6 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A7_TC> skos:prefLabel "Band A7 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A8_TC> skos:prefLabel "Band A8 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/A9_TC> skos:prefLabel "Band A9 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/B1_TC> skos:prefLabel "Band B1 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/B2_TC> skos:prefLabel "Band B2 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/B3_TC> skos:prefLabel "Band B3 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C0_TC> skos:prefLabel "Band C0 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C10_TC> skos:prefLabel "Band C10 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C11_TC> skos:prefLabel "Band C11 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C1_TC> skos:prefLabel "Band C1 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C2_TC> skos:prefLabel "Band C2 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C3_TC> skos:prefLabel "Band C3 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C4_TC> skos:prefLabel "Band C4 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C5_TC> skos:prefLabel "Band C5 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C6_TC> skos:prefLabel "Band C6 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C7_TC> skos:prefLabel "Band C7 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C8_TC> skos:prefLabel "Band C8 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/C9_TC> skos:prefLabel "Band C9 for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/FrenchTrainDetectionSystemLimitations> skos:prefLabel "French Train Detection System Limitations"@en .
+<http://data.europa.eu/949/concepts/train-detection/FrequencyBandsForDetection> skos:prefLabel "Frequency bands for detection, one collection for axle counters, one for track circuits."@en .
+<http://data.europa.eu/949/concepts/train-detection/FrequencyBandsForDetectionWithAxleCounters> skos:prefLabel "Frequency Bands for Axle Counters"@en .
+<http://data.europa.eu/949/concepts/train-detection/FrequencyBandsForDetectionWithTrackCircuits> skos:prefLabel "Frequency Bands for Track Circuits"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_1> skos:prefLabel "N+1"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_2> skos:prefLabel "N+2"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_3> skos:prefLabel "N+3"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_4> skos:prefLabel "N+4"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_5> skos:prefLabel "N+5"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_6> skos:prefLabel "N+6"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_7> skos:prefLabel "N+7"@en .
+<http://data.europa.eu/949/concepts/train-detection/N_8> skos:prefLabel "N+8"@en .
+<http://data.europa.eu/949/concepts/train-detection/TrainDetectionSystems> skos:prefLabel "Train Detection Systems"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y> skos:prefLabel "Y"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_1> skos:prefLabel "Y+1"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_2> skos:prefLabel "Y+2"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_3> skos:prefLabel "Y+3"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_4> skos:prefLabel "Y+4"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_5> skos:prefLabel "Y+5"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_6> skos:prefLabel "Y+6"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_7> skos:prefLabel "Y+7"@en .
+<http://data.europa.eu/949/concepts/train-detection/Y_8> skos:prefLabel "Y+8"@en .
+<http://data.europa.eu/949/concepts/train-detection/eratv/axle-counters> skos:prefLabel "axle counters"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> skos:prefLabel "None"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/01> skos:prefLabel "ALSN"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/02> skos:prefLabel "ASFA"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/03> skos:prefLabel "ATB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/04> skos:prefLabel "ATP-VR/RHK"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/05> skos:prefLabel "BACC"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/06> skos:prefLabel "CAWS and ATP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/07> skos:prefLabel "Crocodile"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/08> skos:prefLabel "Ebicab"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/09> skos:prefLabel "EVM"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/10> skos:prefLabel "GW ATP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/11> skos:prefLabel "Indusi/PZB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/12> skos:prefLabel "KVB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/13> skos:prefLabel "LS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/14> skos:prefLabel "LZB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/15> skos:prefLabel "MEMOR II+"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/16> skos:prefLabel "RETB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/17> skos:prefLabel "RSDD/SCMT"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/18> skos:prefLabel "SELCAB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/19> skos:prefLabel "SHP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/20> skos:prefLabel "TBL"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/21> skos:prefLabel "TPWS/AWS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/22> skos:prefLabel "TVM"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/23> skos:prefLabel "ZUB 123"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/24> skos:prefLabel "ZUB 121"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/25> skos:prefLabel "ATB First generation"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/26> skos:prefLabel "ATB new generation"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/27> skos:prefLabel "ATP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/28> skos:prefLabel "CAWS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/29> skos:prefLabel "Chiltern-ATP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/30> skos:prefLabel "DAAT"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/31> skos:prefLabel "EBICAB 700"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/32> skos:prefLabel "EBICAB 900 ES"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/33> skos:prefLabel "EuroSIGNUM"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/34> skos:prefLabel "EuroZUB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/35> skos:prefLabel "Indusi"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/36> skos:prefLabel "KCVB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/37> skos:prefLabel "KCVP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/38> skos:prefLabel "KVBP"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/39> skos:prefLabel "Mechanical Trainstops"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/40> skos:prefLabel "NEXTEO"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/41> skos:prefLabel "PKP radio system with Radiostop function"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/42> skos:prefLabel "SSC"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/43> skos:prefLabel "TBL 1"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/44> skos:prefLabel "TBL 2"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/45> skos:prefLabel "TBL1+"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/46> skos:prefLabel "TVM 300"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/47> skos:prefLabel "TVM 430"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/48> skos:prefLabel "ATC v2"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/49> skos:prefLabel "ATC vR"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/50> skos:prefLabel "EBICAB 700 BU"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/51> skos:prefLabel "EBICAB 700 PT [CONVEL]"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/52> skos:prefLabel "GNT [Geschwindigkeitsüberwachung für NeiTech-Züge]"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> skos:prefLabel "INDUSI I60"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/54> skos:prefLabel "LZB [LZB L72, LZB L72 CE I and LZB L72 CE II]"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/55> skos:prefLabel "LZB ES"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> skos:prefLabel "PZB 90"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/57> skos:prefLabel "SCMT + RSC"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/58> skos:prefLabel "SCMT"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/59> skos:prefLabel "LZB L72"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/60> skos:prefLabel "LZB CE I"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/61> skos:prefLabel "LZB CE II"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/TrainProtectionLegacySystems> skos:prefLabel "Train Protection Legacy Systems"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/2-Systeme-ZBS-mit-Fahrzeuggerat-Zub242t-der-Siemens-AG-und-mechanische-Fahrsperre> skos:prefLabel "2 Systeme: ZBS mit Fahrzeuggerät Zub242t der Siemens AG und mechanische Fahrsperre"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/3SL-2M> skos:prefLabel "3SL-2M"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ALSN-KLUB-U> skos:prefLabel "ALSN+KLUB-U"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ALSN-KPD-3PV> skos:prefLabel "ALSN, KPD-3PV"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ALSN-and-EPV-KPD-3PA> skos:prefLabel "ALSN and EPV, KPD-3PA"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATB-ATB-EG-met-Vv-functionaliteit> skos:prefLabel "ATB-EG with Vv-fuctionality"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATC> skos:prefLabel "ATC"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATESS> skos:prefLabel "ATESS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATESS-BRS> skos:prefLabel "ATESS-BRS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATF> skos:prefLabel "ATF"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATP-RSDD-SCMT> skos:prefLabel "ATP (RSDD/SCMT)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ATP00-9G016AF-Baseline-1-2-8> skos:prefLabel "ATP00 9G016AF Baseline 1.2.8"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/AWS> skos:prefLabel "AWS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/BL3-version-2-4-0A> skos:prefLabel "BL3 (version 2.4.0A)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/CA> skos:prefLabel "CA"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Crocodile-Ebicab> skos:prefLabel "Crocodile Ebicab"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/DK-STM-ZUB-123> skos:prefLabel "DK STM (ZUB 123)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/EBULA> skos:prefLabel "EBULA"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/EDA-3100-ELM-2003> skos:prefLabel "EDA 3100 + ELM 2003"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ETCS-L1-LS-KVB> skos:prefLabel "ETCS L1 LS / KVB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Ebicab-500> skos:prefLabel "Ebicab 500"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Ebicab-500-600> skos:prefLabel "Ebicab 500/600"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Ebicab-600> skos:prefLabel "Ebicab 600"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Ebicab-700> skos:prefLabel "Ebicab 700"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Ebicab-900> skos:prefLabel "Ebicab 900"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/EuroSIGNUM> skos:prefLabel "Euro SIGNUM"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/EuroZUB> skos:prefLabel "Euro ZUB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/GNT-Geschwindigkeitsuberwachung-fur-NeiTech-ZugeZub-262> skos:prefLabel "GNT (Geschwindigkeitsüberwachung für NeiTech-Züge)(Zub 262)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/GNT-ZUB-262> skos:prefLabel "GNT (ZUB 262)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/GSMR> skos:prefLabel "GSMR"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/INDUSI-PZB> skos:prefLabel "INDUSI/PZB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Indusi-PZB-PZB-90-I60R> skos:prefLabel "Indusi/PZB (PZB 90 I60R)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Integra-Signum> skos:prefLabel "Integra Signum"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Integra-ZUB-262> skos:prefLabel "Integra, ZUB 262"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/KARM> skos:prefLabel "KARM"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/LZB-LZB-L72-and-LZB-L72-CE-I> skos:prefLabel "LZB (LZB L72 and LZB L72 CE I)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/LZB80E> skos:prefLabel "LZB80E"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/MEMOR> skos:prefLabel "MEMOR"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/MIREL-RM2> skos:prefLabel "MIREL RM2"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/MIREL-VZ1> skos:prefLabel "MIREL VZ1"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Mirel> skos:prefLabel "Mirel"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/No-Class-B-train-radio-systems-fitted-AWS-trainborne-equipment-is-fitted-TPWS-train-sub-system-is-provided> skos:prefLabel "No Class B train radio systems fitted AWS trainborne equipment is fitted TPWS train sub-system is provided"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/PZB> skos:prefLabel "PZB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/PZB-I60R> skos:prefLabel "PZB I60R"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/PZB-LZB80E> skos:prefLabel "PZB (LZB80E)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/RS> skos:prefLabel "RS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Radio-Stop> skos:prefLabel "Radio-Stop"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SA> skos:prefLabel "SA"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SCMT-07-02> skos:prefLabel "SCMT 07.02"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SIFA> skos:prefLabel "SIFA"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SSB--SCMT-SSC-BL3> skos:prefLabel "SSB - SCMT SSC BL3"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SSC-BL3> skos:prefLabel "SSC BL3"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SSC-SCMT-BL3> skos:prefLabel "SSC/SCMT BL3"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM> skos:prefLabel "STM"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM-A-KVB> skos:prefLabel "STM-A (KVB)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM-ATC-2> skos:prefLabel "STM / ATC 2"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM-LZB> skos:prefLabel "STM-LZB"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM1N-3R2> skos:prefLabel "STM1N 3R2"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM2N-ATP-VR-RHK> skos:prefLabel "STM2N ATP-VR/RHK"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Systeme-SACEM-et-KCVB-ligne-A-du-RER> skos:prefLabel "Système SACEM et KCVB ligne A du RER"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/TACHYMETRIE> skos:prefLabel "TACHYMETRIE"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/TBL1> skos:prefLabel "TBL1"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/TBL2> skos:prefLabel "TBL2"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/TPWS> skos:prefLabel "TPWS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Tripcock> skos:prefLabel "Tripcock"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/VAD> skos:prefLabel "VAD"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/VEPS> skos:prefLabel "VEPS"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/VEPS-V-1-5-1-6> skos:prefLabel "VEPS (V 1.5/1.6)"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ZSL90> skos:prefLabel "ZSL90"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ZUB-262> skos:prefLabel "ZUB 262"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ZUB-262-ct-Bistandard-TRAINGUARD200-Signum> skos:prefLabel "ZUB 262 ct Bistandard/TRAINGUARD200/Signum"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ZUB-262ct> skos:prefLabel "ZUB 262ct"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/ZUB-262ct-Integra> skos:prefLabel "ZUB 262ct + Integra"@en .
+<http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/nav-informacijas> skos:prefLabel "nav informācijas"@en .

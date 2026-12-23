@@ -1,0 +1,37 @@
+# Names the rules explorer shows where ERA has none, or only a code that says nothing on its own.
+# Every other name on the site is ERA's own (era-labels.ttl). rdfs:comment explains the term on the
+# rule's page. The rules do not read this file.
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX etcsl: <http://data.europa.eu/949/concepts/etcs-levels/>
+PREFIX scl: <http://data.europa.eu/949/concepts/safe-consist-length/>
+PREFIX ph: <http://data.europa.eu/949/concepts/pantograph-heads/rinf/>
+PREFIX rsf: <http://data.europa.eu/949/concepts/rolling-stock-fire/>
+
+# ERA's names are "1", "2", "3", "0" and "NTC". The explanations follow ERA's railway terminology
+# collection (Level 0, Level NTC) and the scope note of era:etcsLevelType.
+etcsl:20 skos:prefLabel "L1"@en .
+etcsl:30 skos:prefLabel "L2"@en .
+etcsl:80 skos:prefLabel "L3"@en .
+etcsl:50 skos:prefLabel "L0"@en ;
+    rdfs:comment "ERA's name for a train with ETCS on a track where neither ETCS nor a national system works. The driver follows the lineside signals."@en .
+etcsl:60 skos:prefLabel "NTC"@en ;
+    rdfs:comment "National Train Control: the track also has a national (class B) system in use, and a train with ETCS on board can run on that system."@en .
+# RINF still has this code on about 13,000 tracks (2026-12-23); ERA's current list does not.
+etcsl:10 skos:prefLabel "none"@en ;
+    rdfs:comment "The track has no ETCS. RINF writes this as code 10 (N), which is no longer in ERA's list, or says that ETCS does not apply."@en .
+
+# ERA's names are "N", "Y+2" and "Y+4"
+scl:00 skos:prefLabel "none"@en .
+scl:02 skos:prefLabel "SIL 2"@en .
+scl:04 skos:prefLabel "SIL 4"@en .
+
+# ERA's name is "none"
+rsf:30 skos:prefLabel "no category required"@en .
+
+ph:1450 skos:prefLabel "1450 mm"@en .
+ph:1600 skos:prefLabel "1600 mm"@en .
+ph:1950 skos:prefLabel "1950 mm"@en .
+
+# stated by some infrastructure managers, not in ERA's list: the rule reads it as no value
+<http://data.europa.eu/949/concepts/train-detection/N> skos:prefLabel "N (not in ERA's list)"@en .

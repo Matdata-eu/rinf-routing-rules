@@ -20,12 +20,35 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parents[1] / "ontology" / "era-labels.ttl"
 ENDPOINT = "https://graph.data.era.europa.eu/repositories/rinf-plus"
 CONCEPTS = "http://data.europa.eu/949/concepts/"
-SCHEMES = ("contact-line-systems", "energy-supply-systems", "gaugings", "nominal-track-gauges")
+SCHEMES = (
+    "axle-monitoring",
+    "contact-line-systems",
+    "contact-strip-materials",
+    "eddy-current-braking",
+    "energy-supply-systems",
+    "etcs-levels",
+    "etcs-system-compatibilities",
+    "gaugings",
+    "ice-conditions",
+    "legacy-radio-systems",
+    "load-capability-line-categories",
+    "magnetic-braking",
+    "nominal-track-gauges",
+    "pantograph-heads",
+    "radio-system-compatibilities-data",
+    "radio-system-compatibilities-voice",
+    "regenerative-braking",
+    "rolling-stock-fire",
+    "safe-consist-length",
+    "temperature-ranges",
+    "train-detection",
+    "train-protection-legacy-systems",
+)
 QUERY = f"""PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 SELECT DISTINCT ?concept (STR(?name) AS ?label) WHERE {{
   ?concept skos:prefLabel ?name .
   FILTER(LANG(?name) IN ("en", ""))
-  FILTER(REGEX(STR(?concept), "^{CONCEPTS}({"|".join(SCHEMES)})/[^/]+$"))
+  FILTER(REGEX(STR(?concept), "^{CONCEPTS}({"|".join(SCHEMES)})/.+$"))
 }}"""
 
 
@@ -35,8 +58,8 @@ def fetch() -> str:
     )
     with urllib.request.urlopen(request, timeout=120) as response:
         rows = csv.DictReader(io.StringIO(response.read().decode("utf-8-sig")))
-        names = sorted({(row["concept"], row["label"]) for row in rows})
-    if len(names) < 50:
+        names = sorted({(row["concept"], " ".join(row["label"].split())) for row in rows})
+    if len(names) < 500:
         raise SystemExit(f"ERA's endpoint gave only {len(names)} labels")
     head = f"# Written by scripts/era_labels.py from {ENDPOINT}; do not edit.\n"
     head += "PREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\n"
