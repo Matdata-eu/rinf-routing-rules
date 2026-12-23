@@ -78,6 +78,26 @@ cases:
     track: |
       <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:notApplicable era:contactLineSystemType .
     train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
+  - expect: fail
+    why: an electric-only train where the contact line is of type "not electrified" and says its energy supply system does not apply, as on DB's track ef32573fea, Alsenz - Hochstätten (Pfalz), and about 20,000 others (rr:over, viaferra#792)
+    track: |
+      <urn:track> era:wheelSetGauge <http://data.europa.eu/949/concepts/nominal-track-gauges/30> ; era:contactLineSystem <urn:cls> . <urn:cls> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> ; era:notApplicable era:energySupplySystem .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC20"]}
+  - expect: not_applicable
+    why: a bi-mode train on that same track
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> ; era:notApplicable era:energySupplySystem .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC20", "http://data.europa.eu/949/concepts/contact-line-systems/40"]}
+  - expect: not_applicable
+    why: a diesel train on that same track
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> ; era:notApplicable era:energySupplySystem .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/contact-line-systems/40"]}
+  - expect: unknown
+    why: an overhead contact line that says its energy supply system does not apply, on a track with a gauge (147 in DE; rr:whenNotApplicable, viaferra#698)
+    track: |
+      <urn:track> era:wheelSetGauge <http://data.europa.eu/949/concepts/nominal-track-gauges/30> ; era:contactLineSystem <urn:cls> . <urn:cls> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/10> ; era:notApplicable era:energySupplySystem .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC20"]}
   - expect: unknown
     why: a contact line of type "not electrified" whose energy supply system is not yet available, as MAV publishes them in electrified stations; the statement beats the implied value (viaferra#698)
     track: |
