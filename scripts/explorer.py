@@ -58,7 +58,8 @@ LABELS = {
     str(CLS["40"]): "not electrified",
     str(GAUGE["30"]): "1435 mm",
     str(GAUGE["40"]): "1520 mm",
-    str(GAUGE["50"]): "1668 mm",
+    str(GAUGE["50"]): "1524 mm",
+    str(GAUGE["70"]): "1668 mm",
     str(GAUGING["40"]): "G1",
     str(GAUGING["10"]): "GA",
     str(GAUGING["20"]): "GB",
@@ -538,17 +539,20 @@ MATRICES = [
         "key": "wheelSetGauge",
         "title": "Track gauge",
         "intro": "The wheelsets must match the distance between the rails. There is no way around it on the same "
-        "train: change the bogies, or move the load to another train.",
+        "train: change the bogies, or move the load to another train. 1520 mm and 1524 mm are the exception: wagons built for "
+        "one run on the other.",
         "set_by": "every vehicle",
         "trains": [
             ("Standard gauge wagons", "wagon", [GAUGE["30"]]),
             ("Broad gauge (1520 mm) wagons", "wagon", [GAUGE["40"]]),
-            ("Iberian gauge wagons", "wagon", [GAUGE["50"]]),
+            ("Finnish gauge (1524 mm) wagons", "wagon", [GAUGE["50"]]),
+            ("Iberian gauge (1668 mm) wagons", "wagon", [GAUGE["70"]]),
         ],
         "tracks": [
             ("1435 mm", dict(gauge=GAUGE["30"])),
             ("1520 mm", dict(gauge=GAUGE["40"])),
-            ("1668 mm", dict(gauge=GAUGE["50"])),
+            ("1524 mm", dict(gauge=GAUGE["50"])),
+            ("1668 mm", dict(gauge=GAUGE["70"])),
             ("RINF has no gauge", dict()),
         ],
     },
@@ -622,7 +626,11 @@ EXPECT = {
     ("energySupplySystem", "Electric 3 kV DC"): "EEAE",
     ("energySupplySystem", "Multi-system 25 kV + 3 kV"): "EAAE",
     ("energySupplySystem", "Bi-mode 25 kV + diesel"): "AAAA",
-    ("wheelSetGauge", "Standard gauge wagons"): "AEEB",
+    # 1520 and 1524 mm fit each other (rr:alsoFits), nothing else crosses over
+    ("wheelSetGauge", "Standard gauge wagons"): "AEEEB",
+    ("wheelSetGauge", "Broad gauge (1520 mm) wagons"): "EAAEB",
+    ("wheelSetGauge", "Finnish gauge (1524 mm) wagons"): "EAAEB",
+    ("wheelSetGauge", "Iberian gauge (1668 mm) wagons"): "EEEAB",
     ("gaugingProfile", "G1 wagons"): "AAAB",
     ("gaugingProfile", "GA wagons"): "AAAB",
     ("gaugingProfile", "GB wagons"): "DAAB",
@@ -638,7 +646,9 @@ def verify(mats: list[dict], demo: dict) -> None:
         for row in m["trains"]:
             want = EXPECT.get((m["key"], row["name"]))
             got = "".join(row["tracks"][c["id"]]["level"] for c in m["tracks"])
-            if want and want != got:
+            if want is None:
+                raise SystemExit(f"{m['key']} / {row['name']}: no expected result in EXPECT")
+            if want != got:
                 raise SystemExit(f"{m['key']} / {row['name']}: expected {want}, SHACL gave {got}")
     worst = {k: max(c["tracks"][t]["level"] for t in c["tracks"]) for k, c in demo["combos"].items()}
     assert worst["diesel|GA|740|freight"] == "C", worst["diesel|GA|740|freight"]  # mountain line too short

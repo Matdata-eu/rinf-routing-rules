@@ -10,6 +10,11 @@ Atlas vendor a tag.
 - The vocabulary and rules pages and Turtle files are on https://rules.viaferra.eu only (`/ns`,
   `/rules`), and the w3id.org redirects point there. GitHub Pages is no longer used.
 
+### Fixed
+- The rules explorer used ERA's code for 1524 mm as 1668 mm, so it showed 1520 mm and Iberian
+  wagons as fitting each other's track. 1668 mm now has its own code, 1524 mm is a separate
+  example, and the build stops when an example has no expected result. The rules were right.
+
 ## [1.1.1] - 2026-12-23
 
 ### Added
