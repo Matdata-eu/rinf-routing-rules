@@ -1,0 +1,528 @@
+"""Check one rule for one train on one track, for every construct docs/rules.md describes.
+
+TripleTrail does every comparison: it compiles the rule for the train (rail:compatibilityShapes,
+as its route filter does) and validates the track against the shape. The rr: constructs it does
+not read are resolved here first, the way docs/rules.md says: which values the track really
+states (rr:impliedValue, rr:unknownValue, rr:linked), which ones the train stands for
+(rr:option, rr:alsoFits, rr:valueAlias, rr:withoutMatches, rr:requires), and when the rule does
+not apply or RINF says nothing. A braking distance is arithmetic (rr:brakingDistance), which
+compat: cannot express, so that one rule is computed here.
+
+rules/tests/*.yaml hold the expected results; tests/test_checker.py runs them all.
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field, replace
+from decimal import Decimal
+from functools import lru_cache
+
+import tripletrail as tt
+from rdflib import Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
+from rdflib.namespace import RDF, RDFS, SH
+
+RR = Namespace("http://w3id.org/rinf-routing/ns#")
+COMPAT = Namespace("http://w3id.org/tripletrail/compat#")
+ERA = Namespace("http://data.europa.eu/949/")
+TRACK = URIRef("urn:track")
+TRAIN = URIRef("urn:train")
+CASE_PREFIXES = """PREFIX era: <http://data.europa.eu/949/>
+PREFIX lclc: <http://data.europa.eu/949/concepts/load-capability-line-categories/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+"""
+COMPILE = """PREFIX pgr: <http://w3id.org/tripletrail/pgr#>
+PREFIX rail: <http://w3id.org/tripletrail/rail#>
+INSERT { GRAPH <urn:shapes> { ?s ?p ?o } } WHERE {
+  SERVICE <http://w3id.org/tripletrail/pgr> {
+    [] pgr:function rail:compatibilityShapes ;
+       pgr:vehicle <urn:train> ;
+       pgr:rules <urn:rules> ;
+       pgr:shape <urn:shape> ;
+       pgr:subject ?s ; pgr:predicate ?p ; pgr:object ?o .
+  }
+}"""
+PASS, FAIL, UNKNOWN, NOT_APPLICABLE, NOT_CHECKED = "pass", "fail", "unknown", "not_applicable", "not_checked"
+RANK = {PASS: 0, UNKNOWN: 1, FAIL: 2}  # the best of alternatives (rr:anyOf), the worst of rr:allOf
+GRAVITY = 9.81
+TRUE = Literal(True)
+
+
+@dataclass(frozen=True)
+class Finding:
+    """A rule's result; `text` is a sentence of rules.ttl, or the site's own when `site` is set.
+    `note` is an explanation the site adds to it. `shape` is the SHACL TripleTrail checked."""
+
+    result: str
+    level: str = ""
+    text: str = ""
+    site: bool = False
+    note: str = ""
+    check: bool = False  # unknown because someone has to look, not because data is missing
+    shape: str = field(default="", repr=False)
+    edge: tuple = ()
+    up_to: float | None = None
+
+
+def number(v) -> float | None:
+    if isinstance(v, Literal) and not isinstance(v.value, bool):
+        try:
+            return float(v)
+        except ValueError:
+            return None
+    return None
+
+
+def term(v):
+    """A train value of a case file as RDF."""
+    if isinstance(v, (URIRef, Literal)):
+        return v
+    if isinstance(v, float):
+        return Literal(Decimal(str(v)))
+    return URIRef(v) if isinstance(v, str) and "://" in v else Literal(v)
+
+
+class Checker:
+    """`label` names a term for a sentence."""
+
+    def __init__(self, rules: Graph, label):
+        self.g = rules
+        self.label = label
+        self.set_by = "the train"
+        self.by_key = {str(rules.value(r, RR.key)): r for r in rules.subjects(RDF.type, COMPAT.Rule)}
+        self.compare = lru_cache(maxsize=None)(self._compare)
+
+    # --- reading the rules ---------------------------------------------------------------
+
+    def say(self, node, prop) -> str:
+        texts = [o for o in self.g.objects(node, prop) if isinstance(o, Literal)]
+        return str(next((t for t in texts if t.language == "en"), texts[0] if texts else ""))
+
+    def paths(self, node) -> list[list[tuple[URIRef, bool]]]:
+        """A SHACL path as its alternatives, each a list of (property, inverse)."""
+        g = self.g
+        if isinstance(node, URIRef):
+            return [[(node, False)]]
+        if (inner := g.value(node, SH.inversePath)) is not None:
+            return [[(inner, True)]]
+        if (alts := g.value(node, SH.alternativePath)) is not None:
+            return [p for item in Collection(g, alts) for p in self.paths(item)]
+        out = [[]]
+        for item in Collection(g, node):
+            out = [head + tail for head in out for tail in self.paths(item)]
+        return out
+
+    @staticmethod
+    def walk(data: Graph, start, steps) -> list:
+        nodes = [start]
+        for prop, inverse in steps:
+            nodes = [o for n in nodes for o in (data.subjects(prop, n) if inverse else data.objects(n, prop))]
+        return list(dict.fromkeys(nodes))
+
+    def read(self, data: Graph, start, path) -> list:
+        return list(dict.fromkeys(v for steps in self.paths(path) for v in self.walk(data, start, steps)))
+
+    # --- the track's side ----------------------------------------------------------------
+
+    def stated(self, r, data: Graph):
+        """era:notApplicable or era:notYetAvailable, stated about the rule's parameter on the node
+        the rule reads it from (the contact line, or the track itself)."""
+        for said in (ERA.notApplicable, ERA.notYetAvailable):
+            for steps in self.paths(self.g.value(r, COMPAT.edgePath)):
+                prop, inverse = steps[-1]
+                if not inverse and any((n, said, prop) in data for n in self.walk(data, TRACK, steps[:-1])):
+                    return said
+        return None
+
+    def implied(self, r, data: Graph, start, stated=None) -> list:
+        """rr:impliedValue, where RINF does not state something about the parameter itself."""
+        g, out = self.g, []
+        last = {steps[-1][0] for steps in self.paths(g.value(r, COMPAT.edgePath))}
+        for node in g.objects(r, RR.impliedValue):
+            path, when = g.value(node, RR.path), g.value(node, RR.when)
+            if stated is not None and (node, RR.over, stated) not in g:
+                if not (when in last and any(steps[-1][0] == stated for steps in self.paths(path))):
+                    continue
+            if when in self.read(data, start, path):
+                out.append(g.value(node, RR.value))
+        return out
+
+    def features(self, r, data: Graph) -> list | None:
+        """rr:linked: the track's tunnels, or None for a rule about the track itself."""
+        link = self.g.value(r, RR.linked)
+        if link is None:
+            return None
+        wanted = self.g.value(link, RR.featureClass)
+        return [f for f in self.read(data, TRACK, self.g.value(link, RR.path)) if (f, RDF.type, wanted) in data]
+
+    def track_values(self, r, data: Graph) -> list:
+        void = set(self.g.objects(r, RR.unknownValue))
+
+        def useful(values):
+            return [v for v in values if v not in void and not any(number(v) == number(x) is not None for x in void)]
+
+        features = self.features(r, data)
+        if features is None:
+            found = useful(self.read(data, TRACK, self.g.value(r, COMPAT.edgePath)))
+            return found or self.implied(r, data, TRACK, self.stated(r, data))
+        value_path = self.g.value(self.g.value(r, RR.linked), RR.valuePath)
+        out = [v for f in features for v in useful(self.read(data, f, value_path)) or self.implied(r, data, f)]
+        return list(dict.fromkeys(out))
+
+    def silent(self, r, data: Graph) -> Finding:
+        """The track has no value for the rule."""
+        g = self.g
+        if g.value(r, RR.whenMissing) == RR.NotApplicable:
+            return Finding(NOT_APPLICABLE, text=self.say(r, RR.missingReason) + ".")
+        stated = self.stated(r, data)
+        if stated == ERA.notApplicable:
+            if g.value(r, RR.whenNotApplicable) == RR.Unknown:
+                return Finding(UNKNOWN, note="RINF says that this does not apply to the track. That does not settle it, so it counts as missing data.")
+            return Finding(NOT_APPLICABLE, text="RINF says that this does not apply here.", site=True)
+        if stated is None:
+            for other in g.objects(r, RR.noneFrom):
+                there = set(self.track_values(other, data))
+                if there and there <= set(g.objects(other, COMPAT.noneValue)):
+                    return Finding(NOT_APPLICABLE, text=self.say(r, RR.missingReason) + ".")
+        return Finding(UNKNOWN)
+
+    # --- the train's side ----------------------------------------------------------------
+
+    def stands_for(self, r, own: list) -> list:
+        """The train's values with what they also fit, their RINF names, and what a train without
+        the system runs on."""
+        g, steps = self.g, {}
+        for prop, to in ((RR.alsoFits, RR.fits), (RR.valueAlias, RR.sameAs)):
+            for node in g.objects(r, prop):
+                steps.setdefault(g.value(node, RR.value), []).extend(g.objects(node, to))
+        without = g.value(r, RR.withoutValue)
+        if without is not None:
+            steps.setdefault(without, []).extend(g.objects(r, RR.withoutMatches))
+        out, todo = [], list(own)
+        while todo:
+            v = todo.pop(0)
+            if v not in out:
+                out.append(v)
+                todo += sorted(steps.get(v, []))
+        return out
+
+    def options(self, r, own: list) -> list:
+        by_choice = {self.g.value(o, RR.choice): o for o in self.g.objects(r, RR.option)}
+        return [by_choice[v] for v in own] if by_choice else []
+
+    def shown(self, r, own: list) -> str:
+        names = [self.say(o, RDFS.label) for o in self.options(r, own)]
+        if not names:
+            without = self.g.value(r, RR.withoutValue)
+            names = [self.say(r, RR.withoutLabel) if v == without is not None else self.label(v) for v in own]
+        return ", ".join(names)
+
+    # --- TripleTrail ---------------------------------------------------------------------
+
+    def chain(self, start: URIRef, path, values, prefix: str) -> str:
+        """`values` written at a path from `start`, as N-Triples."""
+        steps, lines, node = self.paths(path)[0], [], start
+        for i, (prop, inverse) in enumerate(steps[:-1]):
+            step = URIRef(f"urn:{prefix}{i}")
+            s, o = (step, node) if inverse else (node, step)
+            lines.append(f"{s.n3()} {prop.n3()} {o.n3()} .")
+            node = step
+        return "\n".join(lines + [f"{node.n3()} {steps[-1][0].n3()} {v.n3()} ." for v in values])
+
+    def _compare(self, r, track_nt: str, train_nt: str) -> tuple[bool, str]:
+        """Whether the track conforms to the rule compiled for the train, and the shape."""
+        rule = self.g.cbd(r).serialize(format="nt")
+        ranks = "".join(
+            f"{s.n3()} {rank.n3()} {o.n3()} .\n"
+            for node in self.g.objects(r, COMPAT.field)
+            for rank in self.g.objects(node, COMPAT["rank"])
+            for s, o in self.g.subject_objects(rank)
+        )
+        e = tt.Engine()
+        nt = "application/n-triples"
+        e.load(f"{TRAIN.n3()} {RDF.type.n3()} {ERA.VehicleType.n3()} .\n{train_nt}", nt)
+        e.load(track_nt, nt, to_graph=tt.NamedNode("urn:tracks"))
+        e.load(rule + ranks, nt, to_graph=tt.NamedNode("urn:rules"))
+        e.update(COMPILE)
+        shape = e.dump(format=tt.RdfFormat.N_TRIPLES, from_graph=tt.NamedNode("urn:shapes")).decode()
+        if not shape.strip():
+            raise ValueError(f"TripleTrail compiled no shape for {r}")
+        e.update(f"INSERT DATA {{ GRAPH <urn:shapes> {{ <urn:shape> {SH.targetNode.n3()} {TRACK.n3()} }} }}")
+        report = e.validate(tt.NamedNode("urn:shapes"), data_graph=tt.NamedNode("urn:tracks"))
+        return report.conforms, shape
+
+    def fits(self, r, edge: list, train: list) -> tuple[bool, str]:
+        g = self.g
+        track_nt = self.chain(TRACK, g.value(r, COMPAT.edgePath), edge, "track")
+        return self.compare(r, track_nt, self.chain(TRAIN, g.value(r, COMPAT.vehiclePath), train, "train"))
+
+    # --- one rule ------------------------------------------------------------------------
+
+    def options_check(self, r, edge: list, own: list) -> Finding:
+        """rr:option: every choice of the train's vehicles must suit the track."""
+        g, picked = self.g, self.options(r, own)
+        every = {v for o in g.objects(r, RR.option) for p in (RR.matches, RR.maybe) for v in g.objects(o, p)}
+
+        def allowed(*props) -> list:
+            sets = [every if g.value(o, RR.anyTrack) == TRUE else {v for p in props for v in g.objects(o, p)} for o in picked]
+            return sorted(set.intersection(*sets))
+
+        sure, maybe = allowed(RR.matches), allowed(RR.matches, RR.maybe)
+        ok, shape = self.fits(r, edge, sure) if sure else (False, "")
+        if ok:
+            return Finding(PASS, shape=shape)
+        if maybe != sure:
+            ok, shape = self.fits(r, edge, maybe)
+            if ok:
+                return Finding(UNKNOWN, check=True, shape=shape)
+        return Finding(FAIL, shape=shape)
+
+    def record_values(self, r, data: Graph, records: list) -> list:
+        fields = [n for n in self.g.objects(r, COMPAT.field) if self.g.value(n, RR.key) is None]
+        return list(dict.fromkeys(v for x in records for n in fields for v in self.read(data, x, self.g.value(n, COMPAT.edgePath))))
+
+    def records_check(self, r, data: Graph, train: dict, own: list) -> Finding:
+        """compat:field: one of the track's records (load capabilities, raised pantographs) at the
+        train's speed allows the train. The speed is capped at the track's (rr:capPath)."""
+        g = self.g
+        records = self.read(data, TRACK, g.value(r, COMPAT.edgePath))
+        records = [x for x in records if self.record_values(r, data, [x])]
+        if not records:
+            return self.silent(r, data)
+        lines, select = [], next(g.objects(r, COMPAT.selectBy), None)
+        for i, node in enumerate(g.objects(r, COMPAT.field)):
+            key = g.value(node, RR.key)
+            values = own if key is None else train.get(str(key), [])
+            if (factor := g.value(node, COMPAT.factor)) is not None:
+                values = [Literal(Decimal(str(v)) / Decimal(str(factor))) for v in values]
+            if values:
+                lines.append(self.chain(TRAIN, g.value(node, COMPAT.vehiclePath), values, f"field{i}x"))
+        speed = min(filter(None, map(number, train.get(str(g.value(select, RR.key)), []))), default=None)
+        speed_path = g.value(select, COMPAT.edgePath)
+        cap = g.value(select, RR.capPath)
+        if speed is not None and cap is not None:
+            speed = min([speed, *filter(None, map(number, self.read(data, TRACK, cap)))])
+
+        def judge(which: list, at_speed: bool) -> tuple[bool, str]:
+            track = Graph()
+            for s, p, o in data:
+                if not (o in records and o not in which):
+                    track.add((s, p, o))
+            at = [self.chain(TRAIN, g.value(select, COMPAT.vehiclePath), [Literal(int(speed))], "speed")] if at_speed else []
+            return self.compare(r, track.serialize(format="nt"), "\n".join(lines + at))
+
+        def speeds(x) -> list:
+            return [n for n in map(number, self.read(data, x, speed_path)) if n is not None]
+
+        ok, shape = judge(records, speed is not None)
+        here = [x for x in records if speed is None or not speeds(x) or max(speeds(x)) >= speed]
+        edge = tuple(self.record_values(r, data, here or records))
+        if ok:
+            return Finding(PASS, shape=shape, edge=edge)
+        slower = [max(speeds(x)) for x in records if x not in here and judge([x], False)[0]]
+        if not here and slower:  # RINF allows the train up to a lower speed: run slower
+            return Finding(FAIL, shape=shape, edge=edge, up_to=max(slower))
+        return Finding(FAIL, shape=shape, edge=edge)
+
+    def braking(self, r, data: Graph, train: dict, own: list) -> Finding:
+        """rr:brakingDistance (docs/rules.md, "Braking distance"): arithmetic, so no shape."""
+        g, node = self.g, self.g.value(r, RR.brakingDistance)
+
+        def entered(prop) -> list:
+            return [n for n in map(number, train.get(str(g.value(g.value(node, prop), RR.key)), [])) if n]
+
+        limits = [n for n in map(number, self.read(data, TRACK, g.value(r, COMPAT.edgePath))) if n is not None]
+        given, given_from = entered(RR.stoppingDistanceFrom), entered(RR.stoppingSpeedFrom)
+        what = "The operator's own stopping distance"
+        if not given:
+            given, given_from, what = entered(RR.declaredFrom), entered(RR.speedFrom), "The declared stopping distance"
+        declared = (max(given), min(given_from)) if given and given_from else None
+        decelerations = [n for n in map(number, own) if n]
+        if declared is None and not decelerations:
+            return Finding(NOT_CHECKED)
+        line = [n for n in map(number, self.read(data, TRACK, g.value(node, RR.speedPath))) if n]
+        candidates = ([max(line)] if line else []) + entered(RR.speedFrom)
+        if not limits or not candidates:
+            return Finding(UNKNOWN, edge=tuple(self.track_values(r, data)))
+        limit, speed = min(limits), min(candidates)
+        edge = (Literal(int(limit)),)
+        response = max(entered(RR.responseFrom), default=float(g.value(node, RR.responseDefault)))
+        slope = max(map(steepest, self.read(data, TRACK, g.value(node, RR.gradientPath))), default=0.0)
+        v = speed / 3.6
+
+        def distance(deceleration: float) -> float:
+            left = deceleration - GRAVITY * slope / 1000
+            return v * response + v * v / (2 * left) if left > 0 else math.inf
+
+        on_slope = f" on a {slope:g} mm/m gradient" if slope else ""
+        if declared is None:
+            need = distance(min(decelerations))
+            says = f"{need:.0f} m" if need < math.inf else "more than any distance"
+            note = f"From {speed:g} km/h{on_slope} the train needs an estimated {says}, {response:g} s of brake response included."
+            return Finding(PASS if need <= limit else FAIL, edge=edge, note=note)
+        length, top = declared
+        said = f"{what} is {length:g} m from {top:g} km/h."
+        if speed > top:
+            return Finding(UNKNOWN, check=True, edge=edge, note=f"{said} The train runs up to {speed:g} km/h here, so it proves nothing.")
+        if slope:
+            fast = top / 3.6
+            need = distance(fast * fast / (2 * (length - fast * response)))
+            note = f"{said} From {speed:g} km/h{on_slope} that makes an estimated {need:.0f} m."
+            return Finding(PASS if need <= limit else UNKNOWN, check=need > limit, edge=edge, note=note)
+        if length <= limit or speed == top:
+            return Finding(PASS if length <= limit else FAIL, edge=edge, note=said)
+        return Finding(UNKNOWN, check=True, edge=edge, note=f"{said} The train runs at most {speed:g} km/h here, so it may still stop in time.")
+
+    def judge(self, key: str, data: Graph, train: dict) -> Finding:
+        """The rule on its own, before the alternatives of its group."""
+        g, r = self.g, self.by_key[key]
+        own = train.get(key, [])
+        for node in g.objects(r, RR.notApplicableWhen):
+            other = g.value(node, RR.rule)
+            if other is not None:  # the line category is checked instead of the axle load
+                excluded = self.judge(str(g.value(other, RR.key)), data, train).result in (PASS, FAIL)
+            else:
+                excluded = g.value(node, RR.value) in train.get(str(g.value(node, RR.key)), [])
+            if excluded:
+                return Finding(NOT_APPLICABLE, text=self.say(r, RR.notApplicableReason) + ".")
+        if g.value(r, RR.brakingDistance) is not None:
+            return self.braking(r, data, train, own)
+        if not own:
+            return Finding(NOT_CHECKED)
+        if (r, COMPAT.field, None) in g:
+            return self.records_check(r, data, train, own)
+        if set(own) & set(g.objects(r, COMPAT.noneValue)):
+            return Finding(NOT_APPLICABLE, text=(self.say(r, RR.noneReason) or "The train does without this system") + ".")
+        edge = self.track_values(r, data)
+        if self.features(r, data) == []:
+            return Finding(PASS, text="The track has no tunnel, so nothing is asked of the train.", site=True)
+        if g.value(r, RR.requires) == TRUE:
+            if own == [TRUE]:
+                return Finding(PASS, edge=tuple(edge), text="The train has it, so it fits whether the track asks for it or not.", site=True)
+            own = [Literal(False)]
+        picked = self.options(r, own)
+        if picked and all(g.value(o, RR.anyTrack) == TRUE for o in picked):
+            return Finding(PASS, edge=tuple(edge), text=f"{self.shown(r, own)}: this suits every track.", site=True)
+        if not edge:
+            return self.silent(r, data)
+        if picked:
+            return replace(self.options_check(r, edge, own), edge=tuple(edge))
+        if (r, RR.checkOnly, TRUE) in g:  # RINF gives free text: only whether there is any
+            return Finding(PASS, edge=tuple(edge))
+        ok, shape = self.fits(r, edge, self.stands_for(r, own))
+        return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge))
+
+    def asks_check(self, r, data: Graph, own: list) -> list:
+        """rr:checkPath: what the infrastructure manager wants looked at, even when the train fits."""
+        g = self.g
+        picked = self.options(r, own)
+        if picked and all(g.value(o, RR.noCheck) == TRUE for o in picked):
+            return []
+        ignore = set(g.objects(r, RR.checkIgnore))
+        found = [v for p in g.objects(r, RR.checkPath) for v in self.read(data, TRACK, p) if v not in ignore]
+        for node in g.objects(r, RR.checkWhere):
+            found = [v for v in found if g.value(node, RR.value) in self.read(data, v, g.value(node, RR.path))]
+        return found
+
+    def alternatives(self, key: str, data: Graph, train: dict) -> Finding:
+        """rr:anyOf: the best of the systems the train carries counts; rules with the same rr:allOf
+        make one system, which counts as the worst of them. "No ETCS installed" carries nothing: it
+        holds only where another system does."""
+        g, r = self.g, self.by_key[key]
+        own = self.checked(key, data, train)
+        group = g.value(r, RR.anyOf)
+        if group is None or own.result not in RANK:
+            return own
+        systems, without = {}, set()
+        for other in sorted(g.subjects(RR.anyOf, group)):
+            k = str(g.value(other, RR.key))
+            name = str(g.value(other, RR.allOf) or k)
+            if g.value(other, RR.withoutValue) in train.get(k, []):
+                without.add(name)
+            found = self.checked(k, data, train)
+            if found.result in RANK:
+                systems.setdefault(name, []).append((found.result, other))
+        worst = {n: max(m, key=lambda x: RANK[x[0]]) for n, m in systems.items() if n not in without}
+        if not worst:
+            return own
+        result, other = min(worst.values(), key=lambda x: RANK[x[0]])
+        carries_none = str(g.value(r, RR.allOf) or key) in without
+        if RANK[result] >= RANK[own.result] or (carries_none and result != PASS):
+            return own
+        name = self.say(other, RDFS.label)
+        note = f"That is fine, because the train fits on another system it has. See the rule {name}." if result == PASS else (
+            f"The train may still fit on another system it has, but RINF says nothing about that here. See the rule {name}.")
+        return replace(own, result=result, note=note)
+
+    # --- sentences and levels ------------------------------------------------------------
+
+    def values(self, terms) -> str:
+        return ", ".join({"true": "yes", "false": "no"}.get(str(v), "") or self.label(v) for v in terms)
+
+    def checked(self, key: str, data: Graph, train: dict) -> Finding:
+        g, r = self.g, self.by_key[key]
+        own = train.get(key, [])
+        f = self.judge(key, data, train)
+        edge, vehicle = self.values(f.edge), self.shown(r, own)
+        unit = " " + self.say(r, RR.unit) if (r, RR.unit, None) in g else ""
+        if f.result == PASS and (looks := self.asks_check(r, data, own)):
+            f = replace(f, result=UNKNOWN, check=True, site=False, text=self.say(r, RR.checkMessage).replace("{check}", self.values(looks)))
+        elif f.text:
+            pass
+        elif f.result == NOT_CHECKED:
+            f = replace(f, text="The train has no value for this rule, so it is not checked.", site=True)
+        elif f.result == UNKNOWN and f.check:
+            text = "The train's stopping distance does not settle it." if f.note else (
+                f"The track says: {edge}. That may or may not suit the train ({vehicle}): ask the infrastructure manager.")
+            f = replace(f, text=text, site=True)
+        elif f.result == UNKNOWN:
+            f = replace(f, text=self.say(r, RR.messageWhenMissing))
+        elif f.result == PASS and g.value(r, RR.withoutValue) in own:
+            f = replace(f, text=f"{vehicle}, and the track does not ask for it.", site=True)
+        elif f.result == PASS and g.value(r, RR.requires) == TRUE:
+            f = replace(f, text="The track does not ask for it.", site=True)
+        elif f.result == PASS and g.value(r, RR.brakingDistance) is not None:
+            f = replace(f, text=f"The track allows a braking distance of {edge} m and the train stops within it.", site=True)
+        elif f.result == PASS:
+            if all(isinstance(v.value, bool) for v in f.edge if isinstance(v, Literal)) and isinstance(f.edge[0], Literal):
+                text = f"{vehicle}: this suits the track."
+            else:
+                on_track = unit if all(number(v) is not None for v in f.edge) else ""
+                text = f"On the track: {edge}{on_track}. On the train: {vehicle}{unit}. That fits."
+            f = replace(f, text=text, site=True)
+        elif f.result == FAIL:
+            text = self.say(r, SH.message).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track")
+            f = replace(f, text=text)
+        if f.up_to is not None:
+            f = replace(f, note=f"It fits at up to {f.up_to:g} km/h.")
+        estimate = g.value(r, RR.estimateWithout)
+        if estimate is not None and f.result in (PASS, FAIL) and not train.get(str(g.value(estimate, RR.key))):
+            f = replace(f, note=f"{f.note} {self.say(r, RR.estimateNote)}".strip())
+        return f
+
+    def level(self, r, f: Finding, train: dict) -> str:
+        """The outcome level of a finding: A to E (docs/rules.md)."""
+        g = self.g
+        if f.result != FAIL:
+            return "B" if f.result in (UNKNOWN, NOT_CHECKED) else "A"
+        switch = g.value(r, RR.technicalUnless)
+        if switch is not None and train.get(str(g.value(switch, RR.key))) == [Literal(False)]:
+            return "E"
+        if f.up_to is not None or g.value(r, RR.category) == RR.Operational:
+            return "C"
+        return "D" if g.value(r, RR.derogable) == TRUE else "E"
+
+    def check(self, key: str, track: str, train: dict, set_by: str = "the train") -> Finding:
+        """`track`: Turtle about <urn:track>; `train`: values by rule or input key, as in the case files."""
+        data = Graph().parse(data=CASE_PREFIXES + track, format="turtle")
+        values = {k: [term(x) for x in (v if isinstance(v, list) else [v])] for k, v in train.items() if v is not None}
+        self.set_by = set_by
+        f = self.alternatives(key, data, values)
+        return replace(f, level=self.level(self.by_key[key], f, values))
+
+
+def steepest(profile) -> float:
+    """The steepest gradient of a RINF gradient profile, "+3.0(+10.2) -20.0(+12.3)", in mm/m."""
+    slopes = str(profile).replace("(", " (").split()
+    return max((abs(float(s)) for s in slopes if not s.startswith("(")), default=0.0)

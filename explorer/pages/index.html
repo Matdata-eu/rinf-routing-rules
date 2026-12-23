@@ -1,0 +1,66 @@
+<!-- title: Railway compatibility rules explained · ViaFerra rules explorer -->
+<!-- menu: Try a train -->
+<!-- description: Will this train run on that line? {{rules}} open rules compare a train with the EU Register of Infrastructure (RINF). See what they say in plain words, and the SHACL that checks them. -->
+<!-- scripts: data/try.js site.js try.js -->
+<script>
+  // the page was once the whole site: old links to its sections
+  (function () {
+    var h = location.hash, to = { '#one-rule': '/one-rule', '#rules': '/all-rules', '#how': '/how-it-works' }[h];
+    if (h.indexOf('#rule-') === 0) to = '/all-rules#' + h.slice(6);
+    if (to) location.replace(to);
+  })();
+</script>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Open rules · CC BY 4.0</p>
+        <h1>Will this train run on that line?</h1>
+        <p class="lead">A diesel locomotive runs on electrified and non-electrified lines alike. An electric one needs the right voltage, and a high-cube container needs a large enough gauging profile. {{rules}} open rules compare a train with the EU Register of Infrastructure (RINF), and each one explains its answer in a plain sentence.</p>
+        <p class="lead plain-only">Build a train below and watch the result change. Curious how a rule is checked? Switch to <button type="button" class="linkish" data-mode="shacl">SHACL</button> at any time.</p>
+        <p class="lead tech">You are seeing the technical side: every example below is compiled into SHACL, the W3C shapes language, by <a href="https://tripletrail.eu" rel="noopener">TripleTrail</a>, the same engine ViaFerra routes with, and checked with TripleTrail's SHACL validator when the site is built. The plain sentence and the SHACL report come from the same run.</p>
+      </div>
+      <div class="levels" id="levels" aria-label="The five outcome levels"></div>
+    </div>
+  </section>
+
+  <section class="block" id="try">
+    <div class="wrap">
+      <header>
+        <p class="eyebrow">Try a train</p>
+        <h2>Build a train, see where it can go</h2>
+        <p class="muted">Five made-up tracks between a harbour and a terminal, and two ways to get there. Pick a locomotive, wagons, a length and a service. Click a track to see why it is coloured the way it is.</p>
+      </header>
+      <div class="demo">
+        <form class="card builder" id="builder" aria-label="Your train"></form>
+        <div>
+          <div class="card">
+            <div class="map" id="map"></div>
+            <div class="routes" id="routes"></div>
+            <div id="nudge"></div>
+          </div>
+          <div class="card detail" id="seg-detail" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="promo" id="viaferra">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:var(--signal)">ViaFerra</p>
+        <h2>That was one train on five made-up tracks. ViaFerra does it for Europe.</h2>
+        <p>ViaFerra runs these same rules on every running track in RINF, with your vehicles from ERATV, and finds the route that fits your train. When no route fits, it tells you what would: another locomotive at a border, a transloading terminal, or an exceptional transport request.</p>
+        <div class="actions">
+          <a class="btn btn-signal" href="https://app.viaferra.eu" rel="noopener">Try ViaFerra free</a>
+          <a class="btn btn-ghost" href="https://viaferra.eu" rel="noopener">See what it does</a>
+        </div>
+      </div>
+      <ul>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Routes from A to B</b> on the real track network, with alternatives when the shortest one does not fit.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Handovers</b>: change the locomotive, the bogies or the train where the network changes.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Every yes explained, every no a way around</b>, in the same plain sentences as here.</span></li>
+        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><b>Drivers, costs and exceptional transport</b>: who can drive it, what it costs, and the request pack when a rule must be waived.</span></li>
+      </ul>
+    </div>
+  </section>
+

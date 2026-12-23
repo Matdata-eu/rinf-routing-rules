@@ -1,0 +1,168 @@
+# The level of each result in the All rules tables, track by track. Written by
+# scripts/explorer.py --accept; review the diff.
+automaticDroppingDevice:
+  A pantograph without one: CAB
+  Dropping device on every pantograph: AAA
+axleLoad:
+  18 t per axle: AAAAB
+  20 t per axle: AAAAB
+  22.5 t per axle: DAAAB
+  25 t per axle: DDDAB
+contactForce:
+  Presses with 120 N: BAAB
+  Presses with 90 N: BAAB
+contactLineSystemType:
+  Pantograph: AEEAB
+  Pantograph and diesel: AAAAA
+  Pantograph and third rail shoes: AAEAB
+  Third rail shoes: EAEAB
+contactStripMaterial:
+  Carbon with additive material: EAAB
+  Carbon with cladded copper: EEAB
+  Copper: EEAB
+  Plain carbon: AAAB
+currentLimitation:
+  Limits its current: AAAA
+  No limitation on board: CAAB
+dataRadioCompatible:
+  Passed RSC-CH-01-D: EEABB
+  Passed RSC-EU-0: AEEBB
+  Passed RSC-FR-01-D: EAEBB
+eddyCurrentBrake:
+  Emergency brake only: AABCB
+  Not fitted: AAAAA
+  Service and emergency brake: ACBCB
+energySupplySystem:
+  Bi-mode, AC 25kV-50Hz and diesel: AAAAA
+  Diesel: AAAAA
+  Electric, AC 15kV-16.7Hz: EEAEB
+  Electric, AC 25kV-50Hz: EAEEB
+  Electric, AC 25kV-50Hz and DC 3kV: EAEAB
+  Electric, DC 3kV: EEEAB
+etcsLevel:
+  ETCS L1 and L2: AAAEB
+  ETCS L1 only: AEEEB
+  ETCS L2 and Indusi/PZB: EAAAB
+  ETCS L2 only: EAAEB
+  No ETCS, Indusi/PZB: EEAAB
+etcsSystemCompatibility:
+  Passed ESC-DE-01-B2_L2: EEABB
+  Passed ESC-EU-0: AEEBB
+  Passed ESC-NL-01: EAEBB
+fireCategory:
+  Category A train: DAAAB
+  Category B train: AAAAB
+  Train without a category: DDAAB
+gaugingProfile:
+  G1 wagons: AAAAB
+  GA wagons: DAAAB
+  GB wagons: DDAAB
+  GC wagons: DDDAB
+hotAxleBox:
+  Detectable by trackside detectors: ABAA
+  On-board monitoring: AAAA
+  Specific case: BBAB
+legacyRadioSystem:
+  BOSCH [160 MHz] on board: EEAB
+  PKP radio system on board: EAEB
+  ZUGFUNK 2000 on board: AEEB
+lineCategory:
+  C2 train: AAAAB
+  C4 train: DDAAB
+  D2 train: DAAAB
+  D4 train: DDAAB
+  E4 train: DDDAB
+magneticBrake:
+  Emergency brake only: AABCB
+  Not fitted: AAAAA
+  Service and emergency brake: ACBCB
+massPerMetre:
+  5.0 t/m: AAAAB
+  6.4 t/m: AAAAB
+  7.2 t/m: DDAAB
+  8.0 t/m: DDAAB
+maxDeceleration:
+  Brakes at up to 1.0 m/s²: AAB
+  Brakes at up to 2.5 m/s²: AAB
+  Brakes at up to 3.0 m/s²: CAB
+maxTrainCurrent:
+  Draws 400 A: AAAB
+  Draws 600 A: AAAB
+  Draws 900 A: CCAB
+maximumContactWireHeight:
+  Reaches up to 5.6 m: EEAB
+  Reaches up to 6.0 m: AEAB
+  Reaches up to 6.5 m: AAAB
+minWheelDiameter:
+  300 mm wheels: EEB
+  330 mm wheels: AEB
+  760 mm wheels: AAB
+  840 mm wheels: AAB
+minimumContactWireHeight:
+  Works down to 4.8 m: AAAB
+  Works down to 5.0 m: EAAB
+  Works down to 5.2 m: EEAB
+minimumHorizontalRadius:
+  Takes curves from 150 m: AAB
+  Takes curves from 250 m: EAB
+  Takes curves from 80 m: AAB
+pantographHead:
+  1450 mm head: EEEAB
+  1600 mm and 1950 mm heads: AAAAB
+  1600 mm head: AEAAB
+  1950 mm head: EAAAB
+protectionLegacySystem:
+  KVB on board: EEAEB
+  PZB 90 on board: AEEEB
+  SCMT on board: EEEAB
+  TBL1+ on board: EAEEB
+quiet:
+  A vehicle is not quiet: CAB
+  Every vehicle is quiet: AAA
+redTailLights:
+  No steady red tail lights: CAB
+  Steady red tail lights: AAA
+regenerativeBrake:
+  Not used: AAAAA
+  Used: ABCAB
+safeConsistLength:
+  Gives it at SIL 2: AACB
+  Gives it at SIL 4: AAAB
+  Not available: ACCB
+snowIceHail:
+  Nominal vehicles: DAB
+  S1 vehicles: DAB
+  S2 vehicles: DAB
+  S3 vehicles: DAB
+  Severe vehicles: AAA
+standstillCurrent:
+  Draws 200 A: DAAB
+  Draws 60 A: AAAB
+  Draws 80 A: AAAB
+temperatureRange:
+  T1 vehicles: ADDDB
+  T2 vehicles: DADDB
+  T3 vehicles: ADADB
+  Tx vehicles: AAAAB
+trainDetectionSystemType:
+  Works with all three: AAAAB
+  Works with track circuit: AEEEB
+  Works with track circuit and wheel detector: AAAEB
+  Works with wheel detector: EAEEB
+trainIntegrity:
+  Confirmed on board: AAAAA
+  Not confirmed on board: CAABB
+trainLength:
+  Freight, 450 m: AAA
+  Freight, 600 m: AAA
+  Freight, 740 m: CAA
+  Passenger, 740 m: AAA
+voiceRadioCompatible:
+  Passed RSC-DE-01-V: EAEBB
+  Passed RSC-EU-0: AEEBB
+  Passed RSC-FR-01-V: EEABB
+wheelSetGauge:
+  1435 mm wheelsets: AEEEB
+  1520 mm wheelsets: EAAEB
+  1524 mm wheelsets: EAAEB
+  1668 mm wheelsets: EEEAB
