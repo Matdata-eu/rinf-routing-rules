@@ -587,10 +587,8 @@ rule:protectionLegacySystem a compat:Rule ;
     # (PZB 90, ZUB 123, EuroSIGNUM, ...).
     rr:valueAlias
         [ rr:value clbe:Indusi-PZB-PZB-90-I60R ; rr:sameAs clb:56 ] ,
-        [ rr:value clbe:DK-STM-ZUB-123 ; rr:sameAs clb:23 ] ,
         [ rr:value clbe:EuroSIGNUM ; rr:sameAs clb:33 ] ,
         [ rr:value clbe:EuroZUB ; rr:sameAs clb:34 ] ,
-        [ rr:value clbe:STM-A-KVB ; rr:sameAs clb:12 ] ,
         [ rr:value clbe:STM2N-ATP-VR-RHK ; rr:sameAs clb:04 ] ,
         [ rr:value clbe:ATP-RSDD-SCMT ; rr:sameAs clb:17 ] ,
         [ rr:value clbe:TBL1 ; rr:sameAs clb:43 ] ,
@@ -598,6 +596,7 @@ rule:protectionLegacySystem a compat:Rule ;
     # A name that says the family and not the version (PZB, for a PZB 90 or an INDUSI I60 track)
     # leaves the result unknown (architect, viaferra#861).
     rr:mayMatch
+        [ rr:value clbe:DK-STM-ZUB-123 ; rr:maybe clb:23 ] ,
         [ rr:value clbe:PZB ; rr:maybe clb:53, clb:56 ] ,
         [ rr:value clbe:INDUSI-PZB ; rr:maybe clb:53, clb:56 ] ,
         [ rr:value clbe:PZB-I60R ; rr:maybe clb:53, clb:56 ] ,
