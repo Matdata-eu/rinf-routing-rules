@@ -55,6 +55,8 @@ def test_four_cases(key):
     want = RESULTS
     if RULES.value(_rule(key), RR.whenMissing) == RR.NotApplicable:
         want = (RESULTS - {"unknown"}) | {"not_applicable"}
+    if (_rule(key), RR.trafficCodes, None) in RULES:  # a train without a service is not concerned
+        want = (RESULTS - {"not_checked"}) | {"not_applicable"}
     if RULES.value(_rule(key), RR.checkOnly) is not None or _never_fails(_rule(key)):  # never fails (#212, #214)
         want = want - {"fail"}
     assert {c["expect"] for c in doc["cases"]} >= want
@@ -74,6 +76,9 @@ def test_four_cases(key):
             for p in (RR.declaredFrom, RR.stoppingDistanceFrom)
             for i in RULES.objects(b, p)
         ]
+        own += [str(RULES.value(i, RR.key)) for i in RULES.objects(_rule(key), RR.valueFrom)]
+        if c["expect"] == "not_applicable" and (_rule(key), RR.trafficCodes, None) in RULES:
+            continue  # also for a train that states no service
         if c["expect"] == "not_checked":
             assert not c["train"].get(key)
         else:
@@ -94,7 +99,7 @@ def test_messages_render_with_both_values(key):
         assert "Wagon 12" in text
     elif yes_no:  # a yes/no track value (severe weather, #213): the sentence says which
         assert "TRAIN" in text and "Wagon 12" in text
-    elif (rule, RR.brakingDistance, None) in RULES:
+    elif (rule, RR.brakingDistance, None) in RULES or (rule, RR.trafficCodes, None) in RULES:
         # the train's side is a deceleration or a declared distance: the estimate's note names it (#316)
         assert "EDGE" in text
     elif len(list(RULES.objects(rule, COMPAT.field))) > 1:

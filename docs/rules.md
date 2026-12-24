@@ -45,6 +45,8 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
 | `rr:trackNoneReason` | English | With `compat:noneValue`: a track that states only that value asks nothing of the train, for this reason (not applicable). Without it, such a track fails a train that needs the system |
+| `rr:valueFrom` | optional | The `rr:Input` whose value the rule reads, instead of one under its own key |
+| `rr:trafficCodes` | optional | Which traffic codes close a track to a service, see "Freight on high-speed lines" |
 | `rr:noneReason` | English | With `compat:noneValue`: why the rule does not concern a train with that value |
 
 ### Scopes
@@ -169,6 +171,7 @@ alternatives (#76).
 | load | `lineCategory` | Load capability line categories | Technical, derogable | AllVehicles | default |
 | load | `massPerMetre` | Mass per metre | Technical, derogable | AllVehicles | default |
 | length | `trainLength` | Freight train length without special permission | Operational | AllVehicles | Sum |
+| speed | `trafficCode` | Freight on high-speed lines | Operational | WholeTrain | the `service` input |
 | speed | `brakingDeceleration` | Braking distance | Operational | WholeTrain | Min |
 | speed | `maxDeceleration` | Maximum deceleration | Operational | WholeTrain | default |
 | equipment | `currentLimitation` | Current or power limitation on board | Operational | RaisedPantographs | default (all) |
@@ -396,6 +399,30 @@ plain comparison:
   special permission from the infrastructure manager.
 
 The usable length of platforms and sidings, TSI OPE Appendix D1's own check, is #105.
+
+### Freight on high-speed lines
+
+Freight does not run on high-speed lines built for passenger trains (viaferra#864). RINF does not
+name such lines, but its TSI traffic codes (`era:lineCategory`) tell them apart: P1 is the code of
+the fastest passenger lines, and a line that also takes freight carries a freight code (F1 to F4,
+F1520, F1600) as well. Köln - Rhein/Main and LGV Sud-Est have P1 and no freight code; Hannover -
+Würzburg has both. Passenger codes without P1 say little: France gives them to thousands of
+kilometres of ordinary line. `rule:trafficCode` holds this in `rr:trafficCodes`, for a train whose
+service (`rr:valueFrom rule:service`) is freight; that includes light engines and empty trains
+entered as freight:
+
+| The track's codes | Result |
+|---|---|
+| P1 and no freight code | fail, operational (level C) |
+| any other code | pass |
+| none, and a line speed of 250 km/h or more | unknown |
+| none, and a lower speed or none | not applicable |
+
+A passenger train is not concerned, and neither is a train without a service. The rule therefore
+never gives `not_checked`, and the vehicle editor shows no field for it: `rr:valueFrom` rules have
+no value of their own. `compat:` cannot say "this code and none of those", and its
+`compat:vehiclePath` (`rr:trafficService`) is one no vehicle has, so TripleTrail does not check the
+rule as written. The planner's network build marks the closed tracks for its search filter.
 
 ### Braking distance
 

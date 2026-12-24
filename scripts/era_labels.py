@@ -31,6 +31,7 @@ SCHEMES = (
     "gaugings",
     "ice-conditions",
     "legacy-radio-systems",
+    "line-category",
     "load-capability-line-categories",
     "magnetic-braking",
     "nominal-track-gauges",

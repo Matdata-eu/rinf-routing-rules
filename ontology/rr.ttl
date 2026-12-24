@@ -264,6 +264,19 @@ rr:notApplicableReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
 rr:noneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "none reason" ;
     rdfs:comment "Why a rule with compat:noneValue does not concern a train that has that value (it has its own energy supply): the finding is not applicable, with this reason. Shown by the rules explorer." .
+rr:valueFrom a owl:ObjectProperty ; rdfs:domain compat:Rule ; rdfs:range rr:Input ;
+    rdfs:label "value from" ;
+    rdfs:comment "The rr:Input whose value is the train's value for this rule, so the train has no value under the rule's own rr:key and the vehicle editor shows no field for it." .
+rr:trafficCodes a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "traffic codes" ;
+    rdfs:comment "Which traffic a track's TSI traffic codes (compat:edgePath) close it to. For a train whose rr:valueFrom value is only rr:closedTo: a track with an rr:closedBy code and no rr:openedBy code fails; one with other codes passes; one without a code is unknown where a value on rr:speedPath is at least rr:unknownFrom, and not applicable elsewhere, for the rule's rr:missingReason. Any other train, one without a value too, is not concerned: not applicable, for the rule's rr:notApplicableReason. Read by the planner's evaluator; compat: cannot say 'this code and none of those', so the planner's network build marks the closed tracks, and its search rules read the marks." .
+rr:closedTo a owl:ObjectProperty ; rdfs:label "closed to" ; rdfs:comment "In rr:trafficCodes: the service that may not run on the track." .
+rr:closedBy a owl:ObjectProperty ; rdfs:label "closed by" ; rdfs:comment "In rr:trafficCodes: a code that closes the track, unless it has an rr:openedBy code." .
+rr:openedBy a owl:ObjectProperty ; rdfs:label "opened by" ; rdfs:comment "In rr:trafficCodes: a code that shows the service runs on the track." .
+rr:unknownFrom a owl:DatatypeProperty ; rdfs:label "unknown from" ; rdfs:comment "In rr:trafficCodes: the track speed (km/h) from which a track without codes is unknown." .
+rr:trafficService a owl:ObjectProperty ;
+    rdfs:label "traffic service" ;
+    rdfs:comment "Where the planner's train profile writes the train's service for a rule with rr:trafficCodes. Vehicles never have it, so TripleTrail does not check the rule on its own." .
 rr:trackNoneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "track none reason" ;
     rdfs:comment "On a rule with compat:noneValue: a track that states only that value asks nothing of the train, so the finding is not applicable, with this reason (no class B train protection; Mathias, Matdata-eu/viaferra#862). A track that states another value too is compared on that one. In an rr:anyOf group the train then also passes the group's other rules, where every value the track states for the rule with rr:withoutValue is one a train without that system runs on (ETCS level N, 0 or NTC); elsewhere those rules keep their own result. Without this property a track with the none value fails a train that needs the system (power supply)." .

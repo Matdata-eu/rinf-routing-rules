@@ -136,6 +136,8 @@ def _broken(old: str, new: str) -> Graph:
         ("rr:scope rr:AllVehicles ;", "rr:scope rr:AllVehicles ; rr:combineBy rr:Average ;", RR.combineBy),
         ("rr:scope rr:AllVehicles ;", "rr:scope rr:AllVehicles ; rr:combineBy rr:PantographSpacing ;", RR.lengthFrom),
         ('"RINF has no line category for {element}."@en', '"Geen lijncategorie."@nl', RR.messageWhenMissing),
+        # an rr:trafficCodes without its codes, speed and reasons
+        ("rr:scope rr:AllVehicles ;", "rr:scope rr:AllVehicles ; rr:trafficCodes [ rr:closedTo rr:FreightService ] ;", RR.trafficCodes),
     ],
 )
 def test_broken_rule_is_rejected(old, new, path):

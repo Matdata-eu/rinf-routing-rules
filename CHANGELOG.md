@@ -10,6 +10,10 @@ Atlas vendor a tag.
 - The rules explorer has examples for every rule: a page per rule with a table of trains against
   tracks, its special cases and the reason of each result (`/all-rules`). "Try a train", "One rule
   at a time" and "How it works" are pages of their own; old links still work.
+- `rule:trafficCode`, freight on high-speed lines: a train entered as freight fails, operationally,
+  on a track with the TSI traffic code P1 and no freight code. A track for 250 km/h or more
+  without any code is unknown for freight. Other trains are not concerned (viaferra#864). New
+  terms: `rr:trafficCodes` and `rr:valueFrom`.
 - `scripts/checker.py` checks a rule with every construct of docs/rules.md, on TripleTrail, and
   `tests/test_checker.py` runs all cases of `rules/tests` with it. Until now only ViaFerra ran them.
 - `rr:mayMatch` and `rr:messageWhenMaybe`: a vehicle value that names the family of the track's
