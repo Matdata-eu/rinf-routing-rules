@@ -220,13 +220,17 @@ rrsh:trafficCodes sh:path rr:trafficCodes ;
             [ sh:path rr:closedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
             [ sh:path rr:openedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
             [ sh:path rr:speedPath ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:doubtedBy ; sh:maxCount 1 ; sh:node [ sh:property
+                [ sh:path rr:path ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+                [ sh:path rr:value ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ] ] ,
             [ sh:path rr:unknownFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
     ] ;
     sh:sparql [
         sh:prefixes rrsh: ;
-        sh:message "A rule with rr:trafficCodes has an rr:valueFrom, an rr:notApplicableReason and an rr:missingReason." ;
+        sh:message "A rule with rr:trafficCodes has an rr:valueFrom, an rr:notApplicableReason, an rr:missingReason and, with an rr:doubtedBy, an rr:messageWhenMaybe." ;
         sh:select """SELECT DISTINCT $this WHERE { $this $PATH ?c .
-            FILTER ( NOT EXISTS { $this rr:valueFrom ?i } || NOT EXISTS { $this rr:notApplicableReason ?n } || NOT EXISTS { $this rr:missingReason ?m } ) }"""
+            FILTER ( NOT EXISTS { $this rr:valueFrom ?i } || NOT EXISTS { $this rr:notApplicableReason ?n } || NOT EXISTS { $this rr:missingReason ?m }
+                || ( EXISTS { ?c rr:doubtedBy ?d } && NOT EXISTS { $this rr:messageWhenMaybe ?t } ) ) }"""
     ] ;
     sh:message "An rr:trafficCodes has one rr:closedTo, rr:closedBy and rr:openedBy codes, one rr:speedPath and one whole rr:unknownFrom (km/h)." .
 

@@ -414,6 +414,7 @@ entered as freight:
 | The track's codes | Result |
 |---|---|
 | P1 and no freight code | fail, operational (level C) |
+| the same, on the TEN-T core freight network or its extension (`era:tenClassification`) | unknown: RINF contradicts itself (`rr:doubtedBy`) |
 | any other code | pass |
 | none, and a line speed of 250 km/h or more | unknown |
 | none, and a lower speed or none | not applicable |

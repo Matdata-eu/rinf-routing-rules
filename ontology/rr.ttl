@@ -241,7 +241,7 @@ rr:mayMatch a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:comment "[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]: the train's value names the same family as the track's value, but not which version; the result is unknown, with the rule's rr:messageWhenMaybe. The TripleTrail profile writes the rr:maybe values too, so the filter keeps the track." .
 rr:messageWhenMaybe a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range rdf:langString ;
     rdfs:label "message when maybe" ;
-    rdfs:comment "Template of the finding when only an rr:mayMatch value fits; placeholders as in sh:message." .
+    rdfs:comment "Template of the finding when only an rr:mayMatch value fits, or an rr:doubtedBy value contradicts the traffic codes; placeholders as in sh:message." .
 
 rr:fitsInCountry a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "fits in country" ;
@@ -269,10 +269,11 @@ rr:valueFrom a owl:ObjectProperty ; rdfs:domain compat:Rule ; rdfs:range rr:Inpu
     rdfs:comment "The rr:Input whose value is the train's value for this rule, so the train has no value under the rule's own rr:key and the vehicle editor shows no field for it." .
 rr:trafficCodes a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "traffic codes" ;
-    rdfs:comment "Which traffic a track's TSI traffic codes (compat:edgePath) close it to. For a train whose rr:valueFrom value is only rr:closedTo: a track with an rr:closedBy code and no rr:openedBy code fails; one with other codes passes; one without a code is unknown where a value on rr:speedPath is at least rr:unknownFrom, and not applicable elsewhere, for the rule's rr:missingReason. Any other train, one without a value too, is not concerned: not applicable, for the rule's rr:notApplicableReason. Read by the planner's evaluator; compat: cannot say 'this code and none of those', so the planner's network build marks the closed tracks, and its search rules read the marks." .
+    rdfs:comment "Which traffic a track's TSI traffic codes (compat:edgePath) close it to. For a train whose rr:valueFrom value is only rr:closedTo: a track with an rr:closedBy code and no rr:openedBy code fails, or is unknown with rr:messageWhenMaybe where an rr:doubtedBy value contradicts it; one with other codes passes; one without a code is unknown where a value on rr:speedPath is at least rr:unknownFrom, and not applicable elsewhere, for the rule's rr:missingReason. Any other train, one without a value too, is not concerned: not applicable, for the rule's rr:notApplicableReason. Read by the planner's evaluator; compat: cannot say 'this code and none of those', so the planner's network build marks the closed tracks, and its search rules read the marks." .
 rr:closedTo a owl:ObjectProperty ; rdfs:label "closed to" ; rdfs:comment "In rr:trafficCodes: the service that may not run on the track." .
 rr:closedBy a owl:ObjectProperty ; rdfs:label "closed by" ; rdfs:comment "In rr:trafficCodes: a code that closes the track, unless it has an rr:openedBy code." .
 rr:openedBy a owl:ObjectProperty ; rdfs:label "opened by" ; rdfs:comment "In rr:trafficCodes: a code that shows the service runs on the track." .
+rr:doubtedBy a owl:ObjectProperty ; rdfs:label "doubted by" ; rdfs:comment "In rr:trafficCodes: the rr:value values on rr:path with which the infrastructure data itself says that the service runs on a track its codes close." .
 rr:unknownFrom a owl:DatatypeProperty ; rdfs:label "unknown from" ; rdfs:comment "In rr:trafficCodes: the track speed (km/h) from which a track without codes is unknown." .
 rr:trafficService a owl:ObjectProperty ;
     rdfs:label "traffic service" ;

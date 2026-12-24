@@ -42,6 +42,7 @@ SCHEMES = (
     "rolling-stock-fire",
     "safe-consist-length",
     "temperature-ranges",
+    "ten-classifications",
     "train-detection",
     "train-protection-legacy-systems",
 )

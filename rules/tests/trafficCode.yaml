@@ -48,3 +48,18 @@ cases:
     track: |
       <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> .
     train: {}
+  - expect: unknown
+    why: P1 without a freight code contradicts a place on the core freight network
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> ; era:tenClassification <http://data.europa.eu/949/concepts/ten-classifications/20> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: unknown
+    why: the extended core freight network contradicts it as well
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> ; era:tenClassification <http://data.europa.eu/949/concepts/ten-classifications/50> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: fail
+    why: the core passenger network does not contradict it
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> ; era:tenClassification <http://data.europa.eu/949/concepts/ten-classifications/30> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}

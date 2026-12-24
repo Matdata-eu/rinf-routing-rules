@@ -142,6 +142,8 @@ def tables(name) -> dict[str, tuple[list, list]]:
         [("Freight train", freight), ("Passenger train", passenger), ("Service not entered", {})],
         [(f"Codes {', '.join(name(traffic[c]) for c in codes)}", states("lineCategory", *(traffic[c] for c in codes)))
          for codes in (("10",), ("10", "90"), ("20",))]
+        + [(f"Code {name(traffic['10'])}, core freight network", states("lineCategory", traffic["10"])
+            + " " + states("tenClassification", concept("ten-classifications", "20")))]
         + [("No code, 300 km/h", states("maximumPermittedSpeed", 300)), ("No code, 160 km/h", states("maximumPermittedSpeed", 160)), NOTHING],
     )
 
@@ -316,7 +318,7 @@ TRACK_WORDS = {
     "etcsLevelType": "ETCS", "etcsSystemCompatibility": "", "protectionLegacySystem": "class B:",
     "voiceRadioCompatible": "voice radio:", "dataRadioCompatible": "data radio:", "legacyRadioSystem": "class B radio:",
     "trainDetectionSystemType": "train detection:", "maximumBrakingDistance": "braking distance up to|m",
-    "maximumPermittedSpeed": "line speed|km/h", "lineCategory": "traffic code", "gradientProfile": "gradients:",
+    "maximumPermittedSpeed": "line speed|km/h", "lineCategory": "traffic code", "tenClassification": "", "gradientProfile": "gradients:",
     "hasAdditionalBrakingInformation": "more braking requirements:", "rollingStockFireCategory": "tunnel:",
     "temperatureRange": "temperature range", "hasSevereWeatherConditions": "severe weather:",
     "minimumHorizontalRadius": "curves down to|m", "contactStripMaterial": "contact strips:",

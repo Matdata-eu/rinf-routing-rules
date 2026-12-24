@@ -12,7 +12,8 @@ Atlas vendor a tag.
   at a time" and "How it works" are pages of their own; old links still work.
 - `rule:trafficCode`, freight on high-speed lines: a train entered as freight fails, operationally,
   on a track with the TSI traffic code P1 and no freight code. A track for 250 km/h or more
-  without any code is unknown for freight. Other trains are not concerned (viaferra#864). New
+  without any code is unknown for freight, and so is one with P1 only that RINF puts on the core
+  freight network. Other trains are not concerned (viaferra#864). New
   terms: `rr:trafficCodes` and `rr:valueFrom`.
 - `scripts/checker.py` checks a rule with every construct of docs/rules.md, on TripleTrail, and
   `tests/test_checker.py` runs all cases of `rules/tests` with it. Until now only ViaFerra ran them.

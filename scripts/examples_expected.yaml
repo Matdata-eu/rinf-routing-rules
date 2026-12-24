@@ -145,9 +145,9 @@ temperatureRange:
   T3 vehicles: ADADB
   Tx vehicles: AAAAB
 trafficCode:
-  Freight train: CAABAA
-  Passenger train: AAAAAA
-  Service not entered: AAAAAA
+  Freight train: CAABBAA
+  Passenger train: AAAAAAA
+  Service not entered: AAAAAAA
 trainDetectionSystemType:
   Works with all three: AAAAB
   Works with track circuit: AEEEB

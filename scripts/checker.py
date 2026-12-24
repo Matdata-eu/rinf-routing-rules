@@ -423,7 +423,12 @@ class Checker:
                 return Finding(UNKNOWN)
             return Finding(NOT_APPLICABLE, text=self.say(r, RR.missingReason) + ".")
         closed = set(codes) & set(g.objects(node, RR.closedBy)) and not set(codes) & set(g.objects(node, RR.openedBy))
-        return Finding(FAIL if closed else PASS, edge=tuple(sorted(codes)))
+        edge = tuple(sorted(codes))
+        for doubt in g.objects(node, RR.doubtedBy):
+            if closed and set(self.read(data, TRACK, g.value(doubt, RR.path))) & set(g.objects(doubt, RR.value)):
+                text = self.say(r, RR.messageWhenMaybe).format(edge=self.values(edge), vehicle="", setBy="", element="this track")
+                return Finding(UNKNOWN, text=text, check=True, edge=edge)
+        return Finding(FAIL if closed else PASS, edge=edge)
 
     def judge(self, key: str, data: Graph, train: dict) -> Finding:
         """The rule on its own, before the alternatives of its group."""

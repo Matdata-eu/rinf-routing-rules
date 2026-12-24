@@ -28,6 +28,7 @@ PREFIX rule:   <http://w3id.org/rinf-routing/rules#>
 PREFIX xsd:    <http://www.w3.org/2001/XMLSchema#>
 PREFIX lclc:   <http://data.europa.eu/949/concepts/load-capability-line-categories/>
 PREFIX tlc:    <http://data.europa.eu/949/concepts/line-category/>
+PREFIX ten:    <http://data.europa.eu/949/concepts/ten-classifications/>
 PREFIX scl:    <http://data.europa.eu/949/concepts/safe-consist-length/>
 PREFIX tr:     <http://data.europa.eu/949/concepts/temperature-ranges/>
 PREFIX ice:    <http://data.europa.eu/949/concepts/ice-conditions/>
@@ -889,7 +890,9 @@ rule:trainLength a compat:Rule ;
 # viaferra#864). RINF names no such lines, but its TSI traffic codes tell: P1 is the code of the
 # fastest passenger lines, and a line that also takes freight has one of the freight codes F1 to
 # F4, F1520 or F1600 as well (LGV Sud-Est and Köln - Rhein/Main have none, Hannover - Würzburg does).
-# Without any code, a line for 250 km/h or more is unknown. The planner's evaluator reads
+# Without any code, a line for 250 km/h or more is unknown. So is a P1 line without a freight code
+# that RINF puts on the TEN-T core freight network: its two statements contradict each other
+# (Nîmes - Montpellier, which does carry freight). The planner's evaluator reads
 # rr:trafficCodes; its network build marks the tracks for TripleTrail's filter.
 rule:trafficCode a compat:Rule ;
     rdfs:label "Freight on high-speed lines"@en ;
@@ -906,6 +909,7 @@ rule:trafficCode a compat:Rule ;
         rr:closedTo rr:FreightService ;
         rr:closedBy tlc:10 ;
         rr:openedBy tlc:90, tlc:100, tlc:110, tlc:120, tlc:130, tlc:140 ;
+        rr:doubtedBy [ rr:path era:tenClassification ; rr:value ten:20, ten:50 ] ;
         rr:speedPath era:maximumPermittedSpeed ;
         rr:unknownFrom 250
     ] ;
@@ -915,7 +919,8 @@ rule:trafficCode a compat:Rule ;
     rr:scope rr:WholeTrain ;
     rr:mitigation rr:OtherRoute ;
     sh:message "This is a high-speed line for passenger trains: RINF gives it {edge} and no freight code. Freight needs another route."@en ;
-    rr:messageWhenMissing "RINF gives no traffic code for this high-speed line, so whether freight may run here is unknown."@en .
+    rr:messageWhenMissing "RINF gives no traffic code for this high-speed line, so whether freight may run here is unknown."@en ;
+    rr:messageWhenMaybe "RINF gives this high-speed line {edge} and no freight code, but puts it on the core freight network, so whether freight may run here is unknown."@en .
 
 # An input: not checked on its own, read by rr:notApplicableWhen (the freight train length) and
 # rr:valueFrom (freight on high-speed lines).
