@@ -16,10 +16,10 @@ Atlas vendor a tag.
   value but not the version makes the result unknown. On `protectionLegacySystem`: a cab with
   "PZB" or "INDUSI/PZB" is unknown on a PZB 90 track, and one with an STM for the track's system
   is unknown there, no longer a fail (viaferra#861).
-- `rr:valueAlias` on `protectionLegacySystem` for six ERATV names of systems that RINF lists too,
+- `rr:valueAlias` on `protectionLegacySystem` for five ERATV names of systems that RINF lists too,
   such as "Indusi/PZB (PZB 90 I60R)" for PZB 90, each with ERA's list of class B systems as source.
 - `rr:noLimitFor`: `raisedPantographs` no longer limits a train with one raised pantograph by the
-  track's limits for two or more (viaferra#918).
+  track's limits for two or more; a limit for one still holds (viaferra#918).
 - `rr:noneReason`: why a rule with `compat:noneValue` does not concern a train that has that
   value. On `energySupplySystem` and `contactLineSystemType`: the train has its own energy supply.
   No result changes.

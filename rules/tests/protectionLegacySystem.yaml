@@ -58,3 +58,18 @@ cases:
     track: |
       <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/12> .
     train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/STM-A-KVB"]}
+  - expect: unknown
+    why: "Germany's tracks say LZB (L72, CE I and CE II), so an LZB CE II cab may fit"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/54> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/61"]}
+  - expect: unknown
+    why: "a cab with LZB (L72, CE I and CE II) does not say it has the CE II of the track"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/61> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/54"]}
+  - expect: fail
+    why: "Poland's tracks say TBL 1 by mistake; ERATV's TBL1 is Belgian and is no alias of it"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/43> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/TBL1"]}

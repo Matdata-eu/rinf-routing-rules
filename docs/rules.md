@@ -345,8 +345,8 @@ raised pantographs with each row of the track's table (`era:raisedPantographsNum
 the train's) and the spacing input with its distance (`era:raisedPantographsDistance`, at most
 the train's), for the rows at the train's speed or above (`era:raisedPantographsSpeed`). One row
 must allow the train. A row for two or more says nothing about a train with one
-raised pantograph (`rr:noLimitFor 1` on the field), so it allows that train at any speed; a row
-for exactly one keeps its speed (architect, viaferra#918). Without the train's speed every row applies, as TripleTrail does; RINF
+raised pantograph (`rr:noLimitFor 1` on the field), so it is left out for that train. The other
+rows are judged as usual, and the train is compatible when none is left (architect, viaferra#918). Without the train's speed every row applies, as TripleTrail does; RINF
 Atlas then needs every row to allow it. An input is not a `compat:Rule`, so TripleTrail does not compile it; the
 vehicle profile writes its value under its `compat:vehiclePath` for the sub-rules to read.
 

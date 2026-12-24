@@ -182,7 +182,7 @@ rr:withoutMatches a owl:ObjectProperty ; rdfs:domain compat:Rule ;
 
 # ---- equipment the track may require (RINF Atlas atlas:requires, atlas:impliedValue) ----
 
-rr:unknownValue a owl:DatatypeProperty ; 
+rr:unknownValue a owl:DatatypeProperty ;
     rdfs:label "unknown value" ;
     rdfs:comment "A track value that says nothing (a curve radius of 0, ESC \"Not Defined\"): the evaluator drops it, so a track with only such values is unknown, and a vehicle cannot pick it. The network build leaves it out of the rule data it copies into net-{env}, so TripleTrail's filter never excludes an edge for it. Ported from RINF Atlas (atlas:unknownValue). On a compat:selectBy: the record states no value to select by (a speed of 0), so it applies to every train, as a record without the value does. Where another record of the same track does state one, it stays unknown whether this record applies. The sub-rule's rr:messageWhenMissing then goes with the finding." .
 
@@ -244,7 +244,7 @@ rr:messageWhenMaybe a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:rang
     rdfs:comment "Template of the finding when only an rr:mayMatch value fits; placeholders as in sh:message." .
 
 rr:noLimitFor a owl:DatatypeProperty ; rdfs:label "no limit for" ;
-    rdfs:comment "On a compat:field: a train with this value is not limited by a record with a higher one. The record then allows the train, whatever its other fields and its compat:selectBy say (a limit for two raised pantographs says nothing about a train with one). Read by the planner's evaluator; TripleTrail compares the record as it is." .
+    rdfs:comment "On a compat:field: a train with this value is not limited by a record with a higher one: such records are left out, and the others are judged as usual. The train is compatible when none is left (a limit for two raised pantographs says nothing about a train with one, while a limit for one still holds). Read by the planner's evaluator; TripleTrail compares the record as it is." .
 
 rr:notApplicableWhen a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "not applicable when" ;

@@ -291,6 +291,15 @@ class Checker:
         records = [x for x in records if self.record_values(r, data, [x])]
         if not records:
             return self.silent(r, data)
+        for node in g.objects(r, COMPAT.field):  # limits for more than the train has say nothing about it
+            alone = number(g.value(node, RR.noLimitFor))
+            if alone is not None and {number(v) for v in own} == {alone}:
+                counts = {x: [n for n in map(number, self.read(data, x, g.value(node, COMPAT.edgePath))) if n is not None] for x in records}
+                left = [x for x in records if not counts[x] or min(counts[x]) <= alone]
+                if not left:
+                    return Finding(PASS, edge=tuple(self.record_values(r, data, records)))
+                data = without(data, set(records) - set(left))
+                records = left
         lines, select = [], next(g.objects(r, COMPAT.selectBy), None)
         for i, node in enumerate(g.objects(r, COMPAT.field)):
             key = g.value(node, RR.key)
@@ -318,12 +327,6 @@ class Checker:
         def speeds(x) -> list:
             return [n for n in map(number, self.read(data, x, speed_path)) if n is not None and n not in void]
 
-        for node in g.objects(r, COMPAT.field):  # limits for more than the train has
-            alone = number(g.value(node, RR.noLimitFor))
-            if alone is not None and {number(v) for v in own} == {alone}:
-                free = [x for x in records if max(map(number, self.read(data, x, g.value(node, COMPAT.edgePath)))) > alone]
-                if free:
-                    return Finding(PASS, edge=tuple(self.record_values(r, data, free)))
         silent = [x for x in records if not speeds(x) and self.read(data, x, speed_path)] if speed is not None else []
         unstated = self.say(select, RR.messageWhenMissing) if silent else ""
         doubtful = silent if len(silent) < len(records) else []
@@ -541,6 +544,15 @@ class Checker:
         self.set_by = set_by
         f = self.alternatives(key, data, values)
         return replace(f, level=self.level(self.by_key[key], f, values))
+
+
+def without(data: Graph, nodes: set) -> Graph:
+    """The data without the links to these nodes."""
+    left = Graph()
+    for s, p, o in data:
+        if o not in nodes:
+            left.add((s, p, o))
+    return left
 
 
 def steepest(profile) -> float:

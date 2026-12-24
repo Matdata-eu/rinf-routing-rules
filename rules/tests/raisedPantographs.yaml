@@ -79,3 +79,13 @@ cases:
     track: |
       <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 130 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 8 . <urn:r2> era:raisedPantographsSpeed 0 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 .
     train: {"raisedPantographs": 2, "pantographSpacing": 20, "maxSpeed": 160}
+  - expect: fail
+    why: one raised pantograph is limited to 100 km/h; the limit for two does not lift that
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 100 ; era:raisedPantographsNumber 1 ; era:raisedPantographsDistance 0 . <urn:r2> era:raisedPantographsSpeed 80 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 .
+    train: {"raisedPantographs": 1, "maxSpeed": 160}
+  - expect: fail
+    why: Austria, one raised pantograph is limited to 250 km/h, whatever holds for two
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 250 ; era:raisedPantographsNumber 1 ; era:raisedPantographsDistance 0 . <urn:r2> era:raisedPantographsSpeed 160 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 16 .
+    train: {"raisedPantographs": 1, "maxSpeed": 300}
