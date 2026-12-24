@@ -31,6 +31,7 @@ SCHEMES = (
     "gaugings",
     "ice-conditions",
     "legacy-radio-systems",
+    "line-category",
     "load-capability-line-categories",
     "magnetic-braking",
     "nominal-track-gauges",
@@ -41,6 +42,7 @@ SCHEMES = (
     "rolling-stock-fire",
     "safe-consist-length",
     "temperature-ranges",
+    "ten-classifications",
     "train-detection",
     "train-protection-legacy-systems",
 )

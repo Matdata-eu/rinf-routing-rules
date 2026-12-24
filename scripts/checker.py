@@ -219,8 +219,15 @@ class Checker:
         ]
         return values + sorted(set(more) - set(values))
 
+    def own(self, r, train: dict) -> list:
+        """The train's values for the rule: under its key, or those of its rr:valueFrom input."""
+        source = self.g.value(r, RR.valueFrom)
+        return train.get(str(self.g.value(source if source is not None else r, RR.key)), [])
+
     def options(self, r, own: list) -> list:
-        by_choice = {self.g.value(o, RR.choice): o for o in self.g.objects(r, RR.option)}
+        source = self.g.value(r, RR.valueFrom)
+        of = r if source is None else source
+        by_choice = {self.g.value(o, RR.choice): o for o in self.g.objects(of, RR.option)}
         return [by_choice[v] for v in own] if by_choice else []
 
     def shown(self, r, own: list) -> str:
@@ -403,10 +410,32 @@ class Checker:
             return Finding(PASS if length <= limit else FAIL, edge=edge, note=said)
         return Finding(UNKNOWN, check=True, edge=edge, note=f"{said} The train runs at most {speed:g} km/h here, so it may still stop in time.")
 
+    def traffic(self, r, data: Graph, own: list) -> Finding:
+        """rr:trafficCodes (docs/rules.md, "Freight on high-speed lines"): no shape, since SHACL as
+        compat: writes it cannot say "this code and none of those"."""
+        g, node = self.g, self.g.value(r, RR.trafficCodes)
+        if set(own) != {g.value(node, RR.closedTo)}:
+            return Finding(NOT_APPLICABLE, text=self.say(r, RR.notApplicableReason) + ".")
+        codes = self.track_values(r, data)
+        if not codes:
+            speeds = [n for n in map(number, self.read(data, TRACK, g.value(node, RR.speedPath))) if n is not None]
+            if max(speeds, default=0) >= number(g.value(node, RR.unknownFrom)):
+                return Finding(UNKNOWN)
+            return Finding(NOT_APPLICABLE, text=self.say(r, RR.missingReason) + ".")
+        closed = set(codes) & set(g.objects(node, RR.closedBy)) and not set(codes) & set(g.objects(node, RR.openedBy))
+        edge = tuple(sorted(codes))
+        for doubt in g.objects(node, RR.doubtedBy):
+            if closed and set(self.read(data, TRACK, g.value(doubt, RR.path))) & set(g.objects(doubt, RR.value)):
+                text = self.say(r, RR.messageWhenMaybe).format(edge=self.values(edge), vehicle="", setBy="", element="this track")
+                return Finding(UNKNOWN, text=text, check=True, edge=edge)
+        return Finding(FAIL if closed else PASS, edge=edge)
+
     def judge(self, key: str, data: Graph, train: dict) -> Finding:
         """The rule on its own, before the alternatives of its group."""
         g, r = self.g, self.by_key[key]
-        own = train.get(key, [])
+        own = self.own(r, train)
+        if (r, RR.trafficCodes, None) in g:
+            return self.traffic(r, data, own)
         for node in g.objects(r, RR.notApplicableWhen):
             other = g.value(node, RR.rule)
             if other is not None:  # the line category is checked instead of the axle load
@@ -519,7 +548,7 @@ class Checker:
 
     def checked(self, key: str, data: Graph, train: dict) -> Finding:
         g, r = self.g, self.by_key[key]
-        own = train.get(key, [])
+        own = self.own(r, train)
         f = self.judge(key, data, train)
         edge, vehicle = self.values(f.edge), self.shown(r, own)
         unit = " " + self.say(r, RR.unit) if (r, RR.unit, None) in g else ""

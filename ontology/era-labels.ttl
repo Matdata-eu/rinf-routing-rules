@@ -391,6 +391,21 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/legacy-radio-systems/33> skos:prefLabel "DMR"@en .
 <http://data.europa.eu/949/concepts/legacy-radio-systems/34> skos:prefLabel "Analogue radio network simplex/semiduplex 160 MHz"@en .
 <http://data.europa.eu/949/concepts/legacy-radio-systems/LegacyRadioSystems> skos:prefLabel "Legacy Radio Systems"@en .
+<http://data.europa.eu/949/concepts/line-category/10> skos:prefLabel "P1"@en .
+<http://data.europa.eu/949/concepts/line-category/100> skos:prefLabel "F2"@en .
+<http://data.europa.eu/949/concepts/line-category/110> skos:prefLabel "F3"@en .
+<http://data.europa.eu/949/concepts/line-category/120> skos:prefLabel "F4"@en .
+<http://data.europa.eu/949/concepts/line-category/130> skos:prefLabel "F1520"@en .
+<http://data.europa.eu/949/concepts/line-category/140> skos:prefLabel "F1600"@en .
+<http://data.europa.eu/949/concepts/line-category/20> skos:prefLabel "P2"@en .
+<http://data.europa.eu/949/concepts/line-category/30> skos:prefLabel "P3"@en .
+<http://data.europa.eu/949/concepts/line-category/40> skos:prefLabel "P4"@en .
+<http://data.europa.eu/949/concepts/line-category/50> skos:prefLabel "P5"@en .
+<http://data.europa.eu/949/concepts/line-category/60> skos:prefLabel "P6"@en .
+<http://data.europa.eu/949/concepts/line-category/70> skos:prefLabel "P1520"@en .
+<http://data.europa.eu/949/concepts/line-category/80> skos:prefLabel "P1600"@en .
+<http://data.europa.eu/949/concepts/line-category/90> skos:prefLabel "F1"@en .
+<http://data.europa.eu/949/concepts/line-category/LineCategories> skos:prefLabel "Line Categories"@en .
 <http://data.europa.eu/949/concepts/load-capability-line-categories/10> skos:prefLabel "A"@en .
 <http://data.europa.eu/949/concepts/load-capability-line-categories/100> skos:prefLabel "D4xL"@en .
 <http://data.europa.eu/949/concepts/load-capability-line-categories/110> skos:prefLabel "E4"@en .
@@ -509,6 +524,13 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/temperature-ranges/30> skos:prefLabel "T3"@en .
 <http://data.europa.eu/949/concepts/temperature-ranges/40> skos:prefLabel "Tx"@en .
 <http://data.europa.eu/949/concepts/temperature-ranges/TemperatureRanges> skos:prefLabel "Temperature ranges"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/10> skos:prefLabel "Part of the TEN-T Comprehensive Network"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/20> skos:prefLabel "Part of the TEN-T Core Freight Network"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/30> skos:prefLabel "Part of the TEN-T Core Passenger Network"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/40> skos:prefLabel "Off TEN"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/50> skos:prefLabel "Part of the TEN-T Extended Core Freight Network"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/60> skos:prefLabel "Part of the TEN-T Extended Core Passenger Network"@en .
+<http://data.europa.eu/949/concepts/ten-classifications/TENClassifications> skos:prefLabel "TEN Classifications"@en .
 <http://data.europa.eu/949/concepts/train-detection/10> skos:prefLabel "track circuit"@en .
 <http://data.europa.eu/949/concepts/train-detection/20> skos:prefLabel "wheel detector"@en .
 <http://data.europa.eu/949/concepts/train-detection/30> skos:prefLabel "Loop"@en .

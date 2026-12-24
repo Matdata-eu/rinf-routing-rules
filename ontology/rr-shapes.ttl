@@ -23,7 +23,8 @@ rrsh:Rule a sh:NodeShape ;
         rrsh:group, rrsh:message, rrsh:messageWhenMissing, rrsh:combineBy, rrsh:lengthFrom,
         rrsh:paramGroup, rrsh:unit, rrsh:datatype, rrsh:requires, rrsh:impliedValue, rrsh:option,
         rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:brakingDistance,
-        rrsh:anyOf, rrsh:unknownValue, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe .
+        rrsh:anyOf, rrsh:unknownValue, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
+        rrsh:valueFrom, rrsh:trafficCodes .
 
 rrsh:checkMessage sh:path rr:checkMessage ;
     sh:maxCount 1 ;
@@ -206,6 +207,32 @@ rrsh:linked sh:path rr:linked ;
             [ sh:path rr:valuePath ; sh:minCount 1 ; sh:maxCount 1 ] ;
     ] ;
     sh:message "An rr:linked has one rr:path, one IRI rr:featureClass and one rr:valuePath." .
+
+rrsh:valueFrom sh:path rr:valueFrom ;
+    sh:maxCount 1 ;
+    sh:class rr:Input ;
+    sh:message "A rule has at most one rr:valueFrom, an rr:Input." .
+
+rrsh:trafficCodes sh:path rr:trafficCodes ;
+    sh:maxCount 1 ;
+    sh:node [
+        sh:property [ sh:path rr:closedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:closedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:openedBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:speedPath ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:doubtedBy ; sh:maxCount 1 ; sh:node [ sh:property
+                [ sh:path rr:path ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+                [ sh:path rr:value ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ] ] ,
+            [ sh:path rr:unknownFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    ] ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:trafficCodes has an rr:valueFrom, an rr:notApplicableReason, an rr:missingReason and, with an rr:doubtedBy, an rr:messageWhenMaybe." ;
+        sh:select """SELECT DISTINCT $this WHERE { $this $PATH ?c .
+            FILTER ( NOT EXISTS { $this rr:valueFrom ?i } || NOT EXISTS { $this rr:notApplicableReason ?n } || NOT EXISTS { $this rr:missingReason ?m }
+                || ( EXISTS { ?c rr:doubtedBy ?d } && NOT EXISTS { $this rr:messageWhenMaybe ?t } ) ) }"""
+    ] ;
+    sh:message "An rr:trafficCodes has one rr:closedTo, rr:closedBy and rr:openedBy codes, one rr:speedPath and one whole rr:unknownFrom (km/h)." .
 
 rrsh:mayMatch sh:path rr:mayMatch ;
     sh:node [

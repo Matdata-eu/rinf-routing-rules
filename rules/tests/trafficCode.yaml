@@ -1,0 +1,65 @@
+# Freight on high-speed lines (viaferra#864): the results of rule trafficCode (docs/rules.md, "Freight on high-speed lines").
+# Tracks are Turtle about <urn:track> (prefixes era:, lclc: and xsd: are declared by the loader);
+# train values use the units and keys of the planner's Vehicle.values. The rule reads the service.
+rule: trafficCode
+cases:
+  - expect: fail
+    why: P1 and no freight code is a high-speed line for passenger trains
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: fail
+    why: another passenger code beside P1 does not open the line to freight
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10>, <http://data.europa.eu/949/concepts/line-category/50> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: pass
+    why: a freight code beside P1 means that freight runs there too
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10>, <http://data.europa.eu/949/concepts/line-category/90> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: pass
+    why: passenger codes other than P1 are no high-speed line, so they do not close the track
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/20> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: unknown
+    why: a track for 250 km/h without a traffic code may be a passenger line
+    track: |
+      <urn:track> era:maximumPermittedSpeed 250 .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: not_applicable
+    why: a slower track without a traffic code is no high-speed line
+    track: |
+      <urn:track> era:maximumPermittedSpeed 160 .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: not_applicable
+    why: without a traffic code and a speed nothing suggests a high-speed line
+    track: |
+      <urn:track> a era:RunningTrack .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: not_applicable
+    why: a passenger train may run on a high-speed line
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#PassengerService"]}
+  - expect: not_applicable
+    why: a train without a stated service is not taken for a freight train
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> .
+    train: {}
+  - expect: unknown
+    why: P1 without a freight code contradicts a place on the core freight network
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> ; era:tenClassification <http://data.europa.eu/949/concepts/ten-classifications/20> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: unknown
+    why: the extended core freight network contradicts it as well
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> ; era:tenClassification <http://data.europa.eu/949/concepts/ten-classifications/50> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: fail
+    why: the core passenger network does not contradict it
+    track: |
+      <urn:track> era:lineCategory <http://data.europa.eu/949/concepts/line-category/10> ; era:tenClassification <http://data.europa.eu/949/concepts/ten-classifications/30> .
+    train: {"service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
