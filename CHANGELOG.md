@@ -6,6 +6,8 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+## [1.2.0] - 2026-12-25
+
 ### Added
 - The rules explorer has examples for every rule: a page per rule with a table of trains against
   tracks, its special cases and the reason of each result (`/all-rules`). "Try a train", "One rule
