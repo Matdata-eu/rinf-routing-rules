@@ -39,6 +39,7 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:group` | exactly one | Band of the plan strip: `gauge`, `energy`, `signalling`, `load`, `length`, `speed` |
 | `sh:message` | English, one per language | Sentence when both values exist |
 | `rr:valueAlias` | optional | `[ rr:value <vehicle value> ; rr:sameAs <track value> ]`: a vehicle value that stands for a track value (ERATV's axle counters, RINF's wheel detector); the evaluator and the TripleTrail profile compare both |
+| `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
@@ -328,6 +329,11 @@ the load up to that speed: the rule fails as Operational (level C), with the mes
 up to X km/h.", `passes_with` `speed_at_most` X and the mitigation `replan_train` (architect,
 #383). With no record that allows the train at any speed it fails as the rule's category says.
 A record at the train's speed that does not allow it stays a fail of the rule's own category.
+RINF has a speed of 0 on many records (about 47,000 tracks' load capabilities). It means that no
+speed is given (`rr:unknownValue 0` on the sub-rule), so the record applies at any speed, like a
+record without one, and the finding says that RINF does not state the speed. Where another record
+of the same track has a real speed, it is not known what the 0 means there: such a record can make
+the result unknown, not a pass (architect, viaferra#820).
 An input is not a `compat:Rule`, so TripleTrail does not compile it; the vehicle profile writes
 its value under its `compat:vehiclePath` for the sub-rules to read. `rule:pantographSpacing` is an input too: the shortest distance between raised
 pantographs (m), within a unit or between the centres of units with one raised each
@@ -338,7 +344,9 @@ value. Other fields name an input with `rr:key`. `raisedPantographs` compares th
 raised pantographs with each row of the track's table (`era:raisedPantographsNumber`, at least
 the train's) and the spacing input with its distance (`era:raisedPantographsDistance`, at most
 the train's), for the rows at the train's speed or above (`era:raisedPantographsSpeed`). One row
-must allow the train. Without the train's speed every row applies, as TripleTrail does; RINF
+must allow the train. A row for two or more says nothing about a train with one
+raised pantograph (`rr:noLimitFor 1` on the field), so it allows that train at any speed; a row
+for exactly one keeps its speed (architect, viaferra#918). Without the train's speed every row applies, as TripleTrail does; RINF
 Atlas then needs every row to allow it. An input is not a `compat:Rule`, so TripleTrail does not compile it; the
 vehicle profile writes its value under its `compat:vehiclePath` for the sub-rules to read.
 

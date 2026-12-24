@@ -44,3 +44,38 @@ cases:
     track: |
       <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r160>, <urn:r230> . <urn:r160> era:raisedPantographsSpeed 160 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 . <urn:r230> era:raisedPantographsSpeed 230 ; era:raisedPantographsNumber 1 .
     train: {"raisedPantographs": 2, "pantographSpacing": 40}
+  - expect: pass
+    why: Belgium, one raised pantograph at 160 km/h; limits for two say nothing about it (viaferra#918)
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 130 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 8 . <urn:r2> era:raisedPantographsSpeed 0 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 .
+    train: {"raisedPantographs": 1, "maxSpeed": 160}
+  - expect: pass
+    why: Austria, one raised pantograph up to 250 km/h
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 250 ; era:raisedPantographsNumber 1 ; era:raisedPantographsDistance 0 . <urn:r2> era:raisedPantographsSpeed 160 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 16 .
+    train: {"raisedPantographs": 1, "maxSpeed": 230}
+  - expect: fail
+    why: Norway, the limit for exactly one raised pantograph is 100 km/h
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1> . <urn:r1> era:raisedPantographsSpeed 100 ; era:raisedPantographsNumber 1 ; era:raisedPantographsDistance 0 .
+    train: {"raisedPantographs": 1, "maxSpeed": 160}
+  - expect: fail
+    why: Romania, the limit for exactly one raised pantograph is 120 km/h
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1> . <urn:r1> era:raisedPantographsSpeed 120 ; era:raisedPantographsNumber 1 ; era:raisedPantographsDistance 28 .
+    train: {"raisedPantographs": 1, "pantographSpacing": 28, "maxSpeed": 160}
+  - expect: pass
+    why: speed 0 is no speed given, so two raised pantographs 35 m apart fit at any speed
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1> . <urn:r1> era:raisedPantographsSpeed 0 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 .
+    train: {"raisedPantographs": 2, "pantographSpacing": 40, "maxSpeed": 160}
+  - expect: unknown
+    why: Belgium, two raised pantographs 40 m apart at 160 km/h; the other row has a real speed, so what the 0 means is not known
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 130 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 8 . <urn:r2> era:raisedPantographsSpeed 0 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 .
+    train: {"raisedPantographs": 2, "pantographSpacing": 40, "maxSpeed": 160}
+  - expect: fail
+    why: two raised pantographs 20 m apart are too close for the row without a speed, and too fast for the other
+    track: |
+      <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 130 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 8 . <urn:r2> era:raisedPantographsSpeed 0 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 .
+    train: {"raisedPantographs": 2, "pantographSpacing": 20, "maxSpeed": 160}

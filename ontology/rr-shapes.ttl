@@ -23,7 +23,7 @@ rrsh:Rule a sh:NodeShape ;
         rrsh:group, rrsh:message, rrsh:messageWhenMissing, rrsh:combineBy, rrsh:lengthFrom,
         rrsh:paramGroup, rrsh:unit, rrsh:datatype, rrsh:requires, rrsh:impliedValue, rrsh:option,
         rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:brakingDistance,
-        rrsh:anyOf, rrsh:unknownValue, rrsh:checkMessage .
+        rrsh:anyOf, rrsh:unknownValue, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe .
 
 rrsh:checkMessage sh:path rr:checkMessage ;
     sh:maxCount 1 ;
@@ -189,6 +189,25 @@ rrsh:linked sh:path rr:linked ;
             [ sh:path rr:valuePath ; sh:minCount 1 ; sh:maxCount 1 ] ;
     ] ;
     sh:message "An rr:linked has one rr:path, one IRI rr:featureClass and one rr:valuePath." .
+
+rrsh:mayMatch sh:path rr:mayMatch ;
+    sh:node [
+        sh:property [ sh:path rr:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:maybe ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    ] ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:mayMatch has an rr:messageWhenMaybe." ;
+        sh:select """SELECT DISTINCT $this WHERE { $this $PATH ?m . FILTER NOT EXISTS { $this rr:messageWhenMaybe ?t } }"""
+    ] ;
+    sh:message "An rr:mayMatch has one IRI rr:value and one or more IRI rr:maybe." .
+
+rrsh:messageWhenMaybe sh:path rr:messageWhenMaybe ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:pattern "^(?:[^{}]|\\{(?:edge|vehicle|setBy|element)\\})*$" ;
+    sh:message "rr:messageWhenMaybe is one English template; placeholders are {edge}, {vehicle}, {setBy} and {element}." .
 
 rrsh:unknownValue sh:path rr:unknownValue ;
     sh:nodeKind sh:IRIOrLiteral ;

@@ -33,3 +33,23 @@ cases:
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/50> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/43> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/10"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/11"]}
+  - expect: pass
+    why: ERATV's name for PZB 90 is the same system (rr valueAlias, viaferra#861)
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Indusi-PZB-PZB-90-I60R"]}
+  - expect: unknown
+    why: PZB is the family of PZB 90, and does not say which version (rr mayMatch)
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/PZB"]}
+  - expect: unknown
+    why: PZB may be the INDUSI I60 of the track
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/PZB"]}
+  - expect: fail
+    why: PZB is another family than KVB
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/12> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/PZB"]}

@@ -37,3 +37,20 @@ cases:
       <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
       <urn:c2> era:loadCapabilityLineCategory lclc:40 ; era:loadCapabilitySpeed 120 .
     train: {"massPerMetre": 7.0, "maxSpeed": 100}
+  - expect: pass
+    why: speed 0 is no speed given, so D4 applies at any speed (viaferra#820)
+    track: |
+      <urn:track> era:trackLoadCapability <urn:d4> . <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 0 .
+    train: {"massPerMetre": 7.0, "maxSpeed": 120}
+  - expect: fail
+    why: speed 0 is no speed given, and the train needs more than D4 at any speed
+    track: |
+      <urn:track> era:trackLoadCapability <urn:d4> . <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 0 .
+    train: {"massPerMetre": 8.8, "maxSpeed": 120}
+  - expect: unknown
+    why: another record of the track has a real speed, so what the 0 of D4 means is not known
+    track: |
+      <urn:track> era:trackLoadCapability <urn:d4>, <urn:c2> .
+      <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 0 .
+      <urn:c2> era:loadCapabilityLineCategory lclc:40 ; era:loadCapabilitySpeed 120 .
+    train: {"massPerMetre": 7.0, "maxSpeed": 120}

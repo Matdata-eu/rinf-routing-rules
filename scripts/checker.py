@@ -4,8 +4,9 @@ TripleTrail does every comparison: it compiles the rule for the train (rail:comp
 as its route filter does) and validates the track against the shape. The rr: constructs it does
 not read are resolved here first, the way docs/rules.md says: which values the track really
 states (rr:impliedValue, rr:unknownValue, rr:linked), which ones the train stands for
-(rr:option, rr:alsoFits, rr:valueAlias, rr:withoutMatches, rr:requires), and when the rule does
-not apply or RINF says nothing. A braking distance is arithmetic (rr:brakingDistance), which
+(rr:option, rr:alsoFits, rr:valueAlias, rr:mayMatch, rr:withoutMatches, rr:requires), which
+records say nothing about the train or its speed (rr:noLimitFor, rr:unknownValue), and when the
+rule does not apply or RINF says nothing. A braking distance is arithmetic (rr:brakingDistance), which
 compat: cannot express, so that one rule is computed here.
 
 rules/tests/*.yaml hold the expected results; tests/test_checker.py runs them all.
@@ -304,26 +305,40 @@ class Checker:
         if speed is not None and cap is not None:
             speed = min([speed, *filter(None, map(number, self.read(data, TRACK, cap)))])
 
+        void = set(map(number, g.objects(select, RR.unknownValue)))  # a speed of 0: none given
+
         def judge(which: list, at_speed: bool) -> tuple[bool, str]:
             track = Graph()
             for s, p, o in data:
-                if not (o in records and o not in which):
+                if not (o in records and o not in which) and not (p == speed_path and number(o) in void):
                     track.add((s, p, o))
             at = [self.chain(TRAIN, g.value(select, COMPAT.vehiclePath), [Literal(int(speed))], "speed")] if at_speed else []
             return self.compare(r, track.serialize(format="nt"), "\n".join(lines + at))
 
         def speeds(x) -> list:
-            return [n for n in map(number, self.read(data, x, speed_path)) if n is not None]
+            return [n for n in map(number, self.read(data, x, speed_path)) if n is not None and n not in void]
 
-        ok, shape = judge(records, speed is not None)
-        here = [x for x in records if speed is None or not speeds(x) or max(speeds(x)) >= speed]
+        for node in g.objects(r, COMPAT.field):  # limits for more than the train has
+            alone = number(g.value(node, RR.noLimitFor))
+            if alone is not None and {number(v) for v in own} == {alone}:
+                free = [x for x in records if max(map(number, self.read(data, x, g.value(node, COMPAT.edgePath)))) > alone]
+                if free:
+                    return Finding(PASS, edge=tuple(self.record_values(r, data, free)))
+        silent = [x for x in records if not speeds(x) and self.read(data, x, speed_path)] if speed is not None else []
+        unstated = self.say(select, RR.messageWhenMissing) if silent else ""
+        doubtful = silent if len(silent) < len(records) else []
+        records_known = [x for x in records if x not in doubtful]
+        ok, shape = judge(records_known, speed is not None)
+        here = [x for x in records_known if speed is None or not speeds(x) or max(speeds(x)) >= speed]
         edge = tuple(self.record_values(r, data, here or records))
         if ok:
-            return Finding(PASS, shape=shape, edge=edge)
+            return Finding(PASS, shape=shape, edge=edge, note="" if doubtful else unstated)
+        if doubtful and (found := judge(doubtful, False))[0]:
+            return Finding(UNKNOWN, shape=found[1], edge=tuple(self.record_values(r, data, doubtful)), text=unstated)
         slower = [max(speeds(x)) for x in records if x not in here and judge([x], False)[0]]
         if not here and slower:  # RINF allows the train up to a lower speed: run slower
             return Finding(FAIL, shape=shape, edge=edge, up_to=max(slower))
-        return Finding(FAIL, shape=shape, edge=edge)
+        return Finding(FAIL, shape=shape, edge=edge, note="" if doubtful else unstated)
 
     def braking(self, r, data: Graph, train: dict, own: list) -> Finding:
         """rr:brakingDistance (docs/rules.md, "Braking distance"): arithmetic, so no shape."""
@@ -411,6 +426,12 @@ class Checker:
         if (r, RR.checkOnly, TRUE) in g:  # RINF gives free text: only whether there is any
             return Finding(PASS, edge=tuple(edge))
         ok, shape = self.fits(r, edge, self.stands_for(r, own))
+        if not ok:
+            family = [v for n in g.objects(r, RR.mayMatch) if g.value(n, RR.value) in own for v in g.objects(n, RR.maybe)]
+            if family and (found := self.fits(r, edge, sorted(set(family))))[0]:
+                text = self.say(r, RR.messageWhenMaybe)
+                text = text.format(edge=self.values(edge), vehicle=self.shown(r, own), setBy=self.set_by, element="this track")
+                return Finding(UNKNOWN, text=text, check=True, shape=found[1], edge=tuple(edge))
         return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge))
 
     def asks_check(self, r, data: Graph, own: list) -> list:
