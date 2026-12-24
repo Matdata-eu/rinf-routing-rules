@@ -98,3 +98,23 @@ cases:
     track: |
       <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/30"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: fail
+    why: "level 1 only and no class B system, a train without ETCS does not run there"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/20> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
+    train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/10"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: not_checked
+    why: "level 2 only and no class B system, a train that leaves its ETCS level empty is not checked"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "level 0 and no class B system, the track asks for no train protection"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/50> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
+    train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/30"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "level NTC and no class B system, the track asks for no train protection"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/60> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
+    train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/30"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}

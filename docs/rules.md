@@ -259,7 +259,10 @@ the cab has (`rr:trackNoneReason`; Mathias, viaferra#862). A track without a val
 and one that says "None" next to a real system is compared on the real system. The ETCS rules
 decide on their own whether the track needs ETCS: a level 2 track without class B fails a train
 without ETCS, and a track without an ETCS level stays unknown. Only where the track also states
-level N, 0 or NTC does it ask for no train protection at all, and then ETCS trains pass too.
+level N, 0 or NTC does it ask for no train protection at all, and then ETCS trains pass too. A
+train that leaves its ETCS level empty is not refused on a level 1 or 2 track without class B: the
+ETCS rule is not checked there, which is missing data (level B). Fill in the ETCS level, or pick
+"No ETCS installed", to get a real answer.
 
 `rr:allOf` joins rules of a group into one alternative, which counts as the worst of them (#175,
 as in RINF Atlas): the ETCS level and the ETCS system compatibility (`rr:allOf "etcs"`), so ETCS
