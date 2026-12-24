@@ -424,6 +424,8 @@ class Checker:
             return Finding(PASS, edge=tuple(edge), text=f"{self.shown(r, own)}: this suits every track.", site=True)
         if not edge:
             return self.silent(r, data)
+        if self.asks_nothing(r, edge):
+            return Finding(NOT_APPLICABLE, edge=tuple(edge), text=self.say(r, RR.trackNoneReason) + ".")
         if picked:
             return replace(self.options_check(r, edge, own), edge=tuple(edge))
         if (r, RR.checkOnly, TRUE) in g:  # RINF gives free text: only whether there is any
@@ -436,6 +438,24 @@ class Checker:
                 text = text.format(edge=self.values(edge), vehicle=self.shown(r, own), setBy=self.set_by, element="this track")
                 return Finding(UNKNOWN, text=text, check=True, shape=found[1], edge=tuple(edge))
         return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge))
+
+    def asks_nothing(self, r, edge: list) -> bool:
+        """rr:trackNoneReason: the track states only that the system is absent."""
+        g = self.g
+        return g.value(r, RR.trackNoneReason) is not None and bool(edge) and set(edge) <= set(g.objects(r, COMPAT.noneValue))
+
+    def group_asks_nothing(self, group, data: Graph) -> bool:
+        """The track says it has no class B system, and its ETCS levels are ones a train without
+        ETCS runs on: it asks for no train protection at all."""
+        g, rules = self.g, sorted(self.g.subjects(RR.anyOf, group))
+        if not any(self.asks_nothing(r, self.track_values(r, data)) for r in rules):
+            return False
+        for r in rules:
+            if (none := g.value(r, RR.withoutValue)) is not None:
+                there = set(self.track_values(r, data))
+                if not there or not there <= {none, *g.objects(r, RR.withoutMatches)}:
+                    return False
+        return True
 
     def asks_check(self, r, data: Graph, own: list) -> list:
         """rr:checkPath: what the infrastructure manager wants looked at, even when the train fits."""
@@ -458,6 +478,8 @@ class Checker:
         group = g.value(r, RR.anyOf)
         if group is None or own.result not in RANK:
             return own
+        if own.result != PASS and self.group_asks_nothing(group, data):
+            return replace(own, result=PASS, note="That is fine, because the track asks for no train protection.")
         systems, without = {}, set()
         for other in sorted(g.subjects(RR.anyOf, group)):
             k = str(g.value(other, RR.key))

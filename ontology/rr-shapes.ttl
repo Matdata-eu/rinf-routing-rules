@@ -181,6 +181,15 @@ rrsh:noneFrom sh:path rr:noneFrom ;
     sh:node [ sh:property [ sh:path compat:noneValue ; sh:minCount 1 ] ] ;
     sh:message "rr:noneFrom names at most one rule, and that rule has a compat:noneValue." .
 
+rrsh:trackNoneReason sh:path rr:trackNoneReason ;
+    sh:maxCount 1 ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:trackNoneReason has a compat:noneValue." ;
+        sh:select "SELECT $this WHERE { $this rr:trackNoneReason ?reason . FILTER NOT EXISTS { $this compat:noneValue ?none } }" ;
+    ] ;
+    sh:message "A rule has at most one rr:trackNoneReason." .
+
 rrsh:linked sh:path rr:linked ;
     sh:maxCount 1 ;
     sh:node [

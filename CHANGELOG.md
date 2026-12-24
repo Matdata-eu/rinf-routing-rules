@@ -16,6 +16,10 @@ Atlas vendor a tag.
   value but not the version makes the result unknown. On `protectionLegacySystem`: a cab with
   "PZB" or "INDUSI/PZB" is unknown on a PZB 90 track, and one with an STM for the track's system
   is unknown there, no longer a fail (viaferra#861).
+- `rr:trackNoneReason`, on `protectionLegacySystem`: a track that says it has no class B train
+  protection asks for none, so the rule is not applicable there and no longer refuses a train.
+  Where the track also has ETCS level N, 0 or NTC, it asks for no train protection at all. A track
+  without a value stays unknown, and a level 2 track still needs ETCS (viaferra#862).
 - `rr:valueAlias` on `protectionLegacySystem` for five ERATV names of systems that RINF lists too,
   such as "Indusi/PZB (PZB 90 I60R)" for PZB 90, each with ERA's list of class B systems as source.
 - `rr:noLimitFor`: `raisedPantographs` no longer limits a train with one raised pantograph by the

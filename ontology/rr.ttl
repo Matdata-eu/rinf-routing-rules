@@ -258,6 +258,9 @@ rr:notApplicableReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
 rr:noneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "none reason" ;
     rdfs:comment "Why a rule with compat:noneValue does not concern a train that has that value (it has its own energy supply): the finding is not applicable, with this reason. Shown by the rules explorer." .
+rr:trackNoneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "track none reason" ;
+    rdfs:comment "On a rule with compat:noneValue: a track that states only that value asks nothing of the train, so the finding is not applicable, with this reason (no class B train protection; Mathias, Matdata-eu/viaferra#862). A track that states another value too is compared on that one. In an rr:anyOf group the train then also passes the group's other rules, where every value the track states for the rule with rr:withoutValue is one a train without that system runs on (ETCS level N, 0 or NTC); elsewhere those rules keep their own result. Without this property a track with the none value fails a train that needs the system (power supply)." .
 rr:whenMissing a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "when missing" ;
     rdfs:comment "What a track without a value for the rule means. Only rr:NotApplicable: the finding is not applicable, for the reason rr:missingReason, where RINF requires the value on part of the network only, so its absence is not missing data (the TEN-T freight train length; architect, rinf-atlas#161, ADR 0004). A rule without it is unknown (level B) where the track has no value." .

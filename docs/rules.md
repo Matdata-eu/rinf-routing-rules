@@ -17,10 +17,10 @@ Applied to one infrastructure element and one train, a rule returns one result
 | Result | When |
 |---|---|
 | `pass` | Both sides have a value and the constraint holds |
-| `fail` | Both sides have a value and the constraint does not hold. A track that declares the rule's `compat:noneValue` (for example "not electrified") has a value |
+| `fail` | Both sides have a value and the constraint does not hold. A track that declares the rule's `compat:noneValue` (for example "not electrified") has a value, unless the rule has `rr:trackNoneReason` |
 | `unknown` | The infrastructure has no value, or states it is not yet available. A rule with `rr:whenNotApplicable rr:Unknown` is unknown too where the track states the parameter not applicable |
 | `not_checked` | The train has no value |
-| `not_applicable` | The rule's scope selects no vehicle of the train, or the train's values include the `compat:noneValue` (own traction: a diesel or bi-mode train needs no power supply, whatever the track says), or the track states `era:notApplicable` for the parameter the rule reads (rinf-atlas#212; not for a rule with `rr:whenNotApplicable rr:Unknown`). Never lowers a level |
+| `not_applicable` | The rule's scope selects no vehicle of the train, or the train's values include the `compat:noneValue` (own traction: a diesel or bi-mode train needs no power supply, whatever the track says), or the track states `era:notApplicable` for the parameter the rule reads (rinf-atlas#212; not for a rule with `rr:whenNotApplicable rr:Unknown`), or the track states only the none value of a rule with `rr:trackNoneReason` (no class B train protection). Never lowers a level |
 
 ## What a rule carries
 
@@ -43,6 +43,7 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
+| `rr:trackNoneReason` | English | With `compat:noneValue`: a track that states only that value asks nothing of the train, for this reason (not applicable). Without it, such a track fails a train that needs the system |
 | `rr:noneReason` | English | With `compat:noneValue`: why the rule does not concern a train with that value |
 
 ### Scopes
@@ -250,8 +251,15 @@ for each of them, and says which rule gave it ("Not needed: compatible through c
 protection"). A rule whose `rr:withoutValue` the train picked ("No ETCS installed") carries no
 system (architect, #110): it is no alternative for the class B rule, and it passes only when the
 class B rule passes. A train without ETCS therefore runs on its class B system under an ETCS
-level 2 overlay, and fails where the track lists only ETCS, another class B system, or
-`train-protection-legacy-systems/00` ("None", the class B rule's `compat:noneValue`).
+level 2 overlay, and fails where the track lists only ETCS or another class B system.
+
+A track that states only `train-protection-legacy-systems/00` ("None", the class B rule's
+`compat:noneValue`) asks for no class B system: the class B rule is not applicable there, whatever
+the cab has (`rr:trackNoneReason`; Mathias, viaferra#862). A track without a value stays unknown,
+and one that says "None" next to a real system is compared on the real system. The ETCS rules
+decide on their own whether the track needs ETCS: a level 2 track without class B fails a train
+without ETCS, and a track without an ETCS level stays unknown. Only where the track also states
+level N, 0 or NTC does it ask for no train protection at all, and then ETCS trains pass too.
 
 `rr:allOf` joins rules of a group into one alternative, which counts as the worst of them (#175,
 as in RINF Atlas): the ETCS level and the ETCS system compatibility (`rr:allOf "etcs"`), so ETCS
