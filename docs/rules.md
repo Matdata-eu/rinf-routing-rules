@@ -39,6 +39,7 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:group` | exactly one | Band of the plan strip: `gauge`, `energy`, `signalling`, `load`, `length`, `speed` |
 | `sh:message` | English, one per language | Sentence when both values exist |
 | `rr:valueAlias` | optional | `[ rr:value <vehicle value> ; rr:sameAs <track value> ]`: a vehicle value that stands for a track value (ERATV's axle counters, RINF's wheel detector); the evaluator and the TripleTrail profile compare both |
+| `rr:fitsInCountry` | optional | `[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]`: the train also passes on a track with the `rr:fits` value whose own `era:inCountry` is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only |
 | `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |

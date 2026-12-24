@@ -243,6 +243,12 @@ rr:messageWhenMaybe a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:rang
     rdfs:label "message when maybe" ;
     rdfs:comment "Template of the finding when only an rr:mayMatch value fits; placeholders as in sh:message." .
 
+rr:fitsInCountry a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "fits in country" ;
+    rdfs:comment "[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]: a train with the value also passes on a track with the rr:fits values, where the track's own era:inCountry is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only, and after rr:valueAlias. A track without a country, or in another one, is compared as if this were not there. For TripleTrail the network build marks the tracks." .
+rr:inCountry a owl:ObjectProperty ; rdfs:label "in country" ;
+    rdfs:comment "In an rr:fitsInCountry: a country it holds in, as era:inCountry names it (EU Publications Office)." .
+
 rr:noLimitFor a owl:DatatypeProperty ; rdfs:label "no limit for" ;
     rdfs:comment "On a compat:field: a train with this value is not limited by a record with a higher one: such records are left out, and the others are judged as usual. The train is compatible when none is left (a limit for two raised pantographs says nothing about a train with one, while a limit for one still holds). Read by the planner's evaluator; TripleTrail compares the record as it is." .
 

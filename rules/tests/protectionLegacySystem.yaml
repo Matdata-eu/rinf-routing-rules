@@ -93,3 +93,38 @@ cases:
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/10"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "Croatia accepts PZB 90 on its INDUSI I60 tracks (rr fitsInCountry)"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> ; era:inCountry <http://publications.europa.eu/resource/authority/country/HRV> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "Romania accepts PZB 90 on its INDUSI I60 tracks (rr fitsInCountry)"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> ; era:inCountry <http://publications.europa.eu/resource/authority/country/ROU> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "Slovenia accepts PZB 90 on its INDUSI I60 tracks (rr fitsInCountry)"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> ; era:inCountry <http://publications.europa.eu/resource/authority/country/SVN> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "ERATV's name for PZB 90 counts there too"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> ; era:inCountry <http://publications.europa.eu/resource/authority/country/ROU> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/Indusi-PZB-PZB-90-I60R"]}
+  - expect: fail
+    why: "Italy does not say that it accepts PZB 90 on INDUSI I60"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> ; era:inCountry <http://publications.europa.eu/resource/authority/country/ITA> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: fail
+    why: "an INDUSI I60 track that does not say its country"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/53> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: fail
+    why: "not the other way round, an INDUSI I60 cab does not fit a PZB 90 track"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> ; era:inCountry <http://publications.europa.eu/resource/authority/country/SVN> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/53"]}

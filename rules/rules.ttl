@@ -37,6 +37,7 @@ PREFIX etcsl:  <http://data.europa.eu/949/concepts/etcs-levels/>
 PREFIX regb:   <http://data.europa.eu/949/concepts/regenerative-braking/>
 PREFIX rsf:    <http://data.europa.eu/949/concepts/rolling-stock-fire/>
 PREFIX clb:    <http://data.europa.eu/949/concepts/train-protection-legacy-systems/>
+PREFIX country: <http://publications.europa.eu/resource/authority/country/>
 PREFIX clbe:   <http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/>
 PREFIX cls:    <http://data.europa.eu/949/concepts/contact-line-systems/>
 
@@ -600,8 +601,7 @@ rule:protectionLegacySystem a compat:Rule ;
         [ rr:value clbe:TBL2 ; rr:sameAs clb:44 ] ;
     # A name that says the family and not the version (PZB, for a PZB 90 or an INDUSI I60 track), or
     # an STM, which needs an ETCS on-board unit that takes it, leaves the result unknown (architect,
-    # viaferra#861). PZB 90 on an INDUSI I60 track stays a fail; ERA's list says that Croatia,
-    # Romania and Slovenia accept it. On the track's side RINF uses one family name, LZB (54: L72, CE I
+    # viaferra#861). On the track's side RINF uses one family name, LZB (54: L72, CE I
     # and CE II, in Germany); no track has 03, 08, 11, 14, 20 or 22 (24 Dec 2026).
     rr:mayMatch
         [ rr:value clbe:DK-STM-ZUB-123 ; rr:maybe clb:23 ] ,
@@ -625,6 +625,10 @@ rule:protectionLegacySystem a compat:Rule ;
         [ rr:value clb:61 ; rr:maybe clb:54 ] ,
         [ rr:value clb:20 ; rr:maybe clb:44, clb:45 ] ,
         [ rr:value clb:22 ; rr:maybe clb:46, clb:47 ] ;
+    # Croatia, Romania and Slovenia accept vehicles with a higher version of INDUSI I60, such as
+    # PZB 90 (ERA's list; Mathias, 24 Dec 2026). Not the other way round, and not in Italy (2 tracks)
+    # or Portugal, for which the list says nothing.
+    rr:fitsInCountry [ rr:value clb:56 ; rr:fits clb:53 ; rr:inCountry country:HRV, country:ROU, country:SVN ] ;
     rr:messageWhenMaybe "The track uses {edge} and the leading cab has {vehicle}, set by {setBy}: the same family of systems, but the vehicle's value does not say enough to be sure that it works here."@en ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;

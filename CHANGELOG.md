@@ -16,6 +16,9 @@ Atlas vendor a tag.
   value but not the version makes the result unknown. On `protectionLegacySystem`: a cab with
   "PZB" or "INDUSI/PZB" is unknown on a PZB 90 track, and one with an STM for the track's system
   is unknown there, no longer a fail (viaferra#861).
+- `rr:fitsInCountry`, on `protectionLegacySystem`: a cab with PZB 90 passes on an INDUSI I60 track in
+  Croatia, Romania and Slovenia, which accept it according to ERA's list of class B systems
+  (viaferra#861). Not the other way round, and not in other countries.
 - `rr:trackNoneReason`, on `protectionLegacySystem`: a track that says it has no class B train
   protection asks for none, so the rule is not applicable there and no longer refuses a train.
   Where the track also has ETCS level N, 0 or NTC, it asks for no train protection at all. A track

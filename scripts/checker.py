@@ -208,6 +208,17 @@ class Checker:
                 todo += sorted(steps.get(v, []))
         return out
 
+    def accepted_here(self, r, values: list, data: Graph) -> list:
+        """rr:fitsInCountry: with the track values that the track's country accepts for the train's."""
+        g, there = self.g, set(self.read(data, TRACK, ERA.inCountry))
+        more = [
+            v
+            for n in g.objects(r, RR.fitsInCountry)
+            if g.value(n, RR.value) in values and there & set(g.objects(n, RR.inCountry))
+            for v in g.objects(n, RR.fits)
+        ]
+        return values + sorted(set(more) - set(values))
+
     def options(self, r, own: list) -> list:
         by_choice = {self.g.value(o, RR.choice): o for o in self.g.objects(r, RR.option)}
         return [by_choice[v] for v in own] if by_choice else []
@@ -430,7 +441,7 @@ class Checker:
             return replace(self.options_check(r, edge, own), edge=tuple(edge))
         if (r, RR.checkOnly, TRUE) in g:  # RINF gives free text: only whether there is any
             return Finding(PASS, edge=tuple(edge))
-        ok, shape = self.fits(r, edge, self.stands_for(r, own))
+        ok, shape = self.fits(r, edge, self.accepted_here(r, self.stands_for(r, own), data))
         if not ok:
             family = [v for n in g.objects(r, RR.mayMatch) if g.value(n, RR.value) in own for v in g.objects(n, RR.maybe)]
             if family and (found := self.fits(r, edge, sorted(set(family))))[0]:
