@@ -64,7 +64,10 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 all have it) or `rr:PantographSpacing` (needs `rr:lengthFrom`, the key of the length
 characteristic). Without it the most demanding vehicle counts: the highest value for
 `sh:minInclusive`, the lowest for `sh:maxInclusive`, the values in common for `sh:hasValue` and
-`sh:in`. `rr:vehicleDefault` stands in for a vehicle in scope without a value (one raised
+`sh:in`. Categories with several `compat:rank` paths (the line category's axle load and mass per
+metre) count as numbers do: the lowest category that is enough for every vehicle on each rank, so a
+D2 locomotive with a C4 wagon needs D4 (viaferra#858).
+`rr:vehicleDefault` stands in for a vehicle in scope without a value (one raised
 pantograph per unit), also when it is the only one (#154). A characteristic
 is not checked when a vehicle that counts has no value.
 
