@@ -17,10 +17,10 @@ Applied to one infrastructure element and one train, a rule returns one result
 | Result | When |
 |---|---|
 | `pass` | Both sides have a value and the constraint holds |
-| `fail` | Both sides have a value and the constraint does not hold. A track that declares the rule's `compat:noneValue` (for example "not electrified") has a value |
+| `fail` | Both sides have a value and the constraint does not hold. A track that declares the rule's `compat:noneValue` (for example "not electrified") has a value, unless the rule has `rr:trackNoneReason` |
 | `unknown` | The infrastructure has no value, or states it is not yet available. A rule with `rr:whenNotApplicable rr:Unknown` is unknown too where the track states the parameter not applicable |
 | `not_checked` | The train has no value |
-| `not_applicable` | The rule's scope selects no vehicle of the train, or the train's values include the `compat:noneValue` (own traction: a diesel or bi-mode train needs no power supply, whatever the track says), or the track states `era:notApplicable` for the parameter the rule reads (rinf-atlas#212; not for a rule with `rr:whenNotApplicable rr:Unknown`). Never lowers a level |
+| `not_applicable` | The rule's scope selects no vehicle of the train, or the train's values include the `compat:noneValue` (own traction: a diesel or bi-mode train needs no power supply, whatever the track says), or the track states `era:notApplicable` for the parameter the rule reads (rinf-atlas#212; not for a rule with `rr:whenNotApplicable rr:Unknown`), or the track states only the none value of a rule with `rr:trackNoneReason` (no class B train protection). Never lowers a level |
 
 ## What a rule carries
 
@@ -39,9 +39,12 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:group` | exactly one | Band of the plan strip: `gauge`, `energy`, `signalling`, `load`, `length`, `speed` |
 | `sh:message` | English, one per language | Sentence when both values exist |
 | `rr:valueAlias` | optional | `[ rr:value <vehicle value> ; rr:sameAs <track value> ]`: a vehicle value that stands for a track value (ERATV's axle counters, RINF's wheel detector); the evaluator and the TripleTrail profile compare both |
+| `rr:fitsInCountry` | optional | `[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]`: the train also passes on a track with the `rr:fits` value whose own `era:inCountry` is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only |
+| `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
+| `rr:trackNoneReason` | English | With `compat:noneValue`: a track that states only that value asks nothing of the train, for this reason (not applicable). Without it, such a track fails a train that needs the system |
 | `rr:noneReason` | English | With `compat:noneValue`: why the rule does not concern a train with that value |
 
 ### Scopes
@@ -63,7 +66,10 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 all have it) or `rr:PantographSpacing` (needs `rr:lengthFrom`, the key of the length
 characteristic). Without it the most demanding vehicle counts: the highest value for
 `sh:minInclusive`, the lowest for `sh:maxInclusive`, the values in common for `sh:hasValue` and
-`sh:in`. `rr:vehicleDefault` stands in for a vehicle in scope without a value (one raised
+`sh:in`. Categories with several `compat:rank` paths (the line category's axle load and mass per
+metre) count as numbers do: the lowest category that is enough for every vehicle on each rank, so a
+D2 locomotive with a C4 wagon needs D4 (viaferra#858).
+`rr:vehicleDefault` stands in for a vehicle in scope without a value (one raised
 pantograph per unit), also when it is the only one (#154). A characteristic
 is not checked when a vehicle that counts has no value.
 
@@ -246,8 +252,18 @@ for each of them, and says which rule gave it ("Not needed: compatible through c
 protection"). A rule whose `rr:withoutValue` the train picked ("No ETCS installed") carries no
 system (architect, #110): it is no alternative for the class B rule, and it passes only when the
 class B rule passes. A train without ETCS therefore runs on its class B system under an ETCS
-level 2 overlay, and fails where the track lists only ETCS, another class B system, or
-`train-protection-legacy-systems/00` ("None", the class B rule's `compat:noneValue`).
+level 2 overlay, and fails where the track lists only ETCS or another class B system.
+
+A track that states only `train-protection-legacy-systems/00` ("None", the class B rule's
+`compat:noneValue`) asks for no class B system: the class B rule is not applicable there, whatever
+the cab has (`rr:trackNoneReason`; Mathias, viaferra#862). A track without a value stays unknown,
+and one that says "None" next to a real system is compared on the real system. The ETCS rules
+decide on their own whether the track needs ETCS: a level 2 track without class B fails a train
+without ETCS, and a track without an ETCS level stays unknown. Only where the track also states
+level N, 0 or NTC does it ask for no train protection at all, and then ETCS trains pass too. A
+train that leaves its ETCS level empty is not refused on a level 1 or 2 track without class B: the
+ETCS rule is not checked there, which is missing data (level B). Fill in the ETCS level, or pick
+"No ETCS installed", to get a real answer.
 
 `rr:allOf` joins rules of a group into one alternative, which counts as the worst of them (#175,
 as in RINF Atlas): the ETCS level and the ETCS system compatibility (`rr:allOf "etcs"`), so ETCS
@@ -328,6 +344,11 @@ the load up to that speed: the rule fails as Operational (level C), with the mes
 up to X km/h.", `passes_with` `speed_at_most` X and the mitigation `replan_train` (architect,
 #383). With no record that allows the train at any speed it fails as the rule's category says.
 A record at the train's speed that does not allow it stays a fail of the rule's own category.
+RINF has a speed of 0 on many records (about 47,000 tracks' load capabilities). It means that no
+speed is given (`rr:unknownValue 0` on the sub-rule), so the record applies at any speed, like a
+record without one, and the finding says that RINF does not state the speed. Where another record
+of the same track has a real speed, it is not known what the 0 means there: such a record can make
+the result unknown, not a pass (architect, viaferra#820).
 An input is not a `compat:Rule`, so TripleTrail does not compile it; the vehicle profile writes
 its value under its `compat:vehiclePath` for the sub-rules to read. `rule:pantographSpacing` is an input too: the shortest distance between raised
 pantographs (m), within a unit or between the centres of units with one raised each
@@ -338,7 +359,9 @@ value. Other fields name an input with `rr:key`. `raisedPantographs` compares th
 raised pantographs with each row of the track's table (`era:raisedPantographsNumber`, at least
 the train's) and the spacing input with its distance (`era:raisedPantographsDistance`, at most
 the train's), for the rows at the train's speed or above (`era:raisedPantographsSpeed`). One row
-must allow the train. Without the train's speed every row applies, as TripleTrail does; RINF
+must allow the train. A row for two or more says nothing about a train with one
+raised pantograph (`rr:noLimitFor 1` on the field), so it is left out for that train. The other
+rows are judged as usual, and the train is compatible when none is left (architect, viaferra#918). Without the train's speed every row applies, as TripleTrail does; RINF
 Atlas then needs every row to allow it. An input is not a `compat:Rule`, so TripleTrail does not compile it; the
 vehicle profile writes its value under its `compat:vehiclePath` for the sub-rules to read.
 

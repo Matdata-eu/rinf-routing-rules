@@ -4,8 +4,9 @@ TripleTrail does every comparison: it compiles the rule for the train (rail:comp
 as its route filter does) and validates the track against the shape. The rr: constructs it does
 not read are resolved here first, the way docs/rules.md says: which values the track really
 states (rr:impliedValue, rr:unknownValue, rr:linked), which ones the train stands for
-(rr:option, rr:alsoFits, rr:valueAlias, rr:withoutMatches, rr:requires), and when the rule does
-not apply or RINF says nothing. A braking distance is arithmetic (rr:brakingDistance), which
+(rr:option, rr:alsoFits, rr:valueAlias, rr:mayMatch, rr:withoutMatches, rr:requires), which
+records say nothing about the train or its speed (rr:noLimitFor, rr:unknownValue), and when the
+rule does not apply or RINF says nothing. A braking distance is arithmetic (rr:brakingDistance), which
 compat: cannot express, so that one rule is computed here.
 
 rules/tests/*.yaml hold the expected results; tests/test_checker.py runs them all.
@@ -207,6 +208,17 @@ class Checker:
                 todo += sorted(steps.get(v, []))
         return out
 
+    def accepted_here(self, r, values: list, data: Graph) -> list:
+        """rr:fitsInCountry: with the track values that the track's country accepts for the train's."""
+        g, there = self.g, set(self.read(data, TRACK, ERA.inCountry))
+        more = [
+            v
+            for n in g.objects(r, RR.fitsInCountry)
+            if g.value(n, RR.value) in values and there & set(g.objects(n, RR.inCountry))
+            for v in g.objects(n, RR.fits)
+        ]
+        return values + sorted(set(more) - set(values))
+
     def options(self, r, own: list) -> list:
         by_choice = {self.g.value(o, RR.choice): o for o in self.g.objects(r, RR.option)}
         return [by_choice[v] for v in own] if by_choice else []
@@ -290,6 +302,15 @@ class Checker:
         records = [x for x in records if self.record_values(r, data, [x])]
         if not records:
             return self.silent(r, data)
+        for node in g.objects(r, COMPAT.field):  # limits for more than the train has say nothing about it
+            alone = number(g.value(node, RR.noLimitFor))
+            if alone is not None and {number(v) for v in own} == {alone}:
+                counts = {x: [n for n in map(number, self.read(data, x, g.value(node, COMPAT.edgePath))) if n is not None] for x in records}
+                left = [x for x in records if not counts[x] or min(counts[x]) <= alone]
+                if not left:
+                    return Finding(PASS, edge=tuple(self.record_values(r, data, records)))
+                data = without(data, set(records) - set(left))
+                records = left
         lines, select = [], next(g.objects(r, COMPAT.selectBy), None)
         for i, node in enumerate(g.objects(r, COMPAT.field)):
             key = g.value(node, RR.key)
@@ -304,26 +325,34 @@ class Checker:
         if speed is not None and cap is not None:
             speed = min([speed, *filter(None, map(number, self.read(data, TRACK, cap)))])
 
+        void = set(map(number, g.objects(select, RR.unknownValue)))  # a speed of 0: none given
+
         def judge(which: list, at_speed: bool) -> tuple[bool, str]:
             track = Graph()
             for s, p, o in data:
-                if not (o in records and o not in which):
+                if not (o in records and o not in which) and not (p == speed_path and number(o) in void):
                     track.add((s, p, o))
             at = [self.chain(TRAIN, g.value(select, COMPAT.vehiclePath), [Literal(int(speed))], "speed")] if at_speed else []
             return self.compare(r, track.serialize(format="nt"), "\n".join(lines + at))
 
         def speeds(x) -> list:
-            return [n for n in map(number, self.read(data, x, speed_path)) if n is not None]
+            return [n for n in map(number, self.read(data, x, speed_path)) if n is not None and n not in void]
 
-        ok, shape = judge(records, speed is not None)
-        here = [x for x in records if speed is None or not speeds(x) or max(speeds(x)) >= speed]
+        silent = [x for x in records if not speeds(x) and self.read(data, x, speed_path)] if speed is not None else []
+        unstated = self.say(select, RR.messageWhenMissing) if silent else ""
+        doubtful = silent if len(silent) < len(records) else []
+        records_known = [x for x in records if x not in doubtful]
+        ok, shape = judge(records_known, speed is not None)
+        here = [x for x in records_known if speed is None or not speeds(x) or max(speeds(x)) >= speed]
         edge = tuple(self.record_values(r, data, here or records))
         if ok:
-            return Finding(PASS, shape=shape, edge=edge)
+            return Finding(PASS, shape=shape, edge=edge, note="" if doubtful else unstated)
+        if doubtful and (found := judge(doubtful, False))[0]:
+            return Finding(UNKNOWN, shape=found[1], edge=tuple(self.record_values(r, data, doubtful)), text=unstated)
         slower = [max(speeds(x)) for x in records if x not in here and judge([x], False)[0]]
         if not here and slower:  # RINF allows the train up to a lower speed: run slower
             return Finding(FAIL, shape=shape, edge=edge, up_to=max(slower))
-        return Finding(FAIL, shape=shape, edge=edge)
+        return Finding(FAIL, shape=shape, edge=edge, note="" if doubtful else unstated)
 
     def braking(self, r, data: Graph, train: dict, own: list) -> Finding:
         """rr:brakingDistance (docs/rules.md, "Braking distance"): arithmetic, so no shape."""
@@ -406,12 +435,38 @@ class Checker:
             return Finding(PASS, edge=tuple(edge), text=f"{self.shown(r, own)}: this suits every track.", site=True)
         if not edge:
             return self.silent(r, data)
+        if self.asks_nothing(r, edge):
+            return Finding(NOT_APPLICABLE, edge=tuple(edge), text=self.say(r, RR.trackNoneReason) + ".")
         if picked:
             return replace(self.options_check(r, edge, own), edge=tuple(edge))
         if (r, RR.checkOnly, TRUE) in g:  # RINF gives free text: only whether there is any
             return Finding(PASS, edge=tuple(edge))
-        ok, shape = self.fits(r, edge, self.stands_for(r, own))
+        ok, shape = self.fits(r, edge, self.accepted_here(r, self.stands_for(r, own), data))
+        if not ok:
+            family = [v for n in g.objects(r, RR.mayMatch) if g.value(n, RR.value) in own for v in g.objects(n, RR.maybe)]
+            if family and (found := self.fits(r, edge, sorted(set(family))))[0]:
+                text = self.say(r, RR.messageWhenMaybe)
+                text = text.format(edge=self.values(edge), vehicle=self.shown(r, own), setBy=self.set_by, element="this track")
+                return Finding(UNKNOWN, text=text, check=True, shape=found[1], edge=tuple(edge))
         return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge))
+
+    def asks_nothing(self, r, edge: list) -> bool:
+        """rr:trackNoneReason: the track states only that the system is absent."""
+        g = self.g
+        return g.value(r, RR.trackNoneReason) is not None and bool(edge) and set(edge) <= set(g.objects(r, COMPAT.noneValue))
+
+    def group_asks_nothing(self, group, data: Graph) -> bool:
+        """The track says it has no class B system, and its ETCS levels are ones a train without
+        ETCS runs on: it asks for no train protection at all."""
+        g, rules = self.g, sorted(self.g.subjects(RR.anyOf, group))
+        if not any(self.asks_nothing(r, self.track_values(r, data)) for r in rules):
+            return False
+        for r in rules:
+            if (none := g.value(r, RR.withoutValue)) is not None:
+                there = set(self.track_values(r, data))
+                if not there or not there <= {none, *g.objects(r, RR.withoutMatches)}:
+                    return False
+        return True
 
     def asks_check(self, r, data: Graph, own: list) -> list:
         """rr:checkPath: what the infrastructure manager wants looked at, even when the train fits."""
@@ -434,6 +489,8 @@ class Checker:
         group = g.value(r, RR.anyOf)
         if group is None or own.result not in RANK:
             return own
+        if own.result != PASS and self.group_asks_nothing(group, data):
+            return replace(own, result=PASS, note="That is fine, because the track asks for no train protection.")
         systems, without = {}, set()
         for other in sorted(g.subjects(RR.anyOf, group)):
             k = str(g.value(other, RR.key))
@@ -520,6 +577,15 @@ class Checker:
         self.set_by = set_by
         f = self.alternatives(key, data, values)
         return replace(f, level=self.level(self.by_key[key], f, values))
+
+
+def without(data: Graph, nodes: set) -> Graph:
+    """The data without the links to these nodes."""
+    left = Graph()
+    for s, p, o in data:
+        if o not in nodes:
+            left.add((s, p, o))
+    return left
 
 
 def steepest(profile) -> float:

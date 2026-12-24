@@ -36,6 +36,9 @@ PREFIX ecb:    <http://data.europa.eu/949/concepts/eddy-current-braking/>
 PREFIX etcsl:  <http://data.europa.eu/949/concepts/etcs-levels/>
 PREFIX regb:   <http://data.europa.eu/949/concepts/regenerative-braking/>
 PREFIX rsf:    <http://data.europa.eu/949/concepts/rolling-stock-fire/>
+PREFIX clb:    <http://data.europa.eu/949/concepts/train-protection-legacy-systems/>
+PREFIX country: <http://publications.europa.eu/resource/authority/country/>
+PREFIX clbe:   <http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/>
 PREFIX cls:    <http://data.europa.eu/949/concepts/contact-line-systems/>
 
 # ---- gauge and dimensions ----
@@ -485,6 +488,9 @@ rule:raisedPantographs a compat:Rule ;
         compat:vehiclePath ( era:configDependentParameter era:numberOfPantographsInContactWithOCL ) ;
         compat:edgePath era:raisedPantographsNumber ;
         compat:constraint sh:minInclusive ;
+        # a limit for two or more is about running with several: their distance and the speed for
+        # it say nothing about a single one (architect, viaferra#918)
+        rr:noLimitFor 1 ;
     ] , [
         rr:key "pantographSpacing" ;
         compat:vehiclePath ( era:configDependentParameter era:shortestDistanceBetweenPantographsInContactWithOCL ) ;
@@ -497,6 +503,8 @@ rule:raisedPantographs a compat:Rule ;
         compat:edgePath era:raisedPantographsSpeed ;
         compat:constraint sh:minInclusive ;
         rr:capPath era:maximumPermittedSpeed ;
+        rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
+        rr:messageWhenMissing "RINF does not state the speed of this limit."@en ;
     ] ;
     rr:combineBy rr:Sum ;
     rr:vehicleDefault 1 ;
@@ -565,7 +573,7 @@ rule:etcsSystemCompatibility a compat:Rule ;
 
 rule:protectionLegacySystem a compat:Rule ;
     rdfs:label "Class B train protection"@en ;
-    rdfs:comment "The track has one of the class B train protection systems fitted in the leading cab, or one of its ETCS levels (rr:anyOf)."@en ;
+    rdfs:comment "The track has one of the class B train protection systems fitted in the leading cab, or one of its ETCS levels (rr:anyOf). A track that says it has no class B system asks for none."@en ;
     rr:key "protectionLegacySystem" ;
     rr:order 80 ;
     rr:anyOf "trainProtection" ;
@@ -574,8 +582,54 @@ rule:protectionLegacySystem a compat:Rule ;
     compat:vehiclePath era:protectionLegacySystem ;
     compat:edgePath era:protectionLegacySystem ;
     compat:constraint sh:hasValue ;
-    # train-protection-legacy-systems/00 is "None": no class B system, which a train never matches
+    # train-protection-legacy-systems/00 is "None": the track asks for no class B system, so any
+    # cab may run there (Mathias, 24 Dec 2026, viaferra#862). Where the track also names a system,
+    # that system counts. Whether the track asks for ETCS is up to the ETCS rules.
     compat:noneValue <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> ;
+    rr:trackNoneReason "The track has no class B train protection, so it asks for none in the cab"@en ;
+    # ERATV has its own list (eratv/...), which no track uses. A name is an alias only where ERA's
+    # "List of CCS Class B systems" (ERA/TD/2011-11 V 4.0, 11/06/2019, section 3.2) has one system
+    # of that name, so both lists mean the same one: PZB 90 (Germany, Austria), EuroSIGNUM and
+    # EuroZUB (Switzerland), RSDD/SCMT (Italy) and TBL 2 (Belgium). TBL1 has no alias: in RINF only
+    # Poland's tracks have TBL 1 (6,367 on 24 Dec 2026, a mistake in the data, as TBL 1 is Belgian),
+    # so an alias would let a Belgian cab run there.
+    rr:valueAlias
+        [ rr:value clbe:Indusi-PZB-PZB-90-I60R ; rr:sameAs clb:56 ] ,
+        [ rr:value clbe:EuroSIGNUM ; rr:sameAs clb:33 ] ,
+        [ rr:value clbe:EuroZUB ; rr:sameAs clb:34 ] ,
+        [ rr:value clbe:ATP-RSDD-SCMT ; rr:sameAs clb:17 ] ,
+        [ rr:value clbe:TBL2 ; rr:sameAs clb:44 ] ;
+    # A name that says the family and not the version (PZB, for a PZB 90 or an INDUSI I60 track), or
+    # an STM, which needs an ETCS on-board unit that takes it, leaves the result unknown (architect,
+    # viaferra#861). On the track's side RINF uses one family name, LZB (54: L72, CE I
+    # and CE II, in Germany); no track has 03, 08, 11, 14, 20 or 22 (24 Dec 2026).
+    rr:mayMatch
+        [ rr:value clbe:DK-STM-ZUB-123 ; rr:maybe clb:23 ] ,
+        [ rr:value clbe:STM2N-ATP-VR-RHK ; rr:maybe clb:04 ] ,
+        [ rr:value clbe:STM-A-KVB ; rr:maybe clb:12 ] ,
+        [ rr:value clbe:PZB ; rr:maybe clb:53, clb:56 ] ,
+        [ rr:value clbe:INDUSI-PZB ; rr:maybe clb:53, clb:56 ] ,
+        [ rr:value clbe:PZB-I60R ; rr:maybe clb:53, clb:56 ] ,
+        [ rr:value clb:11 ; rr:maybe clb:53, clb:56 ] ,
+        [ rr:value clb:35 ; rr:maybe clb:53, clb:56 ] ,
+        [ rr:value clbe:Ebicab-700 ; rr:maybe clb:50, clb:51 ] ,
+        [ rr:value clb:31 ; rr:maybe clb:50, clb:51 ] ,
+        [ rr:value clb:08 ; rr:maybe clb:31, clb:32, clb:50, clb:51 ] ,
+        [ rr:value clb:03 ; rr:maybe clb:25, clb:26 ] ,
+        [ rr:value clbe:LZB-LZB-L72-and-LZB-L72-CE-I ; rr:maybe clb:54, clb:59, clb:60, clb:61 ] ,
+        [ rr:value clbe:STM-LZB ; rr:maybe clb:54, clb:59, clb:60, clb:61 ] ,
+        [ rr:value clb:14 ; rr:maybe clb:54, clb:59, clb:60, clb:61 ] ,
+        [ rr:value clb:54 ; rr:maybe clb:59, clb:60, clb:61 ] ,
+        [ rr:value clb:59 ; rr:maybe clb:54 ] ,
+        [ rr:value clb:60 ; rr:maybe clb:54 ] ,
+        [ rr:value clb:61 ; rr:maybe clb:54 ] ,
+        [ rr:value clb:20 ; rr:maybe clb:44, clb:45 ] ,
+        [ rr:value clb:22 ; rr:maybe clb:46, clb:47 ] ;
+    # Croatia, Romania and Slovenia accept vehicles with a higher version of INDUSI I60, such as
+    # PZB 90 (ERA's list; Mathias, 24 Dec 2026). Not the other way round, and not in Italy (2 tracks)
+    # or Portugal, for which the list says nothing.
+    rr:fitsInCountry [ rr:value clb:56 ; rr:fits clb:53 ; rr:inCountry country:HRV, country:ROU, country:SVN ] ;
+    rr:messageWhenMaybe "The track uses {edge} and the leading cab has {vehicle}, set by {setBy}: the same family of systems, but the vehicle's value does not say enough to be sure that it works here."@en ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
@@ -695,6 +749,8 @@ rule:lineCategory a compat:Rule ;
         compat:edgePath era:loadCapabilitySpeed ;
         compat:constraint sh:minInclusive ;
         rr:capPath era:maximumPermittedSpeed ;
+        rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
+        rr:messageWhenMissing "RINF does not state the speed of this load capability."@en ;
     ] ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
@@ -728,6 +784,8 @@ rule:axleLoad a compat:Rule ;
         compat:edgePath era:loadCapabilitySpeed ;
         compat:constraint sh:minInclusive ;
         rr:capPath era:maximumPermittedSpeed ;
+        rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
+        rr:messageWhenMissing "RINF does not state the speed of this load capability."@en ;
     ] ;
     # EN 15528 places a vehicle by its axle load, mass per metre and axle spacing, and does not
     # apply to an assessment on axle load alone (rinf-atlas#166)
@@ -771,6 +829,8 @@ rule:massPerMetre a compat:Rule ;
         compat:edgePath era:loadCapabilitySpeed ;
         compat:constraint sh:minInclusive ;
         rr:capPath era:maximumPermittedSpeed ;
+        rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
+        rr:messageWhenMissing "RINF does not state the speed of this load capability."@en ;
     ] ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;

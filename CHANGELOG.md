@@ -12,11 +12,29 @@ Atlas vendor a tag.
   at a time" and "How it works" are pages of their own; old links still work.
 - `scripts/checker.py` checks a rule with every construct of docs/rules.md, on TripleTrail, and
   `tests/test_checker.py` runs all cases of `rules/tests` with it. Until now only ViaFerra ran them.
+- `rr:mayMatch` and `rr:messageWhenMaybe`: a vehicle value that names the family of the track's
+  value but not the version makes the result unknown. On `protectionLegacySystem`: a cab with
+  "PZB" or "INDUSI/PZB" is unknown on a PZB 90 track, and one with an STM for the track's system
+  is unknown there, no longer a fail (viaferra#861).
+- `rr:fitsInCountry`, on `protectionLegacySystem`: a cab with PZB 90 passes on an INDUSI I60 track in
+  Croatia, Romania and Slovenia, which accept it according to ERA's list of class B systems
+  (viaferra#861). Not the other way round, and not in other countries.
+- `rr:trackNoneReason`, on `protectionLegacySystem`: a track that says it has no class B train
+  protection asks for none, so the rule is not applicable there and no longer refuses a train.
+  Where the track also has ETCS level N, 0 or NTC, it asks for no train protection at all. A track
+  without a value stays unknown, and a level 2 track still needs ETCS (viaferra#862).
+- `rr:valueAlias` on `protectionLegacySystem` for five ERATV names of systems that RINF lists too,
+  such as "Indusi/PZB (PZB 90 I60R)" for PZB 90, each with ERA's list of class B systems as source.
+- `rr:noLimitFor`: `raisedPantographs` no longer limits a train with one raised pantograph by the
+  track's limits for two or more; a limit for one still holds (viaferra#918).
 - `rr:noneReason`: why a rule with `compat:noneValue` does not concern a train that has that
   value. On `energySupplySystem` and `contactLineSystemType`: the train has its own energy supply.
   No result changes.
 
 ### Changed
+- `lineCategory`, `axleLoad`, `massPerMetre` and `raisedPantographs`: a speed of 0 in RINF means
+  that no speed is given. The record applies at any speed, where it was "compatible up to 0 km/h";
+  on a track that also has a record with a real speed the result can be unknown (viaferra#820).
 - Sentences that read badly once the values were filled in are reworded: `energySupplySystem`,
   `raisedPantographs`, `etcsLevel`, `safeConsistLength`, `magneticBrake`, `eddyCurrentBrake`,
   `regenerativeBrake` and `fireCategory`. `raisedPantographs` no longer has `{edge}`, which was a

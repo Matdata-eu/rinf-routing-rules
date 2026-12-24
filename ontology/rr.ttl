@@ -182,9 +182,9 @@ rr:withoutMatches a owl:ObjectProperty ; rdfs:domain compat:Rule ;
 
 # ---- equipment the track may require (RINF Atlas atlas:requires, atlas:impliedValue) ----
 
-rr:unknownValue a owl:DatatypeProperty ; rdfs:domain compat:Rule ;
+rr:unknownValue a owl:DatatypeProperty ;
     rdfs:label "unknown value" ;
-    rdfs:comment "A track value that says nothing (a curve radius of 0, ESC \"Not Defined\"): the evaluator drops it, so a track with only such values is unknown, and a vehicle cannot pick it. The network build leaves it out of the rule data it copies into net-{env}, so TripleTrail's filter never excludes an edge for it. Ported from RINF Atlas (atlas:unknownValue)." .
+    rdfs:comment "A track value that says nothing (a curve radius of 0, ESC \"Not Defined\"): the evaluator drops it, so a track with only such values is unknown, and a vehicle cannot pick it. The network build leaves it out of the rule data it copies into net-{env}, so TripleTrail's filter never excludes an edge for it. Ported from RINF Atlas (atlas:unknownValue). On a compat:selectBy: the record states no value to select by (a speed of 0), so it applies to every train, as a record without the value does. Where another record of the same track does state one, it stays unknown whether this record applies. The sub-rule's rr:messageWhenMissing then goes with the finding." .
 
 rr:requires a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range xsd:boolean ;
     rdfs:label "requires" ;
@@ -222,8 +222,8 @@ rr:choice a owl:ObjectProperty ; rdfs:domain rr:Option ; rdfs:label "choice" ;
     rdfs:comment "The IRI the vehicle and the train carry for this option." .
 rr:matches a rdf:Property ; rdfs:domain rr:Option ; rdfs:label "matches" ;
     rdfs:comment "A track value the option is compatible with: an IRI, or a boolean literal for a yes/no track value (severe weather, rinf-atlas#213)." .
-rr:maybe a owl:ObjectProperty ; rdfs:domain rr:Option ; rdfs:label "maybe" ;
-    rdfs:comment "A track value the option may be compatible with, under conditions RINF does not give: the result is unknown." .
+rr:maybe a owl:ObjectProperty ; rdfs:label "maybe" ;
+    rdfs:comment "A track value the rr:option, or the vehicle value of an rr:mayMatch, may be compatible with, under conditions the data does not give: the result is unknown." .
 rr:anyTrack a owl:DatatypeProperty ; rdfs:domain rr:Option ; rdfs:range xsd:boolean ; rdfs:label "any track" ;
     rdfs:comment "true: the option is compatible with every track (a brake that is not fitted)." .
 rr:noneFrom a owl:ObjectProperty ; rdfs:domain compat:Rule ; rdfs:range compat:Rule ;
@@ -235,6 +235,22 @@ rr:valueAlias a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:comment "[ rr:value <vehicle value> ; rr:sameAs <track value> ]: a vehicle value that stands for a track value of another code list (ERATV's \"axle counters\" is RINF's \"wheel detector\"). The evaluator and the TripleTrail profile compare the train with both. Ported from RINF Atlas (atlas:valueAlias)." .
 rr:sameAs a owl:ObjectProperty ; rdfs:label "same as" ;
     rdfs:comment "In an rr:valueAlias: the track value the vehicle value stands for." .
+
+rr:mayMatch a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "may match" ;
+    rdfs:comment "[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]: the train's value names the same family as the track's value, but not which version; the result is unknown, with the rule's rr:messageWhenMaybe. The TripleTrail profile writes the rr:maybe values too, so the filter keeps the track." .
+rr:messageWhenMaybe a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range rdf:langString ;
+    rdfs:label "message when maybe" ;
+    rdfs:comment "Template of the finding when only an rr:mayMatch value fits; placeholders as in sh:message." .
+
+rr:fitsInCountry a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "fits in country" ;
+    rdfs:comment "[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]: a train with the value also passes on a track with the rr:fits values, where the track's own era:inCountry is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only, and after rr:valueAlias. A track without a country, or in another one, is compared as if this were not there. For TripleTrail the network build marks the tracks." .
+rr:inCountry a owl:ObjectProperty ; rdfs:label "in country" ;
+    rdfs:comment "In an rr:fitsInCountry: a country it holds in, as era:inCountry names it (EU Publications Office)." .
+
+rr:noLimitFor a owl:DatatypeProperty ; rdfs:label "no limit for" ;
+    rdfs:comment "On a compat:field: a train with this value is not limited by a record with a higher one: such records are left out, and the others are judged as usual. The train is compatible when none is left (a limit for two raised pantographs says nothing about a train with one, while a limit for one still holds). Read by the planner's evaluator; TripleTrail compares the record as it is." .
 
 rr:notApplicableWhen a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "not applicable when" ;
@@ -248,6 +264,9 @@ rr:notApplicableReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
 rr:noneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "none reason" ;
     rdfs:comment "Why a rule with compat:noneValue does not concern a train that has that value (it has its own energy supply): the finding is not applicable, with this reason. Shown by the rules explorer." .
+rr:trackNoneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "track none reason" ;
+    rdfs:comment "On a rule with compat:noneValue: a track that states only that value asks nothing of the train, so the finding is not applicable, with this reason (no class B train protection; Mathias, Matdata-eu/viaferra#862). A track that states another value too is compared on that one. In an rr:anyOf group the train then also passes the group's other rules, where every value the track states for the rule with rr:withoutValue is one a train without that system runs on (ETCS level N, 0 or NTC); elsewhere those rules keep their own result. Without this property a track with the none value fails a train that needs the system (power supply)." .
 rr:whenMissing a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "when missing" ;
     rdfs:comment "What a track without a value for the rule means. Only rr:NotApplicable: the finding is not applicable, for the reason rr:missingReason, where RINF requires the value on part of the network only, so its absence is not missing data (the TEN-T freight train length; architect, rinf-atlas#161, ADR 0004). A rule without it is unknown (level B) where the track has no value." .
