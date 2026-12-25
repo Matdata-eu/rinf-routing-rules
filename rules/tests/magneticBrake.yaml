@@ -39,3 +39,18 @@ cases:
     track: |
       <urn:track> era:magneticBraking <http://data.europa.eu/949/concepts/magnetic-braking/40> .
     train: {"magneticBrake": ["http://w3id.org/rinf-routing/ns#BrakeNotFitted", "http://w3id.org/rinf-routing/ns#BrakeService"]}
+  - expect: unknown
+    why: "the brake is fitted, and the track allows it for the emergency brake only"
+    track: |
+      <urn:track> era:magneticBraking <http://data.europa.eu/949/concepts/magnetic-braking/40> .
+    train: {"magneticBrake": ["http://w3id.org/rinf-routing/ns#BrakeFitted"]}
+  - expect: pass
+    why: "the brake is fitted and allowed"
+    track: |
+      <urn:track> era:magneticBraking <http://data.europa.eu/949/concepts/magnetic-braking/10> .
+    train: {"magneticBrake": ["http://w3id.org/rinf-routing/ns#BrakeFitted"]}
+  - expect: fail
+    why: "the brake is fitted and not allowed"
+    track: |
+      <urn:track> era:magneticBraking <http://data.europa.eu/949/concepts/magnetic-braking/50> .
+    train: {"magneticBrake": ["http://w3id.org/rinf-routing/ns#BrakeFitted"]}

@@ -30,6 +30,7 @@ dataRadioCompatible:
   Passed RSC-FR-01-D: AAEBB
 eddyCurrentBrake:
   Emergency brake only: AABCB
+  Fitted, use not stated: ABBCB
   Not fitted: AAAAA
   Service and emergency brake: ACBCB
 energySupplySystem:
@@ -74,6 +75,7 @@ lineCategory:
   E4 train: DDDAB
 magneticBrake:
   Emergency brake only: AABCB
+  Fitted, use not stated: ABBCB
   Not fitted: AAAAA
   Service and emergency brake: ACBCB
 massPerMetre:

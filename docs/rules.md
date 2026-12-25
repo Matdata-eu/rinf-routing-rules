@@ -243,7 +243,10 @@ nothing for an any-track choice, so `compat:constraint sh:in` filters the same t
 maybe passes there, as unknown does. Findings show a choice by its label. The vehicle paths are
 ERA's vehicle type properties where ERA has one, and `rr:pathValue` on each option gives the
 value a vehicle type states there (`era:hasMagneticBrake true`), so that RINF Atlas, which stores
-that value, maps it to the option. The fire category options are ERATV's own concepts
+that value, maps it to the option. The other way round, `rr:forPathValue` marks the option that a
+bare path value stands for: ERATV's `true` says that a brake is fitted and not how it is used, so
+it is "Fitted, use not stated", which is unknown where the track allows the emergency brake only
+(viaferra#1008). The fire category options are ERATV's own concepts
 (`rolling-stock-fire/eratv/20` for B).
 
 The three brake rules are operational: a train whose vehicles can switch the brake off where the

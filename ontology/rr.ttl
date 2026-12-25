@@ -332,12 +332,17 @@ rr:valuePath a owl:ObjectProperty ; rdfs:label "value path" ; rdfs:comment "A SH
 
 rr:BrakeNotFitted a rr:Choice ; rdfs:label "Not fitted"@en .
 rr:BrakeEmergencyOnly a rr:Choice ; rdfs:label "Emergency brake only"@en .
+rr:BrakeFitted a rr:Choice ; rdfs:label "Fitted, use not stated"@en .
 rr:BrakeService a rr:Choice ; rdfs:label "Service and emergency brake"@en .
 rr:Choice a owl:Class ; rdfs:label "Choice" ; rdfs:comment "A value a vehicle carries for a rule with rr:option." .
 
 rr:pathValue a owl:AnnotationProperty ;
     rdfs:label "path value" ;
     rdfs:comment "The value a vehicle type states on the rule's compat:vehiclePath for this rr:option (era:hasMagneticBrake true or false), so that a consumer storing the vehicle path's own value (RINF Atlas) maps it to the option. The train profile still writes the option's rr:matches and rr:maybe (architect, rinf-atlas#176)." .
+
+rr:forPathValue a owl:AnnotationProperty ;
+    rdfs:label "for path value" ;
+    rdfs:comment "On an rr:option: the value on the rule's compat:vehiclePath that, on its own, stands for this option. ERATV's era:hasMagneticBrake true says that the brake is fitted and not how it is used, so it is rr:BrakeFitted, while rr:pathValue says what each option is written as (viaferra#1008)." .
 
 rr:meanBrakingDeceleration a owl:DatatypeProperty ; rdfs:range xsd:double ;
     rdfs:label "mean braking deceleration" ;
