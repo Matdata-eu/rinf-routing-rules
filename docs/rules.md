@@ -44,6 +44,8 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
+| `rr:noCheckValue`, `rr:noCheckReason` | optional | A track value that declares that no check is needed (RSC-EU-0), and the reason shown. On its own it makes the rule not applicable; next to another value it is dropped |
+| `rr:groupNoneReason` | English | With `rr:trackNoneReason` in an `rr:anyOf` group: why the train passes the whole group on a track that asks for none of its systems |
 | `rr:trackNoneReason` | English | With `compat:noneValue`: a track that states only that value asks nothing of the train, for this reason (not applicable). Without it, such a track fails a train that needs the system |
 | `rr:valueFrom` | optional | The `rr:Input` whose value the rule reads, instead of one under its own key |
 | `rr:trafficCodes` | optional | Which traffic codes close a track to a service, see "Freight on high-speed lines" |
@@ -289,14 +291,29 @@ ETCS rule is not checked there, which is missing data (level B). Fill in the ETC
 as in RINF Atlas): the ETCS level and the ETCS system compatibility (`rr:allOf "etcs"`), so ETCS
 is an alternative to class B only when both match; GSM-R voice and data (`rr:allOf "gsmr"`)
 against class B radio (`rr:anyOf "radio"`). A rule the train has no value for is left out of its
-alternative. In TripleTrail the group's rule passes on any member, which is more lenient: the
+alternative.
+
+RSC-EU-0 and ESC-EU-0 (`rr:noCheckValue`) are declarations by the infrastructure manager that no
+RSC or ESC is needed to show technical compatibility (architect's reading of ERA1209/143,
+viaferra#1091). A track that states only that value makes the rule not applicable; next to another
+RSC or ESC the other one is checked as usual. Only the compatibility check falls away: the ETCS
+level is still compared, and in the group a train with a value for the rule counts as passing it.
+
+A track that states only "None" for class B radio (`legacy-radio-systems/100`) asks for no class B
+radio, and the GSM-R rules decide on their own (viaferra#1047): a train that leaves its RSC empty
+is not checked on a track with a national RSC, which is missing data (level B). Only where the
+track states no RSC, or just "Not Defined" or RSC-EU-0, does it ask for no radio at all.
+
+In TripleTrail the group's rule passes on any member, which is more lenient: the
 Reporter gives the exact level.
 
 TripleTrail cannot take the best of two rules, so the network build adds one rule per group to
 every rules graph (`network/tiers.py`), with `sh:hasValue` over `sh:alternativePath` of the
 group's paths, and the train profile writes the values of all the group's rules at
-`rr:<group>`, a train without ETCS its levels N, 0 and NTC too. Two cases differ from the
+`rr:<group>`, a train without ETCS its levels N, 0 and NTC too. Some cases differ from the
 evaluator:
+- A track with "None" next to a real class B radio stays in the search for a train with class B
+  radio only (no such track on 25 Dec 2026); the evaluator fails it.
 - A track with another ETCS level and no class B value is unknown to the evaluator but left out
   by TripleTrail (no value of the train on either path).
 - A track with level 0 and another class B system fails a train without ETCS in the evaluator,

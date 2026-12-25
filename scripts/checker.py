@@ -64,6 +64,7 @@ class Finding:
     shape: str = field(default="", repr=False)
     edge: tuple = ()
     up_to: float | None = None
+    waived: bool = False  # rr:noCheckValue: the track declares that no check is needed
 
 
 def number(v) -> float | None:
@@ -471,6 +472,10 @@ class Checker:
             return Finding(PASS, edge=tuple(edge), text=f"{self.shown(r, own)}: this suits every track.", site=True)
         if not edge:
             return self.silent(r, data)
+        free = set(g.objects(r, RR.noCheckValue))
+        if set(edge) <= free:  # RSC-EU-0 only
+            return Finding(NOT_APPLICABLE, edge=tuple(edge), text=self.say(r, RR.noCheckReason) + ".", waived=True)
+        edge = [v for v in edge if v not in free]
         if self.asks_nothing(r, edge):
             return Finding(NOT_APPLICABLE, edge=tuple(edge), text=self.say(r, RR.trackNoneReason) + ".")
         if picked:
@@ -493,16 +498,21 @@ class Checker:
 
     def group_asks_nothing(self, group, data: Graph) -> bool:
         """The track says it has no class B system, and its ETCS levels are ones a train without
-        ETCS runs on: it asks for no train protection at all."""
+        ETCS runs on: it asks for no train protection at all. In a group without such a rule
+        (radio), the track states nothing for the other rules that needs a check."""
         g, rules = self.g, sorted(self.g.subjects(RR.anyOf, group))
         if not any(self.asks_nothing(r, self.track_values(r, data)) for r in rules):
             return False
-        for r in rules:
-            if (none := g.value(r, RR.withoutValue)) is not None:
-                there = set(self.track_values(r, data))
-                if not there or not there <= {none, *g.objects(r, RR.withoutMatches)}:
-                    return False
-        return True
+        without = [r for r in rules if g.value(r, RR.withoutValue) is not None]
+        for r in without:
+            there = set(self.track_values(r, data))
+            if not there or not there <= {g.value(r, RR.withoutValue), *g.objects(r, RR.withoutMatches)}:
+                return False
+        return bool(without) or all(
+            self.asks_nothing(r, there) or set(there) <= set(g.objects(r, RR.noCheckValue))
+            for r in rules
+            for there in [self.track_values(r, data)]
+        )
 
     def asks_check(self, r, data: Graph, own: list) -> list:
         """rr:checkPath: what the infrastructure manager wants looked at, even when the train fits."""
@@ -526,7 +536,8 @@ class Checker:
         if group is None or own.result not in RANK:
             return own
         if own.result != PASS and self.group_asks_nothing(group, data):
-            return replace(own, result=PASS, note="That is fine, because the track asks for no train protection.")
+            why = next(self.say(o, RR.groupNoneReason) for o in sorted(g.subjects(RR.anyOf, group)) if (o, RR.groupNoneReason, None) in g)
+            return replace(own, result=PASS, note=f"That is fine, because {why}.")
         systems, without = {}, set()
         for other in sorted(g.subjects(RR.anyOf, group)):
             k = str(g.value(other, RR.key))
@@ -534,6 +545,8 @@ class Checker:
             if g.value(other, RR.withoutValue) in train.get(k, []):
                 without.add(name)
             found = self.checked(k, data, train)
+            if found.waived:  # RSC-EU-0: the train has GSM-R and the track asks for no check of it
+                found = replace(found, result=PASS)
             if found.result in RANK:
                 systems.setdefault(name, []).append((found.result, other))
         worst = {n: max(m, key=lambda x: RANK[x[0]]) for n, m in systems.items() if n not in without}

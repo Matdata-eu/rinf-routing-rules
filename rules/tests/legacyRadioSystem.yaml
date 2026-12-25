@@ -21,3 +21,23 @@ cases:
     track: |
       <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
     train: {}
+  - expect: not_applicable
+    why: "the track says it has no class B radio (viaferra#1047)"
+    track: |
+      <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> .
+    train: {"legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/30"]}
+  - expect: not_applicable
+    why: "None written outside the code list says the same"
+    track: |
+      <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/None> .
+    train: {"legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/30"]}
+  - expect: fail
+    why: "None next to a real system, the real system counts"
+    track: |
+      <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> . <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
+    train: {"legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/12"]}
+  - expect: pass
+    why: "the cab lacks the class B radio, but the track asks for no check of its GSM-R"
+    track: |
+      <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> . <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> . <urn:track> era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/20> .
+    train: {"legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/12"], "voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60"], "dataRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-data/60"]}

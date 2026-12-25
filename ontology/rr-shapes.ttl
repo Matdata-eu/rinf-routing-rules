@@ -23,7 +23,7 @@ rrsh:Rule a sh:NodeShape ;
         rrsh:group, rrsh:message, rrsh:messageWhenMissing, rrsh:combineBy, rrsh:lengthFrom,
         rrsh:paramGroup, rrsh:unit, rrsh:datatype, rrsh:requires, rrsh:impliedValue, rrsh:option,
         rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:brakingDistance,
-        rrsh:anyOf, rrsh:unknownValue, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
+        rrsh:anyOf, rrsh:unknownValue, rrsh:noCheckValue, rrsh:noCheckReason, rrsh:groupNoneReason, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
         rrsh:valueFrom, rrsh:trafficCodes .
 
 rrsh:checkMessage sh:path rr:checkMessage ;
@@ -198,6 +198,28 @@ rrsh:trackNoneReason sh:path rr:trackNoneReason ;
         sh:select "SELECT $this WHERE { $this rr:trackNoneReason ?reason . FILTER NOT EXISTS { $this compat:noneValue ?none } }" ;
     ] ;
     sh:message "A rule has at most one rr:trackNoneReason." .
+
+rrsh:groupNoneReason sh:path rr:groupNoneReason ;
+    sh:maxCount 1 ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:groupNoneReason has an rr:anyOf and an rr:trackNoneReason." ;
+        sh:select "SELECT $this WHERE { $this rr:groupNoneReason ?reason . FILTER ( NOT EXISTS { $this rr:anyOf ?group } || NOT EXISTS { $this rr:trackNoneReason ?none } ) }" ;
+    ] ;
+    sh:message "A rule has at most one rr:groupNoneReason." .
+
+rrsh:noCheckValue sh:path rr:noCheckValue ;
+    sh:nodeKind sh:IRI ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:noCheckValue has an rr:noCheckReason." ;
+        sh:select "SELECT $this WHERE { $this rr:noCheckValue ?value . FILTER NOT EXISTS { $this rr:noCheckReason ?reason } }" ;
+    ] ;
+    sh:message "rr:noCheckValue is an IRI: a track value that declares that no check is needed." .
+
+rrsh:noCheckReason sh:path rr:noCheckReason ;
+    sh:maxCount 1 ;
+    sh:message "A rule has at most one rr:noCheckReason." .
 
 rrsh:linked sh:path rr:linked ;
     sh:maxCount 1 ;

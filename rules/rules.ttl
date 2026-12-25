@@ -589,6 +589,10 @@ rule:etcsSystemCompatibility a compat:Rule ;
     compat:edgePath ( era:etcs era:etcsSystemCompatibility ) ;
     compat:constraint sh:hasValue ;
     rr:unknownValue <http://data.europa.eu/949/concepts/etcs-system-compatibilities/10> ;
+    # ESC-EU-0: declared that no ESC is needed to show technical compatibility (architect,
+    # viaferra#1091). The ETCS level is still checked. 238 tracks (25 Dec 2026).
+    rr:noCheckValue <http://data.europa.eu/949/concepts/etcs-system-compatibilities/20> ;
+    rr:noCheckReason "The infrastructure manager declares ESC-EU-0: no ETCS system compatibility check is needed here"@en ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
@@ -614,6 +618,7 @@ rule:protectionLegacySystem a compat:Rule ;
     # 2026, viaferra#995).
     compat:noneValue <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00>, opcw:100 ;
     rr:trackNoneReason "The track has no class B train protection, so it asks for none in the cab"@en ;
+    rr:groupNoneReason "the track asks for no train protection"@en ;
     # ERATV has its own list (eratv/...), which no track uses. A name is an alias only where ERA's
     # "List of CCS Class B systems" (ERA/TD/2011-11 V 4.0, 11/06/2019, section 3.2) has one system
     # of that name, so both lists mean the same one: PZB 90 (Germany, Austria), EuroSIGNUM and
@@ -682,6 +687,10 @@ rule:voiceRadioCompatible a compat:Rule ;
     compat:edgePath era:voiceRadioCompatible ;
     compat:constraint sh:hasValue ;
     rr:unknownValue <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/10> ;
+    # RSC-EU-0: declared that no RSC is needed to show technical compatibility (architect,
+    # viaferra#1091). Where the track names another RSC too, that one is checked.
+    rr:noCheckValue <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> ;
+    rr:noCheckReason "The infrastructure manager declares RSC-EU-0: no voice radio compatibility check is needed here"@en ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
@@ -701,6 +710,8 @@ rule:dataRadioCompatible a compat:Rule ;
     compat:edgePath era:dataRadioCompatible ;
     compat:constraint sh:hasValue ;
     rr:unknownValue <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/10> ;
+    rr:noCheckValue <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/20> ;  # RSC-EU-0, as for voice
+    rr:noCheckReason "The infrastructure manager declares RSC-EU-0: no data radio compatibility check is needed here"@en ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
@@ -709,7 +720,7 @@ rule:dataRadioCompatible a compat:Rule ;
 
 rule:legacyRadioSystem a compat:Rule ;
     rdfs:label "Class B radio"@en ;
-    rdfs:comment "The track has one of the class B or other radio systems fitted in the leading cab, or its GSM-R radio system compatibility (rr:anyOf), as in RINF Atlas (TSI OPE Appendix D1)."@en ;
+    rdfs:comment "The track has one of the class B or other radio systems fitted in the leading cab, or its GSM-R radio system compatibility (rr:anyOf), as in RINF Atlas (TSI OPE Appendix D1). A track that says it has no class B radio asks for none."@en ;
     rr:key "legacyRadioSystem" ;
     rr:order 96 ;
     rr:anyOf "radio" ;
@@ -718,6 +729,12 @@ rule:legacyRadioSystem a compat:Rule ;
     compat:vehiclePath era:legacyRadioSystem ;
     compat:edgePath era:legacyRadioSystem ;
     compat:constraint sh:hasValue ;
+    # legacy-radio-systems/100 is "None" (99,948 tracks, 25 Dec 2026): the track asks for no class B
+    # radio (architect, viaferra#1047). 274 tracks write it as .../None, which is not in ERA's list.
+    # The GSM-R rules decide on their own there.
+    compat:noneValue <http://data.europa.eu/949/concepts/legacy-radio-systems/100>, <http://data.europa.eu/949/concepts/legacy-radio-systems/None> ;
+    rr:trackNoneReason "The track has no class B radio, so it asks for none in the cab"@en ;
+    rr:groupNoneReason "the track asks for no radio"@en ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:LeadingCab ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;

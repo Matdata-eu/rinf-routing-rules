@@ -25,9 +25,9 @@ currentLimitation:
   Limits its current: AAAA
   No limitation on board: CAAB
 dataRadioCompatible:
-  Passed RSC-CH-01-D: EEABB
+  Passed RSC-CH-01-D: AEABB
   Passed RSC-EU-0: AEEBB
-  Passed RSC-FR-01-D: EAEBB
+  Passed RSC-FR-01-D: AAEBB
 eddyCurrentBrake:
   Emergency brake only: AABCB
   Not fitted: AAAAA
@@ -46,9 +46,9 @@ etcsLevel:
   ETCS L2 only: EAAEB
   No ETCS, Indusi/PZB: EEAAB
 etcsSystemCompatibility:
-  Passed ESC-DE-01-B2_L2: EEABB
+  Passed ESC-DE-01-B2_L2: AEABB
   Passed ESC-EU-0: AEEBB
-  Passed ESC-NL-01: EAEBB
+  Passed ESC-NL-01: AAEBB
 fireCategory:
   Category A train: DAAAB
   Category B train: AAAAB
@@ -162,9 +162,9 @@ trainLength:
   Freight, 740 m: CAA
   Passenger, 740 m: AAA
 voiceRadioCompatible:
-  Passed RSC-DE-01-V: EAEBB
+  Passed RSC-DE-01-V: AAEBB
   Passed RSC-EU-0: AEEBB
-  Passed RSC-FR-01-V: EEABB
+  Passed RSC-FR-01-V: AEABB
 wheelSetGauge:
   1435 mm wheelsets: AEEEB
   1520 mm wheelsets: EAAEB
