@@ -430,6 +430,13 @@ class Checker:
                 return Finding(UNKNOWN, text=text, check=True, edge=edge)
         return Finding(FAIL if closed else PASS, edge=edge)
 
+    def above(self, node, own: list, train: dict) -> bool:
+        """rr:upTo: the train's value is above the limit of its own value for the other rule."""
+        g, prop = self.g, self.g.value(node, RR.upTo)
+        others = train.get(str(g.value(g.value(node, RR.rule), RR.key)), [])
+        limits = [float(x) for v in others for x in g.objects(v, prop)] if prop is not None else []
+        return bool(limits and own) and max(map(float, own)) > max(limits)
+
     def judge(self, key: str, data: Graph, train: dict) -> Finding:
         """The rule on its own, before the alternatives of its group."""
         g, r = self.g, self.by_key[key]
@@ -439,7 +446,7 @@ class Checker:
         for node in g.objects(r, RR.notApplicableWhen):
             other = g.value(node, RR.rule)
             if other is not None:  # the line category is checked instead of the axle load
-                excluded = self.judge(str(g.value(other, RR.key)), data, train).result in (PASS, FAIL)
+                excluded = not self.above(node, own, train) and self.judge(str(g.value(other, RR.key)), data, train).result in (PASS, FAIL)
             else:
                 excluded = g.value(node, RR.value) in train.get(str(g.value(node, RR.key)), [])
             if excluded:
@@ -599,12 +606,15 @@ class Checker:
             return "C"
         return "D" if g.value(r, RR.derogable) == TRUE else "E"
 
-    def check(self, key: str, track: str, train: dict, set_by: str = "the train") -> Finding:
-        """`track`: Turtle about <urn:track>; `train`: values by rule or input key, as in the case files."""
+    def check(self, key: str, track: str, train: dict, set_by: str = "the train", incomplete: bool = False) -> Finding:
+        """`track`: Turtle about <urn:track>; `train`: values by rule or input key, as in the case files.
+        `incomplete`: another vehicle of the train has no value for the rule, so it can only fail."""
         data = Graph().parse(data=CASE_PREFIXES + track, format="turtle")
         values = {k: [term(x) for x in (v if isinstance(v, list) else [v])] for k, v in train.items() if v is not None}
         self.set_by = set_by
         f = self.alternatives(key, data, values)
+        if incomplete and f.result != FAIL:
+            f = Finding(NOT_CHECKED, text="A vehicle of the train has no value for this rule, so it is not checked.")
         return replace(f, level=self.level(self.by_key[key], f, values))
 
 

@@ -827,8 +827,10 @@ rule:axleLoad a compat:Rule ;
     # where the line category rule can be judged it checks the axle load too, and on the train's
     # own category. Where it gives unknown or is not checked, axle load still applies
     # (architect, rinf-atlas#166). The filter writes nothing for axle load when the train has a
-    # line category; the Reporter gives the result per track.
-    rr:notApplicableWhen [ rr:rule rule:lineCategory ] ;
+    # line category; the Reporter gives the result per track. An axle load above what the train's
+    # own category allows (25 t on a D4 wagon) is not covered by it, so it is checked on its own
+    # (architect, viaferra#996).
+    rr:notApplicableWhen [ rr:rule rule:lineCategory ; rr:upTo rule:maxAxleLoad ] ;
     rr:notApplicableReason "The train's line category is checked instead"@en ;
     rr:estimateNote "Axle load alone is only an estimate: EN 15528 also takes the mass per metre and the axle spacing. Enter the mass per metre too for a wagon; for a locomotive or multiple unit, use the line category ERATV gives."@en ;
     rr:category rr:Technical ; rr:derogable true ;

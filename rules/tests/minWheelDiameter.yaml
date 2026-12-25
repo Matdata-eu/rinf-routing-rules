@@ -23,3 +23,15 @@ cases:
     track: |
       <urn:track> era:minimumWheelDiameter 330 .
     train: {}
+  - expect: fail
+    why: one vehicle that does not fit is enough, although another has no value (viaferra#994)
+    track: |
+      <urn:track> era:minimumWheelDiameter 330 .
+    train: {"minWheelDiameter": 300}
+    incomplete: true
+  - expect: not_checked
+    why: the vehicle with a value fits, but another has none
+    track: |
+      <urn:track> era:minimumWheelDiameter 330 .
+    train: {"minWheelDiameter": 840}
+    incomplete: true

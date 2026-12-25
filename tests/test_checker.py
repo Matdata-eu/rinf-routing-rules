@@ -24,5 +24,5 @@ CASES = [
 
 @pytest.mark.parametrize("key, case", CASES)
 def test_case(key, case):
-    found = CHECKER.check(key, case["track"], case["train"])
+    found = CHECKER.check(key, case["track"], case["train"], incomplete=case.get("incomplete", False))
     assert found.result == case["expect"], f"{case['why']}: {found}"

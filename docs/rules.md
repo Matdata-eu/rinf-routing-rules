@@ -72,8 +72,16 @@ characteristic). Without it the most demanding vehicle counts: the highest value
 metre) count as numbers do: the lowest category that is enough for every vehicle on each rank, so a
 D2 locomotive with a C4 wagon needs D4 (viaferra#858).
 `rr:vehicleDefault` stands in for a vehicle in scope without a value (one raised
-pantograph per unit), also when it is the only one (#154). A characteristic
-is not checked when a vehicle that counts has no value.
+pantograph per unit), also when it is the only one (#154).
+
+**A vehicle without a value** (architect, viaferra#994). A missing value stops a pass, not a fail.
+The vehicles that do have a value are combined on their own. Where that fails, no value of the
+others could make the train fit, so the rule fails at its level and names the vehicles that set
+the value: a wagon of 11 t/m on a D4 line, whatever the locomotive weighs. Everywhere else the
+characteristic is not checked. This holds where every further vehicle can only make the train's
+value more demanding: the highest, the lowest, a sum, the values in common and `rr:All`. The
+train profile has the known values, so TripleTrail's filter leaves those tracks out too. A case
+file says `incomplete: true` for a train with a vehicle that has no value.
 
 `rr:alsoFits [ rr:value v ; rr:fits w ]` says that a vehicle with value `v` also has `w`, and
 whatever `w` fits in turn: a vehicle built to gauging profile GA also fits GB and GC (#229).
@@ -395,7 +403,9 @@ plain comparison:
   category is checked instead"), since RINF's line category encodes axle load and mass per metre
   together. Where the line category gives unknown or is not checked, axle load applies. The
   profile writes nothing for axle load when the train has a line category, so the filter stays
-  permissive and the Reporter gives the exact result.
+  permissive and the Reporter gives the exact result. With `rr:upTo rule:maxAxleLoad` this holds
+  only up to the axle load that the train's own category allows: a D4 wagon loaded to 25 t is
+  above 22.5 t, so its axle load is checked on its own, and the profile has it (viaferra#996).
 - `rr:whenMissing rr:NotApplicable`: a track without the value publishes no limit, so the rule
   is not applicable there for the reason `rr:missingReason`, not unknown (ADR 0004). Every other
   rule keeps unknown.
