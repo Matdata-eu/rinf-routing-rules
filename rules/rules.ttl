@@ -589,7 +589,8 @@ rule:protectionLegacySystem a compat:Rule ;
     # cab may run there (Mathias, 24 Dec 2026, viaferra#862). Where the track also names a system,
     # that system counts. Whether the track asks for ETCS is up to the ETCS rules.
     # Some tracks take their value from ERA's list "Other Protection Control and Warnings", whose
-    # "None" (100) says the same: 1,163 tracks in Switzerland, Sweden and Spain on 25 Dec 2026.
+    # "None" (100) says the same: 901 tracks in Switzerland, 255 in Sweden and 7 in Spain (25 Dec
+    # 2026, viaferra#995).
     compat:noneValue <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00>, opcw:100 ;
     rr:trackNoneReason "The track has no class B train protection, so it asks for none in the cab"@en ;
     # ERATV has its own list (eratv/...), which no track uses. A name is an alias only where ERA's
@@ -600,8 +601,9 @@ rule:protectionLegacySystem a compat:Rule ;
     # so an alias would let a Belgian cab run there.
     # Spain states ASFA from "Other Protection Control and Warnings" on 734 tracks (viaferra#1015).
     # The list's other values on tracks get no alias, because the system is not the country's:
-    # Crocodile and EVM in Sweden, TPWS/AWS, ZUB 123 and EBICAB 700 PT in Switzerland, LS in
-    # Ireland (25 Dec 2026). A cab with that system still fails there.
+    # Crocodile (1,324 tracks) and EVM (10) in Sweden, TPWS/AWS and ZUB 123 (20,385 each) and
+    # EBICAB 700 PT (25) in Switzerland, LS (274) in Ireland (25 Dec 2026). A cab with that system
+    # still fails there.
     rr:valueAlias
         [ rr:value clb:02 ; rr:sameAs opcw:02 ] ,
         [ rr:value clbe:Indusi-PZB-PZB-90-I60R ; rr:sameAs clb:56 ] ,

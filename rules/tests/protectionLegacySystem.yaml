@@ -153,3 +153,18 @@ cases:
     track: |
       <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/other-protection-control-warning/07> .
     train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/07"]}
+  - expect: pass
+    why: "None from ERA's second list next to PZB 90, the track has PZB 90 and so has the cab"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/other-protection-control-warning/100> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
+  - expect: pass
+    why: "None from the first list next to ASFA from the second, the track has ASFA and so has the cab"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/other-protection-control-warning/02> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/02"]}
+  - expect: fail
+    why: "None from the first list next to ASFA from the second, the track has ASFA and the cab lacks it"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/other-protection-control-warning/02> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
