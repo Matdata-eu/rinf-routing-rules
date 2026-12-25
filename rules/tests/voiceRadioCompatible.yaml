@@ -4,30 +4,65 @@ cases:
   - expect: pass
     why: the track's value is one the leading cab has passed
     track: |
-      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
-    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20"]}
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
   - expect: fail
     why: the leading cab has not passed the track's value
     track: |
-      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> .
     train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/80"]}
   - expect: unknown
     why: the track has no value
     track: |
       <urn:track> era:trackId "1" .
-    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20"]}
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
   - expect: not_checked
     why: the train has no value
     track: |
-      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> .
     train: {}
   - expect: unknown
     why: a Not Defined value says nothing about the track
     track: |
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/10> .
-    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20"]}
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
   - expect: pass
     why: a train with only voice radio is checked on voice alone
     track: |
-      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> ; era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/20> ; era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
-    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20"]}
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> ; era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/50> ; era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
+  - expect: not_applicable
+    why: "RSC-EU-0 only, the infrastructure manager asks for no check (viaferra#1047)"
+    track: |
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60"]}
+  - expect: not_applicable
+    why: "RSC-EU-0 next to Not Defined, which says nothing"
+    track: |
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/10> . <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60"]}
+  - expect: fail
+    why: "RSC-EU-0 next to another RSC, the other one is checked"
+    track: |
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> . <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
+  - expect: fail
+    why: "the track asks for no class B radio but names a national RSC that the cab has not passed (viaferra#1091)"
+    track: |
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60> . <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
+  - expect: not_checked
+    why: "a train without an RSC on a track with a national RSC and no class B radio is missing data"
+    track: |
+      <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60> . <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> .
+    train: {"legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/30"]}
+  - expect: pass
+    why: "no class B radio and no RSC, so the track asks for no radio"
+    track: |
+      <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60"]}
+  - expect: pass
+    why: "no class B radio and RSC-EU-0 for data, so the track asks for no radio"
+    track: |
+      <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> . <urn:track> era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/20> .
+    train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60"]}

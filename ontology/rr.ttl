@@ -284,6 +284,15 @@ rr:trafficService a owl:ObjectProperty ;
 rr:trackNoneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "track none reason" ;
     rdfs:comment "On a rule with compat:noneValue: a track that states only that value asks nothing of the train, so the finding is not applicable, with this reason (no class B train protection; Mathias, Matdata-eu/viaferra#862). A track that states another value too is compared on that one. In an rr:anyOf group the train then also passes the group's other rules, where every value the track states for the rule with rr:withoutValue is one a train without that system runs on (ETCS level N, 0 or NTC); elsewhere those rules keep their own result. Without this property a track with the none value fails a train that needs the system (power supply)." .
+rr:groupNoneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "group none reason" ;
+    rdfs:comment "On a rule with rr:trackNoneReason in an rr:anyOf group: why the train passes the whole group on a track that asks for none of its systems (the track asks for no radio). Written so that it can follow 'because'. In a group with an rr:withoutValue rule, that rule's track values decide (rr:trackNoneReason); in another group, the track does so when it states nothing for the other rules but rr:unknownValue and rr:noCheckValue values." .
+rr:noCheckValue a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "no check value" ;
+    rdfs:comment "A track value that declares that no check is needed (RSC-EU-0, ESC-EU-0). A track that states only that value makes the rule not applicable, for the reason rr:noCheckReason; next to another value it is dropped and the others are compared as usual. In an rr:anyOf group the rule then counts as passed for a train that has a value for it. Unlike compat:noneValue it says nothing about a vehicle that has the value (viaferra#1047)." .
+rr:noCheckReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "no check reason" ;
+    rdfs:comment "With rr:noCheckValue: why the rule is not applicable on such a track." .
 rr:whenMissing a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "when missing" ;
     rdfs:comment "What a track without a value for the rule means. Only rr:NotApplicable: the finding is not applicable, for the reason rr:missingReason, where RINF requires the value on part of the network only, so its absence is not missing data (the TEN-T freight train length; architect, rinf-atlas#161, ADR 0004). A rule without it is unknown (level B) where the track has no value." .
