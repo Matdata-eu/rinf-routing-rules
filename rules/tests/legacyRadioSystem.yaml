@@ -22,7 +22,7 @@ cases:
       <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
     train: {}
   - expect: not_applicable
-    why: "the track says it has no class B radio (viaferra#1091)"
+    why: "the track says it has no class B radio (viaferra#1047)"
     track: |
       <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> .
     train: {"legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/30"]}

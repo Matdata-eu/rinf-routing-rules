@@ -9,13 +9,13 @@ Atlas vendor a tag.
 ### Added
 - `rr:noCheckValue` and `rr:noCheckReason`: a track that states only RSC-EU-0 or ESC-EU-0 asks for
   no radio or ETCS system compatibility check, so the rule is not applicable there; before, a train
-  with another RSC or ESC failed (viaferra#1047).
+  with another RSC or ESC failed (viaferra#1091).
 - `rr:groupNoneReason`: the sentence for a track that asks for none of a group's systems.
 
 ### Changed
 - A track that says "None" for class B radio asks for no class B radio, so a train with one no
   longer fails there. GSM-R decides on its own, and a track without an RSC asks for no radio
-  (viaferra#1091).
+  (viaferra#1047).
 - A vehicle without a value no longer hides a fail: where the vehicles that have one already fail a
   rule, the rule fails, and it is not checked everywhere else. Before, one missing value on the
   locomotive meant that an overloaded wagon was not checked at all (viaferra#994).

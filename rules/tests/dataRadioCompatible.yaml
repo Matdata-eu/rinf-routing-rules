@@ -37,7 +37,7 @@ cases:
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> ; era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/50> ; era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
     train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"], "dataRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-data/80"], "legacyRadioSystem": ["http://data.europa.eu/949/concepts/legacy-radio-systems/30"]}
   - expect: not_applicable
-    why: "RSC-EU-0 only, the infrastructure manager asks for no check (viaferra#1047)"
+    why: "RSC-EU-0 only, the infrastructure manager asks for no check (viaferra#1091)"
     track: |
       <urn:track> era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/20> .
     train: {"dataRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-data/60"]}

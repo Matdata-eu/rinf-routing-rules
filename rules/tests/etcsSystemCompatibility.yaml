@@ -42,7 +42,7 @@ cases:
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:etcs> era:etcsSystemCompatibility <http://data.europa.eu/949/concepts/etcs-system-compatibilities/50> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/11> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/30"], "etcsSystemCompatibility": ["http://data.europa.eu/949/concepts/etcs-system-compatibilities/50"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/43"]}
   - expect: not_applicable
-    why: "ESC-EU-0 only, the infrastructure manager asks for no check (viaferra#1047)"
+    why: "ESC-EU-0 only, the infrastructure manager asks for no check (viaferra#1091)"
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsSystemCompatibility <http://data.europa.eu/949/concepts/etcs-system-compatibilities/20> .
     train: {"etcsSystemCompatibility": ["http://data.europa.eu/949/concepts/etcs-system-compatibilities/30"]}

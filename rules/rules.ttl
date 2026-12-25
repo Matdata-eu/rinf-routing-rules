@@ -590,7 +590,7 @@ rule:etcsSystemCompatibility a compat:Rule ;
     compat:constraint sh:hasValue ;
     rr:unknownValue <http://data.europa.eu/949/concepts/etcs-system-compatibilities/10> ;
     # ESC-EU-0: declared that no ESC is needed to show technical compatibility (architect,
-    # viaferra#1047). The ETCS level is still checked. 238 tracks (25 Dec 2026).
+    # viaferra#1091). The ETCS level is still checked. 238 tracks (25 Dec 2026).
     rr:noCheckValue <http://data.europa.eu/949/concepts/etcs-system-compatibilities/20> ;
     rr:noCheckReason "The infrastructure manager declares ESC-EU-0: no ETCS system compatibility check is needed here"@en ;
     rr:category rr:Technical ; rr:derogable false ;
@@ -688,7 +688,7 @@ rule:voiceRadioCompatible a compat:Rule ;
     compat:constraint sh:hasValue ;
     rr:unknownValue <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/10> ;
     # RSC-EU-0: declared that no RSC is needed to show technical compatibility (architect,
-    # viaferra#1047). Where the track names another RSC too, that one is checked.
+    # viaferra#1091). Where the track names another RSC too, that one is checked.
     rr:noCheckValue <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> ;
     rr:noCheckReason "The infrastructure manager declares RSC-EU-0: no voice radio compatibility check is needed here"@en ;
     rr:category rr:Technical ; rr:derogable false ;
@@ -730,7 +730,7 @@ rule:legacyRadioSystem a compat:Rule ;
     compat:edgePath era:legacyRadioSystem ;
     compat:constraint sh:hasValue ;
     # legacy-radio-systems/100 is "None" (99,948 tracks, 25 Dec 2026): the track asks for no class B
-    # radio (architect, viaferra#1091). 274 tracks write it as .../None, which is not in ERA's list.
+    # radio (architect, viaferra#1047). 274 tracks write it as .../None, which is not in ERA's list.
     # The GSM-R rules decide on their own there.
     compat:noneValue <http://data.europa.eu/949/concepts/legacy-radio-systems/100>, <http://data.europa.eu/949/concepts/legacy-radio-systems/None> ;
     rr:trackNoneReason "The track has no class B radio, so it asks for none in the cab"@en ;

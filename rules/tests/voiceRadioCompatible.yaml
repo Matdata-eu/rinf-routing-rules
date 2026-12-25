@@ -32,7 +32,7 @@ cases:
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50> ; era:dataRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/50> ; era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/30> .
     train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
   - expect: not_applicable
-    why: "RSC-EU-0 only, the infrastructure manager asks for no check (viaferra#1047)"
+    why: "RSC-EU-0 only, the infrastructure manager asks for no check (viaferra#1091)"
     track: |
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> .
     train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60"]}
@@ -47,7 +47,7 @@ cases:
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/20> . <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60> .
     train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}
   - expect: fail
-    why: "the track asks for no class B radio but names a national RSC that the cab has not passed (viaferra#1091)"
+    why: "the track asks for no class B radio but names a national RSC that the cab has not passed (viaferra#1047)"
     track: |
       <urn:track> era:voiceRadioCompatible <http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/60> . <urn:track> era:legacyRadioSystem <http://data.europa.eu/949/concepts/legacy-radio-systems/100> .
     train: {"voiceRadioCompatible": ["http://data.europa.eu/949/concepts/radio-system-compatibilities-voice/50"]}

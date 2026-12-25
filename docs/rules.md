@@ -295,12 +295,12 @@ alternative.
 
 RSC-EU-0 and ESC-EU-0 (`rr:noCheckValue`) are declarations by the infrastructure manager that no
 RSC or ESC is needed to show technical compatibility (architect's reading of ERA1209/143,
-viaferra#1047). A track that states only that value makes the rule not applicable; next to another
+viaferra#1091). A track that states only that value makes the rule not applicable; next to another
 RSC or ESC the other one is checked as usual. Only the compatibility check falls away: the ETCS
 level is still compared, and in the group a train with a value for the rule counts as passing it.
 
 A track that states only "None" for class B radio (`legacy-radio-systems/100`) asks for no class B
-radio, and the GSM-R rules decide on their own (viaferra#1091): a train that leaves its RSC empty
+radio, and the GSM-R rules decide on their own (viaferra#1047): a train that leaves its RSC empty
 is not checked on a track with a national RSC, which is missing data (level B). Only where the
 track states no RSC, or just "Not Defined" or RSC-EU-0, does it ask for no radio at all.
 
@@ -310,8 +310,10 @@ Reporter gives the exact level.
 TripleTrail cannot take the best of two rules, so the network build adds one rule per group to
 every rules graph (`network/tiers.py`), with `sh:hasValue` over `sh:alternativePath` of the
 group's paths, and the train profile writes the values of all the group's rules at
-`rr:<group>`, a train without ETCS its levels N, 0 and NTC too. Two cases differ from the
+`rr:<group>`, a train without ETCS its levels N, 0 and NTC too. Some cases differ from the
 evaluator:
+- A track with "None" next to a real class B system stays in the search for a train with class B
+  only (15 tracks on 25 Dec 2026); the evaluator fails it.
 - A track with another ETCS level and no class B value is unknown to the evaluator but left out
   by TripleTrail (no value of the train on either path).
 - A track with level 0 and another class B system fails a train without ETCS in the evaluator,
