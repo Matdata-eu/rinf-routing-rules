@@ -32,6 +32,10 @@ Atlas vendor a tag.
   without a value stays unknown, and a level 2 track still needs ETCS (viaferra#862).
 - `rr:valueAlias` on `protectionLegacySystem` for five ERATV names of systems that RINF lists too,
   such as "Indusi/PZB (PZB 90 I60R)" for PZB 90, each with ERA's list of class B systems as source.
+- `protectionLegacySystem` reads two values of ERA's list "Other Protection Control and Warnings",
+  which some tracks use: "None" asks for no class B system (Switzerland, Sweden, Spain), and "ASFA" is
+  the ASFA of the cab (Spain). The list's other values still match nothing, because on tracks they
+  name systems of other countries (viaferra#995, viaferra#1015).
 - `rr:noLimitFor`: `raisedPantographs` no longer limits a train with one raised pantograph by the
   track's limits for two or more; a limit for one still holds (viaferra#918).
 - `rr:noneReason`: why a rule with `compat:noneValue` does not concern a train that has that

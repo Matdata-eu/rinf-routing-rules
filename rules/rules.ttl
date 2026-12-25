@@ -41,6 +41,7 @@ PREFIX rsf:    <http://data.europa.eu/949/concepts/rolling-stock-fire/>
 PREFIX clb:    <http://data.europa.eu/949/concepts/train-protection-legacy-systems/>
 PREFIX country: <http://publications.europa.eu/resource/authority/country/>
 PREFIX clbe:   <http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/>
+PREFIX opcw:   <http://data.europa.eu/949/concepts/other-protection-control-warning/>
 PREFIX cls:    <http://data.europa.eu/949/concepts/contact-line-systems/>
 
 # ---- gauge and dimensions ----
@@ -587,7 +588,9 @@ rule:protectionLegacySystem a compat:Rule ;
     # train-protection-legacy-systems/00 is "None": the track asks for no class B system, so any
     # cab may run there (Mathias, 24 Dec 2026, viaferra#862). Where the track also names a system,
     # that system counts. Whether the track asks for ETCS is up to the ETCS rules.
-    compat:noneValue <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> ;
+    # Some tracks take their value from ERA's list "Other Protection Control and Warnings", whose
+    # "None" (100) says the same: 1,163 tracks in Switzerland, Sweden and Spain on 25 Dec 2026.
+    compat:noneValue <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00>, opcw:100 ;
     rr:trackNoneReason "The track has no class B train protection, so it asks for none in the cab"@en ;
     # ERATV has its own list (eratv/...), which no track uses. A name is an alias only where ERA's
     # "List of CCS Class B systems" (ERA/TD/2011-11 V 4.0, 11/06/2019, section 3.2) has one system
@@ -595,7 +598,12 @@ rule:protectionLegacySystem a compat:Rule ;
     # EuroZUB (Switzerland), RSDD/SCMT (Italy) and TBL 2 (Belgium). TBL1 has no alias: in RINF only
     # Poland's tracks have TBL 1 (6,367 on 24 Dec 2026, a mistake in the data, as TBL 1 is Belgian),
     # so an alias would let a Belgian cab run there.
+    # Spain states ASFA from "Other Protection Control and Warnings" on 734 tracks (viaferra#1015).
+    # The list's other values on tracks get no alias, because the system is not the country's:
+    # Crocodile and EVM in Sweden, TPWS/AWS, ZUB 123 and EBICAB 700 PT in Switzerland, LS in
+    # Ireland (25 Dec 2026). A cab with that system still fails there.
     rr:valueAlias
+        [ rr:value clb:02 ; rr:sameAs opcw:02 ] ,
         [ rr:value clbe:Indusi-PZB-PZB-90-I60R ; rr:sameAs clb:56 ] ,
         [ rr:value clbe:EuroSIGNUM ; rr:sameAs clb:33 ] ,
         [ rr:value clbe:EuroZUB ; rr:sameAs clb:34 ] ,
