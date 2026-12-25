@@ -333,6 +333,15 @@ rule:pantographHead a compat:Rule ;
 # free text (eratv/...): the clear ones are aliased to RINF's codes, the others compare as they
 # are. TSI OPE Appendix D1 checks it (rinf-atlas#162). The metallic content of impregnated
 # carbon (era:contactStripMaterialMetallicContent) is not compared yet.
+#
+# Regulation (EU) No 1302/2014 (LOC&PAS TSI), 4.2.8.2.9.4.2 (2): "Plain carbon or impregnated
+# carbon with additive material shall be permitted." Regulation (EU) No 1301/2014 (ENE TSI),
+# 4.2.14 (2), takes its permissible strip materials from there. Only other materials, such as
+# cladded copper, need a permission in the infrastructure register (4.2.8.2.9.4.2 (3)). RINF has
+# two names for the TSI's second material: 50 "impregnated carbon" and 60 "carbon with additive
+# material". ERATV's "Impregnated carbon with additive material" is both. A track that lists only
+# 50 or 60 (32,759 tracks have 60, mostly in Germany and Poland, 19 Dec 2026) does not say that it
+# forbids plain carbon, so plain carbon is unknown there (architect, viaferra#1121).
 rule:contactStripMaterial a compat:Rule ;
     rdfs:label "Contact strip material"@en ;
     rdfs:comment "The contact line permits a contact strip material that every vehicle with a raised pantograph may be fitted with."@en ;
@@ -346,11 +355,17 @@ rule:contactStripMaterial a compat:Rule ;
     rr:valueAlias
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/10> ] ,
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/plain-carbon> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/20> ] ,
+        [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/impregnated-carbon-with-additive-material> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/50> ] ,
+        [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/impregnated-carbon-with-additive-material> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/60> ] ,
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/copper-steel> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/30> ] ,
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-additive-material> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/60> ] ,
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-additive-material-sk01acu> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/60> ] ,
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-cladded-copper> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/70> ] ,
         [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon-with-cladded-copper-kasperowski-type-> ; rr:sameAs <http://data.europa.eu/949/concepts/contact-strip-materials/70> ] ;
+    rr:mayMatch
+        [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/20> ; rr:maybe <http://data.europa.eu/949/concepts/contact-strip-materials/50>, <http://data.europa.eu/949/concepts/contact-strip-materials/60> ] ,
+        [ rr:value <http://data.europa.eu/949/concepts/contact-strip-materials/eratv/plain-carbon> ; rr:maybe <http://data.europa.eu/949/concepts/contact-strip-materials/50>, <http://data.europa.eu/949/concepts/contact-strip-materials/60> ] ;
+    rr:messageWhenMaybe "RINF lists only {edge} here, not {vehicle}, set by {setBy}. Plain carbon is a TSI material: check with the infrastructure manager."@en ;
     rr:noneFrom rule:energySupplySystem ;
     rr:missingReason "No contact line"@en ;
     rr:category rr:Technical ; rr:derogable false ;
