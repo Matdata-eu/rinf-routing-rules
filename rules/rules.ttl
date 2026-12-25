@@ -322,7 +322,10 @@ rule:pantographHead a compat:Rule ;
     compat:constraint sh:hasValue ;
     # "none" in either list names no head. 510 electrified tracks state nothing else (485 in Germany,
     # 25 Dec 2026), which does not say what they accept.
-    rr:unknownValue <http://data.europa.eu/949/concepts/compliant-pantograph-heads/40>, <http://data.europa.eu/949/concepts/other-pantograph-heads/90> ;
+    # Nor do 50, 60 and 80 of the other heads: ERA's list has no such codes, so nobody can tell which
+    # head they are. 23,233 tracks state 80 (18,981 in Switzerland, 0085), nearly all without a TSI
+    # head, 1,520 state 50 and 43 state 60 (25 Dec 2026).
+    rr:unknownValue <http://data.europa.eu/949/concepts/compliant-pantograph-heads/40>, <http://data.europa.eu/949/concepts/other-pantograph-heads/90>, <http://data.europa.eu/949/concepts/other-pantograph-heads/50>, <http://data.europa.eu/949/concepts/other-pantograph-heads/60>, <http://data.europa.eu/949/concepts/other-pantograph-heads/80> ;
     # ERATV's own "1800 mm" is RINF's only head of that width, "1800 mm (NO,SE)" (ERA's code lists;
     # viaferra#1039: the IORE on Kiruna - Narvik).
     rr:valueAlias [ rr:value <http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40> ; rr:sameAs <http://data.europa.eu/949/concepts/other-pantograph-heads/30> ] ;
