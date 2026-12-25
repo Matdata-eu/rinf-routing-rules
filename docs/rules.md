@@ -312,8 +312,8 @@ every rules graph (`network/tiers.py`), with `sh:hasValue` over `sh:alternativeP
 group's paths, and the train profile writes the values of all the group's rules at
 `rr:<group>`, a train without ETCS its levels N, 0 and NTC too. Some cases differ from the
 evaluator:
-- A track with "None" next to a real class B system stays in the search for a train with class B
-  only (15 tracks on 25 Dec 2026); the evaluator fails it.
+- A track with "None" next to a real class B radio stays in the search for a train with class B
+  radio only (no such track on 25 Dec 2026); the evaluator fails it.
 - A track with another ETCS level and no class B value is unknown to the evaluator but left out
   by TripleTrail (no value of the train on either path).
 - A track with level 0 and another class B system fails a train without ETCS in the evaluator,
