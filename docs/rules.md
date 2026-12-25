@@ -40,7 +40,7 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `sh:message` | English, one per language | Sentence when both values exist |
 | `rr:valueAlias` | optional | `[ rr:value <vehicle value> ; rr:sameAs <track value> ]`: a vehicle value that stands for a track value (ERATV's axle counters, RINF's wheel detector); the evaluator and the TripleTrail profile compare both |
 | `rr:fitsInCountry` | optional | `[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]`: the train also passes on a track with the `rr:fits` value whose own `era:inCountry` is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only |
-| `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
+| `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track), or RINF does not say that the track refuses it (contact strips of a TSI material, below): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
@@ -83,6 +83,15 @@ filters on is written from the combined values, so the filter sees the same valu
 gauging rule nests G1 ⊂ GA ⊂ GB ⊂ GC (UIC 506, EN 15273; ERA's `gaugings` scheme states no
 containment); G2, GB1, GB2 and the national profiles match only themselves until an entry cites
 a source.
+
+**Contact strip material** (viaferra#1121). Regulation (EU) No 1302/2014 (LOC&PAS TSI), point
+4.2.8.2.9.4.2 (2): "Plain carbon or impregnated carbon with additive material shall be permitted."
+Point (3) permits other materials, such as cladded copper, only "if permitted in the infrastructure
+register", and the ENE TSI (Regulation (EU) No 1301/2014, 4.2.14 (2)) refers to the same point. So a
+strip of a TSI material (RINF's 20, 50 and 60) on a track whose list does not name it is unknown,
+with `rr:mayMatch`: RINF does not say that the track refuses it. A strip of any other material
+fails there. It is not a pass either, because the ENE TSI does not say that every line accepts
+both TSI materials.
 
 ### Mitigations
 

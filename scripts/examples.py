@@ -190,6 +190,7 @@ def tables(name) -> dict[str, tuple[list, list]]:
         [(cap(name(strip[c])), {"contactStripMaterial": [strip[c]], **electric}) for c in ("20", "60", "70", "10")],
         [(f"Permits {name(strip['20'])}", states("contactStripMaterial", strip["20"])),
          (f"Permits {name(strip['20'])} and {name(strip['60'])}", states("contactStripMaterial", strip["20"], strip["60"])),
+         (f"Permits only {name(strip['60'])}", states("contactStripMaterial", strip["60"])),
          no_wires, NOTHING],
     )
     for key, prop, train, mine, track, theirs in (

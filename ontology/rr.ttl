@@ -238,7 +238,7 @@ rr:sameAs a owl:ObjectProperty ; rdfs:label "same as" ;
 
 rr:mayMatch a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "may match" ;
-    rdfs:comment "[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]: the train's value names the same family as the track's value, but not which version; the result is unknown, with the rule's rr:messageWhenMaybe. The TripleTrail profile writes the rr:maybe values too, so the filter keeps the track." .
+    rdfs:comment "[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]: the train's value names the same family as the track's value but not which version, or RINF does not say that the track refuses it; the result is unknown, with the rule's rr:messageWhenMaybe. The TripleTrail profile writes the rr:maybe values too, so the filter keeps the track." .
 rr:messageWhenMaybe a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range rdf:langString ;
     rdfs:label "message when maybe" ;
     rdfs:comment "Template of the finding when only an rr:mayMatch value fits, or an rr:doubtedBy value contradicts the traffic codes; placeholders as in sh:message." .

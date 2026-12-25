@@ -33,3 +33,58 @@ cases:
     track: |
       <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/contact-line-systems/40> .
     train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/20"], "energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
+  - expect: pass
+    why: 'ERATV''s "impregnated carbon with additive material" is RINF''s "carbon with additive material"'
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/60> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/eratv/impregnated-carbon-with-additive-material"]}
+  - expect: pass
+    why: 'ERATV''s "impregnated carbon with additive material" is RINF''s "impregnated carbon" too'
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/50> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/eratv/impregnated-carbon-with-additive-material"]}
+  - expect: pass
+    why: impregnated carbon under RINF's own name on both sides
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/50> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/50"]}
+  - expect: unknown
+    why: the track lists only carbon with additive material and the train has plain carbon, which the TSI permits
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/60> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/20"]}
+  - expect: unknown
+    why: the same with ERATV's name for plain carbon, on a track that lists only impregnated carbon
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/50> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/eratv/plain-carbon"]}
+  - expect: fail
+    why: copper strips where only carbon with additive material is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/60> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/10"]}
+  - expect: unknown
+    why: plain carbon where only carbon with cladded copper is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/70> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/20"]}
+  - expect: unknown
+    why: impregnated carbon where only carbon with additive material is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/60> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/50"]}
+  - expect: unknown
+    why: carbon with additive material where only impregnated carbon is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/50> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/60"]}
+  - expect: unknown
+    why: carbon with additive material where only plain carbon is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/60"]}
+  - expect: fail
+    why: carbon with cladded copper, which needs a permission in the register, where only plain carbon is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/70"]}

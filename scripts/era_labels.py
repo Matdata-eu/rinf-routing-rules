@@ -44,6 +44,7 @@ SCHEMES = (
     "temperature-ranges",
     "ten-classifications",
     "train-detection",
+    "other-protection-control-warning",
     "train-protection-legacy-systems",
 )
 QUERY = f"""PREFIX skos: <http://www.w3.org/2004/02/skos/core#>

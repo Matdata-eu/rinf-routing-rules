@@ -445,6 +445,54 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/nominal-track-gauges/70> skos:prefLabel "1668"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/80> skos:prefLabel "760"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/NominalTrackGauges> skos:prefLabel "Nominal Track Gauges"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/01> skos:prefLabel "ALSN"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/02> skos:prefLabel "ASFA"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/04> skos:prefLabel "ATP-VR/RHK"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/07> skos:prefLabel "Crocodile"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/09> skos:prefLabel "EVM"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/10> skos:prefLabel "GW ATP"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/100> skos:prefLabel "None"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/12> skos:prefLabel "KVB"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/13> skos:prefLabel "LS"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/16> skos:prefLabel "RETB"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/19> skos:prefLabel "SHP"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/21> skos:prefLabel "TPWS/AWS"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/23> skos:prefLabel "ZUB 123"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/25> skos:prefLabel "ATB First generation"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/26> skos:prefLabel "ATB new generation"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/27> skos:prefLabel "ATP"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/28> skos:prefLabel "CAWS"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/29> skos:prefLabel "Chiltern-ATP"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/30> skos:prefLabel "DAAT"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/32> skos:prefLabel "EBICAB 900 ES"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/33> skos:prefLabel "EuroSIGNUM"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/34> skos:prefLabel "EuroZUB"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/36> skos:prefLabel "KCVB"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/37> skos:prefLabel "KCVP"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/38> skos:prefLabel "KVBP"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/39> skos:prefLabel "Mechanical Trainstops"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/40> skos:prefLabel "NEXTEO"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/41> skos:prefLabel "PKP radio system with Radiostop function"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/42> skos:prefLabel "SSC"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/43> skos:prefLabel "TBL 1"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/44> skos:prefLabel "TBL 2"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/45> skos:prefLabel "TBL1+"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/46> skos:prefLabel "TVM 300"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/47> skos:prefLabel "TVM 430"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/48> skos:prefLabel "ATC v2"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/49> skos:prefLabel "ATC vR"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/50> skos:prefLabel "EBICAB 700 BU"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/51> skos:prefLabel "EBICAB 700 PT [CONVEL]"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/52> skos:prefLabel "GNT [Geschwindigkeitsüberwachung für NeiTech-Züge]"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/53> skos:prefLabel "INDUSI I60"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/55> skos:prefLabel "LZB ES"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/56> skos:prefLabel "PZB 90"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/57> skos:prefLabel "SCMT + RSC"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/58> skos:prefLabel "SCMT"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/59> skos:prefLabel "LZB L72"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/60> skos:prefLabel "LZB CE I"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/61> skos:prefLabel "LZB CE II"@en .
+<http://data.europa.eu/949/concepts/other-protection-control-warning/OtherProtectionControlWarnings> skos:prefLabel "Other Protection Control and Warnings"@en .
 <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/10> skos:prefLabel "Not Defined"@en .
 <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/100> skos:prefLabel "RSC-PL-01-D"@en .
 <http://data.europa.eu/949/concepts/radio-system-compatibilities-data/110> skos:prefLabel "RSC-ES-05-D"@en .

@@ -17,10 +17,10 @@ contactLineSystemType:
   Pantograph and third rail shoes: AAEAB
   Third rail shoes: EAEAB
 contactStripMaterial:
-  Carbon with additive material: EAAB
-  Carbon with cladded copper: EEAB
-  Copper: EEAB
-  Plain carbon: AAAB
+  Carbon with additive material: BAAAB
+  Carbon with cladded copper: EEEAB
+  Copper: EEEAB
+  Plain carbon: AABAB
 currentLimitation:
   Limits its current: AAAA
   No limitation on board: CAAB
