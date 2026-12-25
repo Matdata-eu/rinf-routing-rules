@@ -10,12 +10,18 @@ Atlas vendor a tag.
 - `rr:noCheckValue` and `rr:noCheckReason`: a track that states only RSC-EU-0 or ESC-EU-0 asks for
   no radio or ETCS system compatibility check, so the rule is not applicable there; before, a train
   with another RSC or ESC failed (viaferra#1091).
+- `rr:BrakeFitted` ("Fitted, use not stated") for the magnetic track brake and the eddy current
+  brake, and `rr:forPathValue`: what ERATV's plain true or false stands for (viaferra#1008).
 - `rr:groupNoneReason`: the sentence for a track that asks for none of a group's systems.
 
 ### Changed
 - A track that says "None" for class B radio asks for no class B radio, so a train with one no
   longer fails there. GSM-R decides on its own, and a track without an RSC asks for no radio
   (viaferra#1047).
+- `fireCategory` takes ERATV's answers for freight locomotives, on-track machines and "not
+  applicable": a tunnel's category for passenger trains asks nothing of them (viaferra#1008).
+- `pantographHead`: ERATV's "1800 mm" head is RINF's "1800 mm (NO,SE)", and "none" in RINF's list
+  of heads is no value (viaferra#1039).
 - A vehicle without a value no longer hides a fail: where the vehicles that have one already fail a
   rule, the rule fails, and it is not checked everywhere else. Before, one missing value on the
   locomotive meant that an overloaded wagon was not checked at all (viaferra#994).

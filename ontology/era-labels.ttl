@@ -6,6 +6,13 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/axle-monitoring/eratv/Onboard> skos:prefLabel "Onboard equipped (OP)"@en .
 <http://data.europa.eu/949/concepts/axle-monitoring/eratv/SpecificCase> skos:prefLabel "Other (to be provided)"@en .
 <http://data.europa.eu/949/concepts/axle-monitoring/eratv/Trackside> skos:prefLabel "Detectable by line side"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> skos:prefLabel "1950 mm (Type 1) with non-insulated horns"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/20> skos:prefLabel "1600 mm (EP)"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/30> skos:prefLabel "2000 mm – 2260 mm"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/40> skos:prefLabel "none"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/50> skos:prefLabel "1950 mm (Type 1) with insulated horns"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/CompliantPantographHeads> skos:prefLabel "CompliantPantograph Heads"@en .
+<http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40> skos:prefLabel "1800 mm"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/10> skos:prefLabel "Overhead contact line (OCL)"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/20> skos:prefLabel "Third Rail"@en .
 <http://data.europa.eu/949/concepts/contact-line-systems/30> skos:prefLabel "Fourth Rail"@en .
@@ -445,6 +452,18 @@ PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 <http://data.europa.eu/949/concepts/nominal-track-gauges/70> skos:prefLabel "1668"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/80> skos:prefLabel "760"@en .
 <http://data.europa.eu/949/concepts/nominal-track-gauges/NominalTrackGauges> skos:prefLabel "Nominal Track Gauges"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/10> skos:prefLabel "1950 mm (Type2)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/100> skos:prefLabel "1700 mm (ES)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/110> skos:prefLabel "1700 mm with insulated horns (ES)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/120> skos:prefLabel "1860 mm with insulated horns (ES)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/130> skos:prefLabel "1950 mm (Type 1)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/140> skos:prefLabel "1600 mm (GB, CTRL, FR)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/20> skos:prefLabel "1950 mm (PL)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/30> skos:prefLabel "1800 mm (NO,SE)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/40> skos:prefLabel "1760 mm (BE)"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/70> skos:prefLabel "1450 mm"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/90> skos:prefLabel "none"@en .
+<http://data.europa.eu/949/concepts/other-pantograph-heads/OtherPantographHeads> skos:prefLabel "Other Pantograph Heads"@en .
 <http://data.europa.eu/949/concepts/other-protection-control-warning/01> skos:prefLabel "ALSN"@en .
 <http://data.europa.eu/949/concepts/other-protection-control-warning/02> skos:prefLabel "ASFA"@en .
 <http://data.europa.eu/949/concepts/other-protection-control-warning/04> skos:prefLabel "ATP-VR/RHK"@en .

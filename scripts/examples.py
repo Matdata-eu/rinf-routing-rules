@@ -258,7 +258,7 @@ def tables(name) -> dict[str, tuple[list, list]]:
     limits("maxDeceleration", "Brakes at up to {} m/s²", (1.0, 2.5, 3.0), "Limit {} m/s²", (2.5, 3.0),
            lambda v: states("maximumTrainDeceleration", v))
     fitted = [("Not fitted", RR.BrakeNotFitted), ("Emergency brake only", RR.BrakeEmergencyOnly),
-              ("Service and emergency brake", RR.BrakeService)]
+              ("Service and emergency brake", RR.BrakeService), ("Fitted, use not stated", RR.BrakeFitted)]
     for key, scheme, prop, codes in (
         ("magneticBrake", "magnetic-braking", "magneticBraking", ("10", "40", "20", "50")),
         ("eddyCurrentBrake", "eddy-current-braking", "eddyCurrentBraking", ("10", "30", "20", "50")),

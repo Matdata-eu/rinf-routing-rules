@@ -43,3 +43,13 @@ cases:
     track: |
       <urn:track> era:hasPart <urn:p> . <urn:p> a era:Platform ; era:platformId "1" .
     train: {"fireCategory": ["http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/10"]}
+  - expect: pass
+    why: "a freight locomotive as ERATV gives it: a category for passenger trains asks nothing of it (viaferra#1008)"
+    track: |
+      <urn:tun> a era:Tunnel ; era:isPartOf <urn:track> ; era:rollingStockFireCategory <http://data.europa.eu/949/concepts/rolling-stock-fire/20> . <urn:track> era:trackId "1" .
+    train: {"fireCategory": ["http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/srt-tsi"]}
+  - expect: fail
+    why: the freight locomotive hauls coaches of category A through a tunnel for category B
+    track: |
+      <urn:tun> a era:Tunnel ; era:isPartOf <urn:track> ; era:rollingStockFireCategory <http://data.europa.eu/949/concepts/rolling-stock-fire/20> . <urn:track> era:trackId "1" .
+    train: {"fireCategory": ["http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/srt-tsi", "http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/10"]}

@@ -43,3 +43,18 @@ cases:
     track: |
       <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> .
     train: {"pantographHead": ["http://data.europa.eu/949/concepts/pantograph-heads/rinf/1600"], "energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}
+  - expect: pass
+    why: "ERATV's 1800 mm is RINF's 1800 mm (NO,SE), the IORE on Kiruna - Narvik (viaferra#1039)"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> ; era:otherPantographHead <http://data.europa.eu/949/concepts/other-pantograph-heads/30> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40"]}
+  - expect: fail
+    why: "none among the other heads says nothing, and the track's TSI head is another one"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> ; era:otherPantographHead <http://data.europa.eu/949/concepts/other-pantograph-heads/90> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40"]}
+  - expect: unknown
+    why: "none in both lists names no head"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/40> ; era:otherPantographHead <http://data.europa.eu/949/concepts/other-pantograph-heads/90> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40"]}
