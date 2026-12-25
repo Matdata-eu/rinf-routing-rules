@@ -18,6 +18,8 @@ Atlas vendor a tag.
 - A track that says "None" for class B radio asks for no class B radio, so a train with one no
   longer fails there. GSM-R decides on its own, and a track without an RSC asks for no radio
   (viaferra#1047).
+- `fireCategory` takes ERATV's answers for freight locomotives, on-track machines and "not
+  applicable": a tunnel's category for passenger trains asks nothing of them (viaferra#1008).
 - `pantographHead`: ERATV's "1800 mm" head is RINF's "1800 mm (NO,SE)", and "none" in RINF's list
   of heads is no value (viaferra#1039).
 - A vehicle without a value no longer hides a fail: where the vehicles that have one already fail a

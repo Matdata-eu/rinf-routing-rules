@@ -1449,7 +1449,13 @@ rule:fireCategory a compat:Rule ;
         [ rr:choice <http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/10> ; rdfs:label "Category A"@en ; sh:order 2 ;
             rr:matches rsf:10, rsf:30 ] ,
         [ rr:choice <http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/no-category-acceptable-in-unnels-shorter-then-1km> ; rdfs:label "No category"@en ; sh:order 3 ;
-            rr:matches rsf:30 ] ;
+            rr:matches rsf:30 ] ,
+        # ERATV's other answers. A tunnel's category is about passenger rolling stock; freight
+        # locomotives and on-track machines are categories of their own in the LOC&PAS TSI
+        # (Regulation (EU) No 1302/2014, 4.1.4), so the tunnel asks nothing of them (viaferra#1008).
+        [ rr:choice <http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/srt-tsi> ; rdfs:label "Freight locomotive or self-propelling unit"@en ; sh:order 4 ; rr:anyTrack true ] ,
+        [ rr:choice <http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/otm> ; rdfs:label "On-track machine"@en ; sh:order 5 ; rr:anyTrack true ] ,
+        [ rr:choice <http://data.europa.eu/949/concepts/rolling-stock-fire/eratv/not-applicable> ; rdfs:label "Not applicable"@en ; sh:order 6 ; rr:anyTrack true ] ;
     rr:combineBy rr:Union ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
