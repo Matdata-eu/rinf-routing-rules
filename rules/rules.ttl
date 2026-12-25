@@ -189,13 +189,15 @@ rule:minimumHorizontalRadius a compat:Rule ;
     compat:vehiclePath era:minimumHorizontalRadius ;
     compat:edgePath era:minimumHorizontalRadius ;
     compat:constraint sh:minInclusive ;
-    # some sidings give a radius of 0, which says nothing
-    rr:unknownValue 0 ;
+    # Some sidings give a radius of 0, which says nothing. So does one of a few metres: 775 tracks
+    # give 1 to 4 m (25 Dec 2026), Spanish main lines among them (viaferra#1017). No railway vehicle
+    # runs through such a curve; under 20 m is our own limit for what can't be right.
+    rr:unknownValue 0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19 ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:OtherRoute ;
     sh:message "The track's curves go down to {edge} m and the train needs at least {vehicle} m, set by {setBy}."@en ;
-    rr:messageWhenMissing "RINF has no minimum horizontal curve radius for this track."@en .
+    rr:messageWhenMissing "RINF has no usable minimum horizontal curve radius for this track: it gives none, or one under 20 m, which can't be right."@en .
 
 rule:temperatureRange a compat:Rule ;
     rdfs:label "Temperature range"@en ;

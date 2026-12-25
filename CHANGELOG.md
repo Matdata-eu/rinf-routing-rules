@@ -20,6 +20,7 @@ Atlas vendor a tag.
   (viaferra#1047).
 - `fireCategory` takes ERATV's answers for freight locomotives, on-track machines and "not
   applicable": a tunnel's category for passenger trains asks nothing of them (viaferra#1008).
+- `minimumHorizontalRadius`: a radius under 20 m says nothing, like 0 (viaferra#1017).
 - `pantographHead`: ERATV's "1800 mm" head is RINF's "1800 mm (NO,SE)", and "none" in RINF's list
   of heads is no value (viaferra#1039).
 - A vehicle without a value no longer hides a fail: where the vehicles that have one already fail a

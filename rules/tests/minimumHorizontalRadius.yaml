@@ -39,3 +39,23 @@ cases:
       <urn:track> era:minimumHorizontalRadius 100 .
     train: {"minimumHorizontalRadius": 80}
     incomplete: true
+  - expect: unknown
+    why: a curve of 1 m on a Spanish main line cannot be right (viaferra#1017)
+    track: |
+      <urn:track> era:minimumHorizontalRadius 1 .
+    train: {"minimumHorizontalRadius": 150}
+  - expect: unknown
+    why: 19 m is still too small for any train
+    track: |
+      <urn:track> era:minimumHorizontalRadius 19 .
+    train: {"minimumHorizontalRadius": 150}
+  - expect: fail
+    why: a curve of 20 m counts as given
+    track: |
+      <urn:track> era:minimumHorizontalRadius 20 .
+    train: {"minimumHorizontalRadius": 150}
+  - expect: pass
+    why: the track also gives a real radius
+    track: |
+      <urn:track> era:minimumHorizontalRadius 1, 300 .
+    train: {"minimumHorizontalRadius": 150}
