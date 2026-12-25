@@ -36,9 +36,10 @@ Atlas vendor a tag.
   which some tracks use: "None" asks for no class B system (Switzerland, Sweden, Spain), and "ASFA" is
   the ASFA of the cab (Spain). The list's other values still match nothing, because on tracks they
   name systems of other countries (viaferra#995, viaferra#1015).
-- `contactStripMaterial`: plain carbon strips on a track that lists only impregnated carbon or carbon
-  with additive material are unknown, no longer a fail, because the TSI permits plain carbon and
-  RINF does not say that the track refuses it. ERATV's "Impregnated carbon with additive material"
+- `contactStripMaterial`: strips of a material that the TSI permits (plain carbon, impregnated
+  carbon, carbon with additive material) are unknown, no longer a fail, on a track whose list
+  lacks that material, because RINF does not say that the track refuses it. Copper, cladded
+  copper and the other materials still fail there. ERATV's "Impregnated carbon with additive material"
   is both of RINF's names for it (viaferra#1121).
 - `rr:noLimitFor`: `raisedPantographs` no longer limits a train with one raised pantograph by the
   track's limits for two or more; a limit for one still holds (viaferra#918).

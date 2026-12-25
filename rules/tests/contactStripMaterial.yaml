@@ -63,8 +63,28 @@ cases:
     track: |
       <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/60> .
     train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/10"]}
-  - expect: fail
+  - expect: unknown
     why: plain carbon where only carbon with cladded copper is listed
     track: |
       <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/70> .
     train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/20"]}
+  - expect: unknown
+    why: impregnated carbon where only carbon with additive material is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/60> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/50"]}
+  - expect: unknown
+    why: carbon with additive material where only impregnated carbon is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/50> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/60"]}
+  - expect: unknown
+    why: carbon with additive material where only plain carbon is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/60"]}
+  - expect: fail
+    why: carbon with cladded copper, which needs a permission in the register, where only plain carbon is listed
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/70"]}
