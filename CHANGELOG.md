@@ -22,7 +22,8 @@ Atlas vendor a tag.
   applicable": a tunnel's category for passenger trains asks nothing of them (viaferra#1008).
 - `minimumHorizontalRadius`: a radius under 20 m says nothing, like 0 (viaferra#1017).
 - `pantographHead`: ERATV's "1800 mm" head is RINF's "1800 mm (NO,SE)", and "none" in RINF's list
-  of heads is no value (viaferra#1039).
+  of heads is no value (viaferra#1039). Nor are the codes 50, 60 and 80, which ERA's list does not
+  have: a track that states only those, as most in Switzerland do, is unknown and no longer fails.
 - A vehicle without a value no longer hides a fail: where the vehicles that have one already fail a
   rule, the rule fails, and it is not checked everywhere else. Before, one missing value on the
   locomotive meant that an overloaded wagon was not checked at all (viaferra#994).
