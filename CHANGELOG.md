@@ -6,6 +6,8 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+## [1.3.0] - 2026-12-26
+
 ### Added
 - `rr:noCheckValue` and `rr:noCheckReason`: a track that states only RSC-EU-0 or ESC-EU-0 asks for
   no radio or ETCS system compatibility check, so the rule is not applicable there; before, a train
