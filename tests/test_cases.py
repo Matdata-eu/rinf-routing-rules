@@ -68,6 +68,9 @@ def test_four_cases(key):
         # and a rule with rr:anyOf the values of its alternatives (ETCS or class B)
         group = RULES.value(_rule(key), RR.anyOf)
         others |= {str(RULES.value(r, RR.key)) for r in RULES.subjects(RR.anyOf, group)} if group else set()
+        # and one with rr:notApplicableWhen [ rr:rule ] the value for the rule checked instead
+        instead = [RULES.value(n, RR.rule) for n in RULES.objects(_rule(key), RR.notApplicableWhen)]
+        others |= {str(RULES.value(r, RR.key)) for r in instead if r is not None}
         assert set(c["train"]) <= {key, *INPUTS} | others, c
         # a braking distance can run on the declared stopping distance alone (rr:declaredFrom, #316)
         own = [key] + [
@@ -80,7 +83,7 @@ def test_four_cases(key):
         if c["expect"] == "not_applicable" and (_rule(key), RR.trafficCodes, None) in RULES:
             continue  # also for a train that states no service
         if c["expect"] == "not_checked":
-            assert not c["train"].get(key)
+            assert c.get("incomplete") or not c["train"].get(key)
         else:
             assert any(c["train"].get(k) not in (None, [], "") for k in own), c
 

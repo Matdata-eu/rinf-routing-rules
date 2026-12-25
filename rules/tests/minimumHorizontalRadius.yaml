@@ -27,3 +27,15 @@ cases:
     track: |
       <urn:track> era:minimumHorizontalRadius 0 .
     train: {"minimumHorizontalRadius": 150}
+  - expect: fail
+    why: one vehicle that does not fit is enough, although another has no value (viaferra#994)
+    track: |
+      <urn:track> era:minimumHorizontalRadius 100 .
+    train: {"minimumHorizontalRadius": 150}
+    incomplete: true
+  - expect: not_checked
+    why: the vehicle with a value fits, but another has none
+    track: |
+      <urn:track> era:minimumHorizontalRadius 100 .
+    train: {"minimumHorizontalRadius": 80}
+    incomplete: true

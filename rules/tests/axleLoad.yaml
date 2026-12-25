@@ -61,3 +61,25 @@ cases:
       <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 0 .
       <urn:c2> era:loadCapabilityLineCategory lclc:40 ; era:loadCapabilitySpeed 120 .
     train: {"axleLoad": 22, "maxSpeed": 120}
+  - expect: fail
+    why: 25 t is more than the wagon's own category D4 allows, so it is checked next to it (viaferra#996)
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"axleLoad": 25, "lineCategory": ["http://data.europa.eu/949/concepts/load-capability-line-categories/90"]}
+  - expect: not_applicable
+    why: 21 t is within the wagon's own category D4, which is checked instead
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"axleLoad": 21, "lineCategory": ["http://data.europa.eu/949/concepts/load-capability-line-categories/90"]}
+  - expect: fail
+    why: a wagon of 25 t fails, whatever the locomotive without a value weighs (viaferra#994)
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"axleLoad": 25}
+    incomplete: true
+  - expect: not_checked
+    why: the wagon fits, but the locomotive has no value
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"axleLoad": 21}
+    incomplete: true

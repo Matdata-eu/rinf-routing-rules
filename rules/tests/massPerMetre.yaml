@@ -54,3 +54,15 @@ cases:
       <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 0 .
       <urn:c2> era:loadCapabilityLineCategory lclc:40 ; era:loadCapabilitySpeed 120 .
     train: {"massPerMetre": 7.0, "maxSpeed": 120}
+  - expect: fail
+    why: a wagon of 11 t/m fails, whatever the locomotive without a value weighs (viaferra#994)
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"massPerMetre": 11.05}
+    incomplete: true
+  - expect: not_checked
+    why: the wagon fits, but the locomotive has no value
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"massPerMetre": 7}
+    incomplete: true

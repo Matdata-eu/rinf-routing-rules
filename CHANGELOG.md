@@ -6,6 +6,13 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Changed
+- A vehicle without a value no longer hides a fail: where the vehicles that have one already fail a
+  rule, the rule fails, and it is not checked everywhere else. Before, one missing value on the
+  locomotive meant that an overloaded wagon was not checked at all (viaferra#994).
+- `axleLoad` is checked next to the line category when the axle load is above what the train's own
+  category allows, such as 25 t with D4 (22.5 t). New term: `rr:upTo` (viaferra#996).
+
 ## [1.2.0] - 2026-12-25
 
 ### Added

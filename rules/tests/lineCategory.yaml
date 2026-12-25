@@ -54,3 +54,15 @@ cases:
       <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 0 .
       <urn:c2> era:loadCapabilityLineCategory lclc:40 ; era:loadCapabilitySpeed 120 .
     train: {"lineCategory": ["http://data.europa.eu/949/concepts/load-capability-line-categories/90"], "maxSpeed": 120}
+  - expect: fail
+    why: one vehicle that does not fit is enough, although another has no value (viaferra#994)
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"lineCategory": ["http://data.europa.eu/949/concepts/load-capability-line-categories/120"]}
+    incomplete: true
+  - expect: not_checked
+    why: the vehicle with a value fits, but another has none
+    track: |
+      <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
+    train: {"lineCategory": ["http://data.europa.eu/949/concepts/load-capability-line-categories/40"]}
+    incomplete: true

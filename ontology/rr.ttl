@@ -258,6 +258,9 @@ rr:notApplicableWhen a owl:ObjectProperty ; rdfs:domain compat:Rule ;
 rr:rule a owl:ObjectProperty ; rdfs:range compat:Rule ;
     rdfs:label "rule" ;
     rdfs:comment "In rr:notApplicableWhen: the rule whose pass or fail on a track makes this rule not applicable there." .
+rr:upTo a owl:ObjectProperty ;
+    rdfs:label "up to" ;
+    rdfs:comment "In an rr:notApplicableWhen with rr:rule r: the property (rule:maxAxleLoad) that gives each value of rule r its limit. This rule is not applicable only for a train within the limit of its own value for r; a train above it (25 t with line category D4, 22.5 t) is checked, and the train profile writes its value (viaferra#996)." .
 rr:notApplicableReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "not applicable reason" ;
     rdfs:comment "Why a rule with rr:notApplicableWhen does not concern the train (It is a passenger train)." .
