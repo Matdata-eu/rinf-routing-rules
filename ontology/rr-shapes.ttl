@@ -24,7 +24,7 @@ rrsh:Rule a sh:NodeShape ;
         rrsh:paramGroup, rrsh:unit, rrsh:datatype, rrsh:requires, rrsh:impliedValue, rrsh:option,
         rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:withoutTrackLabel, rrsh:leavesToGroup, rrsh:messageWhenEmpty, rrsh:brakingDistance,
         rrsh:anyOf, rrsh:unknownValue, rrsh:noCheckValue, rrsh:noCheckReason, rrsh:groupNoneReason, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
-        rrsh:valueFrom, rrsh:trafficCodes .
+        rrsh:valueFrom, rrsh:trafficCodes, rrsh:designLimit, rrsh:messageWhenDesignLimit .
 
 rrsh:checkMessage sh:path rr:checkMessage ;
     sh:maxCount 1 ;
@@ -210,6 +210,30 @@ rrsh:noneFrom sh:path rr:noneFrom ;
     sh:maxCount 1 ;
     sh:node [ sh:property [ sh:path compat:noneValue ; sh:minCount 1 ] ] ;
     sh:message "rr:noneFrom names at most one rule, and that rule has a compat:noneValue." .
+
+rrsh:designLimit sh:path rr:designLimit ;
+    sh:node [
+        sh:property [ sh:path sh:order ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+            [ sh:path rr:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] ) ] ,
+            [ sh:path rr:path ; sh:maxCount 1 ] ,
+            [ sh:path rr:from ; sh:maxCount 1 ; sh:datatype xsd:integer ] ;
+    ] ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "An rr:designLimit with an rr:path has rr:when values or an rr:from, and one without has neither." ;
+        sh:select "SELECT $this WHERE { $this rr:designLimit ?n . BIND(EXISTS { ?n rr:path ?p } AS ?path) BIND(EXISTS { ?n rr:when|rr:from ?w } AS ?cond) FILTER(?path != ?cond) }" ;
+    ] , [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:designLimit is technical and has an rr:messageWhenDesignLimit." ;
+        sh:select "SELECT $this WHERE { $this rr:designLimit ?n . FILTER( NOT EXISTS { $this rr:messageWhenDesignLimit ?m } || NOT EXISTS { $this rr:category rr:Technical } ) }" ;
+    ] ;
+    sh:message "An rr:designLimit has one sh:order and one number as rr:value." .
+
+rrsh:messageWhenDesignLimit sh:path rr:messageWhenDesignLimit ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:message "rr:messageWhenDesignLimit is one English sentence." .
 
 rrsh:fitsInCountry sh:path rr:fitsInCountry ;
     sh:node [
