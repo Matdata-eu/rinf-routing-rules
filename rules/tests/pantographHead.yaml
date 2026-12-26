@@ -93,3 +93,8 @@ cases:
     track: |
       <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> .
     train: {"pantographHead": ["http://data.europa.eu/949/concepts/other-pantograph-heads/20"]}
+  - expect: unknown
+    why: "the code next to the TSI head may be the train's head (viaferra#1156)"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> ; era:otherPantographHead <http://data.europa.eu/949/concepts/other-pantograph-heads/80> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/30"]}

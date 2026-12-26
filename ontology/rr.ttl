@@ -195,6 +195,15 @@ rr:messageWhenEmpty a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
 rr:unknownValue a owl:DatatypeProperty ;
     rdfs:label "unknown value" ;
     rdfs:comment "A value that says nothing about this parameter; ignored as if absent. On the track's side (a curve radius of 0, ESC \"Not Defined\") the evaluator drops it, so a track with only such values is unknown. A vehicle cannot pick it, and one that has such an IRI from ERATV (a 24 V supply, SIFA as class B) is read as if it had not; numbers count only on the track's side, and a compat:noneValue stays the train's \"none\". The network build leaves it out of the rule data it copies into net-{env}, so TripleTrail's filter never excludes an edge for it. Ported from RINF Atlas (atlas:unknownValue). On a compat:selectBy: the record states no value to select by (a speed of 0), so it applies to every train, as a record without the value does. Where another record of the same track does state one, it stays unknown whether this record applies. The sub-rule's rr:messageWhenMissing then goes with the finding." .
+rr:unnamedValue a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "unnamed value" ;
+    rdfs:comment "An rr:unknownValue of the track that does say it accepts something, but by a code that nobody can name (a pantograph head code outside ERA's list). Alone it leaves the track unknown. Next to other values a train that matches one of them passes, and a train that matches none is unknown instead of refused, with the rule's rr:messageWhenUnnamed. For a rule with sh:hasValue. The network build leaves all values of the rule out for such a track, so TripleTrail's filter keeps it." .
+rr:messageWhenUnnamed a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range rdf:langString ;
+    rdfs:label "message when unnamed" ;
+    rdfs:comment "Template of the finding when the train matches none of the track's values and the track also has an rr:unnamedValue; placeholders as in sh:message." .
+rr:notApplicableValue a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range xsd:string ;
+    rdfs:label "not applicable value" ;
+    rdfs:comment "A text that a register gives as the track's value to say that the parameter does not apply there (NOT APPLICABLE), compared as text whatever its datatype. It is read like era:notApplicable for the parameter, not as missing data." .
 
 rr:requires a owl:DatatypeProperty ; rdfs:domain compat:Rule ; rdfs:range xsd:boolean ;
     rdfs:label "requires" ;
