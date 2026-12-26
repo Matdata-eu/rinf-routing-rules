@@ -42,6 +42,8 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:fitsInCountry` | optional | `[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]`: the train also passes on a track with the `rr:fits` value whose own `era:inCountry` is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only |
 | `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track), or RINF does not say that the track refuses it (contact strips of a TSI material, below): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
 | `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data. A vehicle's such IRI is dropped too, see "Vehicle values that say nothing" |
+| `rr:unnamedValue` | optional | An `rr:unknownValue` that does say the track accepts something, by a code that nobody can name (pantograph heads 50, 60 and 80). A train that matches none of the track's other values is then unknown, with `rr:messageWhenUnnamed`, not refused: the unnamed one might fit, so a known one that doesn't fit is not enough for level E. As a missing value only stops a pass, an unnamed alternative only stops a fail. The build keeps the track's values and writes the code on the track and on every train with a value for the rule, so TripleTrail's filter keeps the track |
+| `rr:notApplicableValue` | optional | A text that a register writes as the value to say that the parameter does not apply (`NOT APPLICABLE`): read like `era:notApplicable` |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
 | `rr:noCheckValue`, `rr:noCheckReason` | optional | A track value that declares that no check is needed (RSC-EU-0), and the reason shown. On its own it makes the rule not applicable; next to another value it is dropped |
@@ -378,7 +380,7 @@ For a train with a class B system the values of `rr:leavesToGroup` (NTC and leve
 written. The network build marks the tracks that have one and name no class B system, which stay
 in the search, and so do the tracks with only ETCS for a train that leaves its ETCS level empty.
 
-`rr:noneFrom rule:energySupplySystem` (contact line type, regenerative brake, pantograph head, contact wire heights, maximum train current) names the rule whose
+`rr:noneFrom rule:energySupplySystem` (contact line type, regenerative brake, pantograph head, contact wire heights, maximum train current, raised pantographs) names the rule whose
 `compat:noneValue` says the system is absent: a track without a value that states that none value
 on that rule's path ("not electrified") makes the rule not applicable, with the reason in
 `rr:missingReason` ("No contact line, so the rule does not apply"), whatever the train
@@ -399,6 +401,8 @@ supply system is `era:notApplicable` says the same thing twice, and is not elect
 viaferra#792). Without that type, `era:notApplicable` alone is unknown (`rr:whenNotApplicable
 rr:Unknown`): ProRail, RFI and FTIA say so on placeholder tracks that deny every parameter, the
 gauge included.
+MÁV gives 107 contact lines without wires the energy supply system `N`, which is not in ERA's list: an
+`rr:unknownValue`, so their type decides (viaferra#827).
 "Contact line type not applicable" alone no longer means not electrified. The contact line type rule leaves "Not
 electrified" to the power supply (`rr:unknownValue`), so one track does not fail twice.
 

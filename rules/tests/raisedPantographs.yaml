@@ -90,3 +90,8 @@ cases:
     track: |
       <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r1>, <urn:r2> . <urn:r1> era:raisedPantographsSpeed 250 ; era:raisedPantographsNumber 1 ; era:raisedPantographsDistance 0 . <urn:r2> era:raisedPantographsSpeed 160 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 16 .
     train: {"raisedPantographs": 1, "maxSpeed": 300}
+  - expect: not_applicable
+    why: a track without wires has no requirement to give (viaferra#1126)
+    track: |
+      <urn:track> era:contactLineSystem <urn:c> . <urn:c> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> .
+    train: {"raisedPantographs": 1, "maxSpeed": 100}

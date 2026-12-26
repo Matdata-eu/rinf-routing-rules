@@ -36,3 +36,4 @@ ph:1950 skos:prefLabel "1950 mm"@en .
 # stated by some infrastructure managers, not in ERA's list: the rule reads it as no value
 <http://data.europa.eu/949/concepts/train-detection/N> skos:prefLabel "N (not in ERA's list)"@en .
 <http://data.europa.eu/949/concepts/legacy-radio-systems/None> skos:prefLabel "None (written outside ERA's list)"@en .
+<http://data.europa.eu/949/concepts/energy-supply-systems/N> skos:prefLabel "N (not in ERA's list): not electrified"@en .
