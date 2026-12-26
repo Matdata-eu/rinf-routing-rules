@@ -7,6 +7,8 @@ Atlas vendor a tag.
 ## Unreleased
 
 ### Added
+- Inputs `tareMass`, `loadMass` and `axleCount` of a vehicle, which no rule reads: the planner makes
+  the train's gross mass of them (viaferra#1307).
 - `rr:designLimit` and `rr:messageWhenDesignLimit`: a pantograph that stays below the track's stated
   maximum contact wire height but reaches the TSI's maximum design height (6.2 m; 5.3 m from
   250 km/h; 6.8 m on 1520 and 1524 mm) gives level C instead of E (viaferra#1312).

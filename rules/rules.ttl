@@ -1042,6 +1042,46 @@ rule:service a rr:Input ;
     rr:combineBy rr:Union ;
     rr:scope rr:WholeTrain .
 
+# Inputs that no rule reads: a vehicle's mass, for the train's gross mass (costs and energy) in the
+# planner (viaferra#1307). ERATV has a type's design masses (4.5.2.1 and 4.5.2.2, in kg).
+rule:tareMass a rr:Input ;
+    rdfs:label "Tare"@en ;
+    rdfs:comment "The mass of one vehicle without its load (t), a locomotive's in working order. With the load it gives the train's gross mass. Not checked on the track."@en ;
+    rr:key "tareMass" ;
+    rr:order 105 ;
+    rr:paramGroup "Load"@en ;
+    rr:unit "t" ;
+    rr:datatype xsd:double ;
+    rr:group "load" ;
+    compat:vehiclePath rr:tareMass ;
+    rr:combineBy rr:Sum ;
+    rr:scope rr:AllVehicles .
+
+rule:loadMass a rr:Input ;
+    rdfs:label "Load"@en ;
+    rdfs:comment "The mass of the load on one vehicle (t), 0 or empty for an empty vehicle. Not checked on the track."@en ;
+    rr:key "loadMass" ;
+    rr:order 106 ;
+    rr:paramGroup "Load"@en ;
+    rr:unit "t" ;
+    rr:datatype xsd:double ;
+    rr:group "load" ;
+    compat:vehiclePath rr:loadMass ;
+    rr:combineBy rr:Sum ;
+    rr:scope rr:AllVehicles .
+
+rule:axleCount a rr:Input ;
+    rdfs:label "Number of axles"@en ;
+    rdfs:comment "The number of axles of one vehicle. Not checked on the track."@en ;
+    rr:key "axleCount" ;
+    rr:order 107 ;
+    rr:paramGroup "Load"@en ;
+    rr:datatype xsd:integer ;
+    rr:group "load" ;
+    compat:vehiclePath rr:axleCount ;
+    rr:combineBy rr:Sum ;
+    rr:scope rr:AllVehicles .
+
 # An input: not checked on its own, read by the rules' compat:selectBy sub-rules (rr:key
 # "maxSpeed"): only the load capabilities at a speed of at least the train's apply.
 rule:maxSpeed a rr:Input ;

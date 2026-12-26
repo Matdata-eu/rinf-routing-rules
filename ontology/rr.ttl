@@ -387,6 +387,15 @@ rr:gradientPath a owl:ObjectProperty ; rdfs:label "gradient path" ; rdfs:comment
 rr:brakeResponseTime a owl:DatatypeProperty ; rdfs:range xsd:double ;
     rdfs:label "brake response time" ;
     rdfs:comment "The train's equivalent brake response time (s), entered for the whole train (rule brakeResponseTime). ERA has no vehicle type property for it." .
+rr:tareMass a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "tare mass" ;
+    rdfs:comment "The mass of one vehicle without its load, in tonnes (rule tareMass). ERA's era:designMassWorkingOrder is in kg." .
+rr:loadMass a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "load mass" ;
+    rdfs:comment "The mass of the load on one vehicle, in tonnes (rule loadMass)." .
+rr:axleCount a owl:DatatypeProperty ; rdfs:range xsd:integer ;
+    rdfs:label "axle count" ;
+    rdfs:comment "The number of axles of one vehicle (rule axleCount). ERA has no vehicle type property for it." .
 rr:checkPath a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "check path" ;
     rdfs:comment "A SHACL path from the track to values that ask for a specific check (gauging check locations, a train detection system's specific check, structure check locations, more braking requirements). Where the track has a value there that is not an rr:checkIgnore, a pass becomes unknown (level B) with the mitigation rr:SpecificCheck and the message rr:checkMessage; a failure stays a failure. Read by the planner's evaluator only, so TripleTrail lets the track pass. Replaces rr:caveatPath, which only the braking distance had (architect, rinf-atlas#162)." .
