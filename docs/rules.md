@@ -41,7 +41,7 @@ A rule is a `compat:Rule` (TripleTrail's vocabulary: `compat:vehiclePath`, `comp
 | `rr:valueAlias` | optional | `[ rr:value <vehicle value> ; rr:sameAs <track value> ]`: a vehicle value that stands for a track value (ERATV's axle counters, RINF's wheel detector); the evaluator and the TripleTrail profile compare both |
 | `rr:fitsInCountry` | optional | `[ rr:value <vehicle value> ; rr:fits <track value>, ... ; rr:inCountry <country>, ... ]`: the train also passes on a track with the `rr:fits` value whose own `era:inCountry` is one of the countries (PZB 90 on INDUSI I60 in Croatia, Romania and Slovenia). One way only |
 | `rr:mayMatch` | optional | `[ rr:value <vehicle value> ; rr:maybe <track value>, ... ]`: the vehicle's value names the same family as the track's, but not which version (PZB on a PZB 90 track), or RINF does not say that the track refuses it (contact strips of a TSI material, below): unknown, with the sentence `rr:messageWhenMaybe`; TripleTrail's filter keeps the track |
-| `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data |
+| `rr:unknownValue` | optional | A track value that says nothing (a curve radius of 0): dropped, so the track is unknown; left out of TripleTrail's rule data. A vehicle's such IRI is dropped too, see "Vehicle values that say nothing" |
 | `rr:order` | optional | Position in the vehicle editor, lowest first; `GET /api/meta` and RINF Atlas list the rules in this order |
 | `rr:messageWhenMissing` | English, one per language | Sentence when the infrastructure has no value |
 | `rr:noCheckValue`, `rr:noCheckReason` | optional | A track value that declares that no check is needed (RSC-EU-0), and the reason shown. On its own it makes the rule not applicable; next to another value it is dropped |
@@ -102,6 +102,47 @@ strip of a TSI material (RINF's 20, 50 and 60) on a track whose list does not na
 with `rr:mayMatch`: RINF does not say that the track refuses it. A strip of any other material
 fails there. It is not a pass either, because the ENE TSI does not say that every line accepts
 both TSI materials.
+
+**Pantograph head, 1950 mm** (viaferra#1290). RINF has three names for the 1950 mm Type 1 head: with
+non-insulated horns (compliant heads 10), with insulated horns (50) and without a horn type (other
+heads 130). They fit each other. The geometry is one, and the horns' material decides nothing:
+Regulation (EU) No 1302/2014 (LOC&PAS TSI), 4.2.8.2.9.2.2 (2), consolidated 28 September 2023,
+says "Insulated or non-insulated materials for the horns are both permitted." 1950 mm (Type2) and
+1950 mm (PL) are other geometries and fit only themselves.
+
+**Temperature range** (viaferra#1286). Regulation (EU) No 1302/2014, 4.2.6.1.1 (1), lets rolling stock
+meet the TSI "within one (or several) of the temperature ranges" T1 (-25 to +40 °C), T2 (-40 to +35 °C)
+and T3 (-25 to +45 °C). So one of a vehicle's ranges is enough, and every vehicle of the train needs one
+that covers the track's. T3 covers T1; T2 and T1 do not cover each other. RINF's fourth range, Tx (-40 to
++50 °C, TRX in RINF Atlas), is not in the TSI and covers the other three.
+
+### Vehicle values that say nothing
+
+ERATV's lists have entries that are no value of the characteristic. `rr:unknownValue` names them, and a
+vehicle that has one is read as if it had not: with a real value next to it that one counts, and alone
+the characteristic is not checked. The editor does not offer them. Numbers count only on the track's
+side, and a value that is also the rule's `compat:noneValue` stays the vehicle's "none".
+
+- Power supply (viaferra#1291): 3x400V 50Hz, 1000V AC 16 2/3Hz, 1000V AC 50Hz, 1500V AC 50Hz and the
+  three-phase alternator supply the train itself; no contact line has them. "Autonomous", "Not Fitted",
+  "hybrid" and "None (for hauled passenger vehicles and special vehicles)" do say something: the
+  vehicle takes nothing from a contact line, like "Not electrified" (`compat:noneValue`).
+- Class B (viaferra#1293): EBULA, GSMR, SIFA, TACHYMETRIE, ATESS, ATESS-BRS and "nav informācijas"
+  (Latvian for "no information") are no train protection.
+- ETCS level (viaferra#1293): "ETCS under construction".
+
+### Design limits
+
+`rr:designLimit` on the maximum contact wire height (viaferra#1312). RINF gives the highest wire of a
+whole section, often at one level crossing. Regulation (EU) No 1301/2014 (ENE TSI), table 4.2.9.1,
+sets the maximum design contact wire height at 6.2 m, and 5.3 m from 250 km/h; for the 1520 mm system it is
+6.8 m. A pantograph that stays below RINF's value but reaches that height gives an operational
+finding, level C, with `rr:messageWhenDesignLimit`: the infrastructure manager can say where the
+wire is higher. Below that height it is level E. The first node in `sh:order` that applies to the track
+counts. The minimum height has no such limit.
+
+The planner's network build writes what the train has to reach for level C next to the track's own
+value, so the search at that level keeps the same tracks.
 
 ### Mitigations
 

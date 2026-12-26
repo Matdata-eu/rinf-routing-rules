@@ -113,3 +113,33 @@ cases:
     track: |
       <urn:track> era:notApplicable era:energySupplySystem .
     train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10", "http://data.europa.eu/949/concepts/contact-line-systems/40"]}
+  - expect: not_applicable
+    why: "ERATV's Autonomous takes nothing from a contact line (viaferra#1291)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/eratv/autonomous"]}
+  - expect: not_applicable
+    why: "ERATV's Not Fitted takes nothing from a contact line (viaferra#1291)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/notFitted"]}
+  - expect: not_applicable
+    why: "ERATV's hybrid takes nothing from a contact line (viaferra#1291)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/eratv/hybrid"]}
+  - expect: not_applicable
+    why: "ERATV's None for hauled vehicles takes nothing from a contact line (viaferra#1291)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/eratv/none-for-hauled-passenger-vehicles-and-special-vehicles"]}
+  - expect: fail
+    why: "a train heating supply next to DC 3kV says nothing: the train runs on DC 3kV"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/DC30", "http://data.europa.eu/949/concepts/energy-supply-systems/eratv/3x400v-50hz"]}
+  - expect: not_checked
+    why: "only a supply no contact line has: the train has no value"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/eratv/three-phase"]}

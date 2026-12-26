@@ -68,3 +68,28 @@ cases:
     track: |
       <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> ; era:otherPantographHead <http://data.europa.eu/949/concepts/other-pantograph-heads/50> .
     train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/10"]}
+  - expect: pass
+    why: "1950 mm Type 1: the horns' material decides nothing (viaferra#1290)"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/50"]}
+  - expect: pass
+    why: "nor the other way round"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/50> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/compliant-pantograph-heads/10"]}
+  - expect: pass
+    why: "1950 mm (Type 1) without a horn type is the same head"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/other-pantograph-heads/130"]}
+  - expect: fail
+    why: "1950 mm (Type2) is another geometry"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/other-pantograph-heads/10"]}
+  - expect: fail
+    why: "so is Poland's 1950 mm"
+    track: |
+      <urn:track> era:tsiPantographHead <http://data.europa.eu/949/concepts/compliant-pantograph-heads/10> .
+    train: {"pantographHead": ["http://data.europa.eu/949/concepts/other-pantograph-heads/20"]}
