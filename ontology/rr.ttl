@@ -217,6 +217,12 @@ rr:from a owl:DatatypeProperty ; rdfs:label "from" ; rdfs:comment "The lowest nu
 rr:messageWhenDesignLimit a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "message when design limit" ;
     rdfs:comment "The sentence of a finding at level C by rr:designLimit, with the placeholders of sh:message." .
+rr:edgePart a owl:AnnotationProperty ;
+    rdfs:label "edge part" ;
+    rdfs:comment "On a compat:field or compat:selectBy: how the finding says the track's value of it, with {edge}. {edgeParts} in the rule's sh:message is the parts of one record in sh:order, joined by commas, without those the record does not state (or states as rr:unknownValue); several records are joined by \"; or \"." .
+rr:vehiclePart a owl:AnnotationProperty ;
+    rdfs:label "vehicle part" ;
+    rdfs:comment "The same for the train's value, with {vehicle}; {vehicleParts} in the rule's sh:message." .
 rr:fits a owl:ObjectProperty ; rdfs:label "fits" ; rdfs:comment "A value a vehicle with the rr:value also has, for rr:alsoFits." .
 
 rr:value a owl:DatatypeProperty ; rdfs:label "value" ; rdfs:comment "The implied track value, for rr:impliedValue; the vehicle value, for rr:valueAlias; the vehicle value that fits others, for rr:alsoFits." .

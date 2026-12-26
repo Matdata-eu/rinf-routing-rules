@@ -395,6 +395,8 @@ def check(train: dict, tracks: dict[str, str], keys: list[str], set_by: dict[str
                     vehicle=vehicle,
                     setBy=set_by.get(key, "the train"),
                     element="this track",
+                    edgeParts=edge,
+                    vehicleParts=vehicle,
                 )
             elif result == "pass":
                 why = f"The track has {edge} and the train {vehicle}{' ' + unit if unit else ''}: it fits."

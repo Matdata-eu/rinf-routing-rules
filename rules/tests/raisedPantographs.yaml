@@ -26,6 +26,7 @@ cases:
     train: {}
   - expect: fail
     why: two raised pantographs 20 m apart where the track needs 35 m
+    says: "Raised pantographs: the track allows 1, up to 230 km/h; or 2, at least 35 m apart, up to 160 km/h; the train has 2, 20 m apart, set by the train."
     track: |
       <urn:track> era:trackRaisedPantographsDistanceAndSpeed <urn:r160>, <urn:r230> . <urn:r160> era:raisedPantographsSpeed 160 ; era:raisedPantographsNumber 2 ; era:raisedPantographsDistance 35 . <urn:r230> era:raisedPantographsSpeed 230 ; era:raisedPantographsNumber 1 .
     train: {"raisedPantographs": 2, "pantographSpacing": 20, "maxSpeed": 140}
