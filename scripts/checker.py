@@ -526,6 +526,35 @@ class Checker:
             found = [v for v in found if g.value(node, RR.value) in self.read(data, v, g.value(node, RR.path))]
         return found
 
+    def left_to_group(self, r, data: Graph) -> list:
+        """rr:leavesToGroup: the track's values on which the rule leaves the check to the group's other
+        rules (ETCS level NTC and 0)."""
+        leaves = {v for n in self.g.objects(r, RR.leavesToGroup) for v in self.g.objects(n, RR.value)}
+        return [v for v in self.track_values(r, data) if v in leaves] if leaves else []
+
+    def rests_on_group(self, r, data: Graph, train: dict) -> bool:
+        """The train matches the track on those values only."""
+        g, own = self.g, set(self.own(r, train))
+        if g.value(r, RR.withoutValue) in own:
+            own |= set(g.objects(r, RR.withoutMatches))
+        match = own & set(self.track_values(r, data))
+        return bool(match) and match <= set(self.left_to_group(r, data))
+
+    def names_a_system(self, r, data: Graph) -> bool:
+        """The track has a value for the rule that is not its "None"."""
+        return bool(set(self.track_values(r, data)) - set(self.g.objects(r, COMPAT.noneValue)))
+
+    def asked_when_empty(self, r, data: Graph, train: dict) -> bool:
+        """rr:messageWhenEmpty: the train says what it has for the group's other rules and nothing for
+        this one, on a track that has only this system."""
+        g = self.g
+        if g.value(r, RR.messageWhenEmpty) is None or self.own(r, train):
+            return False
+        alternative = g.value(r, RR.allOf) or r
+        others = [o for o in g.subjects(RR.anyOf, g.value(r, RR.anyOf)) if (g.value(o, RR.allOf) or o) != alternative]
+        needs = set(self.track_values(r, data)) - {g.value(r, RR.withoutValue), *g.objects(r, RR.withoutMatches)}
+        return bool(needs) and any(self.own(o, train) for o in others) and not any(self.names_a_system(o, data) for o in others)
+
     def alternatives(self, key: str, data: Graph, train: dict) -> Finding:
         """rr:anyOf: the best of the systems the train carries counts; rules with the same rr:allOf
         make one system, which counts as the worst of them. "No ETCS installed" carries nothing: it
@@ -533,15 +562,20 @@ class Checker:
         g, r = self.g, self.by_key[key]
         own = self.checked(key, data, train)
         group = g.value(r, RR.anyOf)
+        if group is not None and own.result == NOT_CHECKED and self.asked_when_empty(r, data, train):
+            edge = tuple(self.track_values(r, data))
+            return replace(own, result=UNKNOWN, edge=edge, text=self.say(r, RR.messageWhenEmpty), site=False)
         if group is None or own.result not in RANK:
             return own
         if own.result != PASS and self.group_asks_nothing(group, data):
             why = next(self.say(o, RR.groupNoneReason) for o in sorted(g.subjects(RR.anyOf, group)) if (o, RR.groupNoneReason, None) in g)
             return replace(own, result=PASS, note=f"That is fine, because {why}.")
-        systems, without = {}, set()
+        systems, without, resting = {}, set(), set()
         for other in sorted(g.subjects(RR.anyOf, group)):
             k = str(g.value(other, RR.key))
             name = str(g.value(other, RR.allOf) or k)
+            if self.rests_on_group(other, data, train):
+                resting.add(name)  # level NTC or 0: the class B rule decides
             if g.value(other, RR.withoutValue) in train.get(k, []):
                 without.add(name)
             found = self.checked(k, data, train)
@@ -549,7 +583,14 @@ class Checker:
                 found = replace(found, result=PASS)
             if found.result in RANK:
                 systems.setdefault(name, []).append((found.result, other))
-        worst = {n: max(m, key=lambda x: RANK[x[0]]) for n, m in systems.items() if n not in without}
+        worst = {n: max(m, key=lambda x: RANK[x[0]]) for n, m in systems.items() if n not in without | resting}
+        if own.result == UNKNOWN and not own.edge:
+            for other in sorted(g.subjects(RR.leavesToGroup, None)):
+                if other != r and g.value(other, RR.anyOf) == group and g.value(other, RR.allOf) != g.value(r, RR.allOf) and (
+                    left := self.left_to_group(other, data)
+                ):
+                    text = self.say(g.value(other, RR.leavesToGroup), RR.messageWhenMissing)
+                    own = replace(own, text=text.format(edge=self.values(left)))
         if not worst:
             return own
         result, other = min(worst.values(), key=lambda x: RANK[x[0]])
@@ -570,7 +611,11 @@ class Checker:
         g, r = self.g, self.by_key[key]
         own = self.own(r, train)
         f = self.judge(key, data, train)
-        edge, vehicle = self.values(f.edge), self.shown(r, own)
+        absent = g.value(r, RR.withoutValue)
+        named = [v for v in f.edge if absent is None or v != absent]
+        edge, vehicle = self.values(named), self.shown(r, own)
+        if len(named) < len(f.edge):  # ETCS level N, which ERA's list gives no name
+            edge = ", ".join(filter(None, [self.say(r, RR.withoutTrackLabel), edge]))
         unit = " " + self.say(r, RR.unit) if (r, RR.unit, None) in g else ""
         if f.result == PASS and (looks := self.asks_check(r, data, own)):
             f = replace(f, result=UNKNOWN, check=True, site=False, text=self.say(r, RR.checkMessage).replace("{check}", self.values(looks)))

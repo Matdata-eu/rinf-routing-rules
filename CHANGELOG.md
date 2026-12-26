@@ -6,6 +6,19 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Added
+- `rr:leavesToGroup`: ETCS level NTC and level 0 say nothing about the national system, so they no
+  longer stand in for class B. A cab with NTC and ASFA fails on a track with NTC and TBL1+; where
+  the track names no class B system the result is unknown (viaferra#1238).
+- `rr:messageWhenEmpty`: a train that states its class B systems and leaves ETCS empty is unknown
+  on a line with only ETCS, with a sentence that asks for the ETCS level (viaferra#1233).
+- `rr:withoutTrackLabel`: a track with ETCS level N says "no ETCS" in a finding instead of the
+  code 10.
+
+### Fixed
+- The text of the service input: without a service the freight train length is checked, and freight
+  on high-speed lines is not. It said that every rule applies.
+
 ## [1.3.0] - 2026-12-26
 
 ### Added

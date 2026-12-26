@@ -85,7 +85,9 @@ def test_four_cases(key):
         if c["expect"] == "not_checked":
             assert c.get("incomplete") or not c["train"].get(key)
         else:
-            assert any(c["train"].get(k) not in (None, [], "") for k in own), c
+            # rr:messageWhenEmpty: a train that leaves this value empty and has one for the group
+            empty = c["expect"] == "unknown" and (_rule(key), RR.messageWhenEmpty, None) in RULES and c["train"]
+            assert empty or any(c["train"].get(k) not in (None, [], "") for k in own), c
 
 
 @pytest.mark.parametrize("key", KEYS)

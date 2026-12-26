@@ -180,6 +180,16 @@ rr:withoutMatches a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "without matches" ;
     rdfs:comment "The track values a vehicle without the system runs on, for rr:withoutValue (ETCS: levels N, 0 and NTC)." .
 
+rr:withoutTrackLabel a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "without track label" ;
+    rdfs:comment "What a track with the rr:withoutValue is called in a sentence (no ETCS), as rr:withoutLabel is about the vehicle. ERA's list has no label for ETCS level N." .
+rr:leavesToGroup a owl:ObjectProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "leaves to group" ;
+    rdfs:comment "On a rule with rr:anyOf: a node with the rr:value values that are no system of their own (ETCS level NTC and level 0). Where the train matches the track on those values only, this rule can pass, but it is no alternative for the group's other rules: they decide on their own (class B). Where the track names no system for them, their finding stays unknown with the node's rr:messageWhenMissing, in which {edge} is the track's value. A track that asks for none of the group's systems (rr:groupNoneReason) still passes." .
+rr:messageWhenEmpty a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "message when empty" ;
+    rdfs:comment "On a rule with rr:anyOf and rr:withoutValue: the sentence for a train that states a value for another rule of the group and none for this one, on a track that needs this system: it has a value other than the rr:withoutValue and rr:withoutMatches ones, and names no system for the other rules. The finding is then unknown, not left unchecked. Everywhere else an empty value is not checked." .
+
 # ---- equipment the track may require (RINF Atlas atlas:requires, atlas:impliedValue) ----
 
 rr:unknownValue a owl:DatatypeProperty ;
