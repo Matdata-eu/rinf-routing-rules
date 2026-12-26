@@ -448,6 +448,10 @@ its value under its `compat:vehiclePath` for the sub-rules to read. `rule:pantog
 pantographs (m), within a unit or between the centres of units with one raised each
 (`rr:combineBy rr:PantographSpacing`).
 
+`tareMass`, `loadMass` (t) and `axleCount` are inputs that no rule reads: a vehicle's own mass, its
+load and its axles. The planner adds up the masses for the train's gross mass, which costs and
+energy use (viaferra#1307).
+
 A rule over records has one `compat:field` without an `rr:key`: it reads the rule's own train
 value. Other fields name an input with `rr:key`. `raisedPantographs` compares the number of
 raised pantographs with each row of the track's table (`era:raisedPantographsNumber`, at least
