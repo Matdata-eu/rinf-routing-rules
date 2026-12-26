@@ -554,11 +554,17 @@ rule:raisedPantographs a compat:Rule ;
         # a limit for two or more is about running with several: their distance and the speed for
         # it say nothing about a single one (architect, viaferra#918)
         rr:noLimitFor 1 ;
+        sh:order 1 ;
+        rr:edgePart "{edge}"@en ;
+        rr:vehiclePart "{vehicle}"@en ;
     ] , [
         rr:key "pantographSpacing" ;
         compat:vehiclePath ( era:configDependentParameter era:shortestDistanceBetweenPantographsInContactWithOCL ) ;
         compat:edgePath era:raisedPantographsDistance ;
         compat:constraint sh:maxInclusive ;
+        sh:order 2 ;
+        rr:edgePart "at least {edge} m apart"@en ;
+        rr:vehiclePart "{vehicle} m apart"@en ;
     ] ;
     compat:selectBy [
         rr:key "maxSpeed" ;
@@ -568,13 +574,15 @@ rule:raisedPantographs a compat:Rule ;
         rr:capPath era:maximumPermittedSpeed ;
         rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
         rr:messageWhenMissing "RINF does not state the speed of this limit."@en ;
+        sh:order 3 ;
+        rr:edgePart "up to {edge} km/h"@en ;
     ] ;
     rr:combineBy rr:Sum ;
     rr:vehicleDefault 1 ;
     rr:category rr:Operational ;
     rr:scope rr:RaisedPantographs ;
     rr:mitigation rr:ReplanTrain, rr:OtherRoute ;
-    sh:message "At the train's speed the track does not allow {vehicle} raised pantographs, or not this close together, set by {setBy}."@en ;
+    sh:message "Raised pantographs: the track allows {edgeParts}; the train has {vehicleParts}, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no raised pantograph requirement for this track at the train's speed."@en .
 
 # An input: not checked on its own, read by the raised pantographs rule's spacing field.

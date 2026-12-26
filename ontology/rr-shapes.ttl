@@ -95,9 +95,9 @@ rrsh:message sh:path sh:message ;
     sh:minCount 1 ;
     sh:datatype rdf:langString ;
     sh:uniqueLang true ;
-    sh:pattern "^(?:[^{}]|\\{(?:edge|vehicle|setBy|element)\\})*$" ;
+    sh:pattern "^(?:[^{}]|\\{(?:edge|vehicle|edgeParts|vehicleParts|setBy|element)\\})*$" ;
     sh:qualifiedValueShape [ sh:languageIn ( "en" ) ] ; sh:qualifiedMinCount 1 ;
-    sh:message "sh:message is a language-tagged template with an English version; placeholders are {edge}, {vehicle}, {setBy} and {element}." .
+    sh:message "sh:message is a language-tagged template with an English version; placeholders are {edge}, {vehicle}, {setBy} and {element}, and {edgeParts} and {vehicleParts} for a rule over records." .
 
 rrsh:messageWhenMissing sh:path rr:messageWhenMissing ;
     sh:minCount 1 ;
@@ -234,6 +234,13 @@ rrsh:messageWhenDesignLimit sh:path rr:messageWhenDesignLimit ;
     sh:datatype rdf:langString ;
     sh:languageIn ( "en" ) ;
     sh:message "rr:messageWhenDesignLimit is one English sentence." .
+
+rrsh:Part a sh:NodeShape ;
+    sh:targetSubjectsOf rr:edgePart, rr:vehiclePart ;
+    sh:property [ sh:path sh:order ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ] ,
+        [ sh:path rr:edgePart ; sh:maxCount 1 ; sh:languageIn ( "en" ) ; sh:pattern "^[^{}]*\\{edge\\}[^{}]*$" ] ,
+        [ sh:path rr:vehiclePart ; sh:maxCount 1 ; sh:languageIn ( "en" ) ; sh:pattern "^[^{}]*\\{vehicle\\}[^{}]*$" ] ;
+    sh:message "A part of a record's message has an sh:order, and one English rr:edgePart with {edge} or rr:vehiclePart with {vehicle}." .
 
 rrsh:fitsInCountry sh:path rr:fitsInCountry ;
     sh:node [
