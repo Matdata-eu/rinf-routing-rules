@@ -22,7 +22,7 @@ rrsh:Rule a sh:NodeShape ;
     sh:property rrsh:key, rrsh:category, rrsh:derogable, rrsh:scope, rrsh:mitigation,
         rrsh:group, rrsh:message, rrsh:messageWhenMissing, rrsh:combineBy, rrsh:lengthFrom,
         rrsh:paramGroup, rrsh:unit, rrsh:datatype, rrsh:requires, rrsh:impliedValue, rrsh:option,
-        rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:brakingDistance,
+        rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:withoutTrackLabel, rrsh:leavesToGroup, rrsh:messageWhenEmpty, rrsh:brakingDistance,
         rrsh:anyOf, rrsh:unknownValue, rrsh:noCheckValue, rrsh:noCheckReason, rrsh:groupNoneReason, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
         rrsh:valueFrom, rrsh:trafficCodes .
 
@@ -177,6 +177,34 @@ rrsh:withoutValue sh:path rr:withoutValue ;
 rrsh:withoutMatches sh:path rr:withoutMatches ;
     sh:nodeKind sh:IRI ;
     sh:message "rr:withoutMatches are IRIs: the track values a vehicle without the system runs on." .
+
+rrsh:withoutTrackLabel sh:path rr:withoutTrackLabel ;
+    sh:uniqueLang true ;
+    sh:languageIn ( "en" ) ;
+    sh:message "rr:withoutTrackLabel is one English label." .
+
+rrsh:leavesToGroup sh:path rr:leavesToGroup ;
+    sh:maxCount 1 ;
+    sh:node [
+        sh:property [ sh:path rr:value ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ,
+            [ sh:path rr:messageWhenMissing ; sh:minCount 1 ; sh:uniqueLang true ; sh:languageIn ( "en" ) ] ;
+    ] ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:leavesToGroup has an rr:anyOf." ;
+        sh:select "SELECT $this WHERE { $this rr:leavesToGroup ?node . FILTER NOT EXISTS { $this rr:anyOf ?group } }" ;
+    ] ;
+    sh:message "A rule has at most one rr:leavesToGroup, with IRI rr:value values and an English rr:messageWhenMissing." .
+
+rrsh:messageWhenEmpty sh:path rr:messageWhenEmpty ;
+    sh:uniqueLang true ;
+    sh:languageIn ( "en" ) ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "A rule with rr:messageWhenEmpty has an rr:anyOf and an rr:withoutValue." ;
+        sh:select "SELECT $this WHERE { $this rr:messageWhenEmpty ?text . FILTER ( NOT EXISTS { $this rr:anyOf ?group } || NOT EXISTS { $this rr:withoutValue ?none } ) }" ;
+    ] ;
+    sh:message "rr:messageWhenEmpty is one English sentence." .
 
 rrsh:noneFrom sh:path rr:noneFrom ;
     sh:maxCount 1 ;

@@ -103,8 +103,8 @@ cases:
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/20> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/10"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
-  - expect: not_checked
-    why: "level 2 only and no class B system, a train that leaves its ETCS level empty is not checked"
+  - expect: unknown
+    why: "level 2 only and no class B system, a train that leaves its ETCS level empty is asked for it (viaferra#1233)"
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
     train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56"]}
@@ -123,3 +123,28 @@ cases:
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/20> . <urn:etcs> era:etcsSystemCompatibility <http://data.europa.eu/949/concepts/etcs-system-compatibilities/20> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/30"], "etcsSystemCompatibility": ["http://data.europa.eu/949/concepts/etcs-system-compatibilities/30"]}
+  - expect: unknown
+    why: "level 2 only and nothing said about class B, a cab with ASFA and an empty ETCS level is asked for it (viaferra#1233)"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/02"]}
+  - expect: not_checked
+    why: "level 2 and a class B system, an empty ETCS level is not checked: class B decides"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/43> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/02"]}
+  - expect: not_checked
+    why: "level N and nothing said about class B, this line does not need ETCS"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/10> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/02"]}
+  - expect: not_checked
+    why: "level 2 only, a train with nothing for train protection at all is not checked"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00> .
+    train: {}
+  - expect: pass
+    why: "NTC on both sides: the ETCS level itself passes, class B decides on its own (viaferra#1238)"
+    track: |
+      <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/60> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/43> .
+    train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/60"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/02"]}

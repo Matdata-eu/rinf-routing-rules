@@ -286,9 +286,18 @@ and one that says "None" next to a real system is compared on the real system. T
 decide on their own whether the track needs ETCS: a level 2 track without class B fails a train
 without ETCS, and a track without an ETCS level stays unknown. Only where the track also states
 level N, 0 or NTC does it ask for no train protection at all, and then ETCS trains pass too. A
-train that leaves its ETCS level empty is not refused on a level 1 or 2 track without class B: the
-ETCS rule is not checked there, which is missing data (level B). Fill in the ETCS level, or pick
-"No ETCS installed", to get a real answer.
+train that states its class B systems and leaves its ETCS level empty is not refused on a level 1
+or 2 track that names no class B system: the result is unknown there (level B), and
+`rr:messageWhenEmpty` asks for the ETCS level or "No ETCS installed" (architect, viaferra#1233).
+Everywhere else an empty value is not checked.
+
+ETCS level NTC and level 0 leave the protection to the national system (`rr:leavesToGroup`;
+architect, viaferra#1238). A train that matches the track on those levels only passes the ETCS
+rule, but ETCS is then no alternative: the class B rule decides on its own. An NTC track with
+TBL1+ fails a cab with NTC and ASFA, and passes one with NTC and TBL1+. Where the track names no
+class B system, the class B rule is unknown, with the message of `rr:leavesToGroup`. A track that
+also has a level the train carries is run on that level, and one that says "None" for class B
+asks for no train protection, as above.
 
 `rr:allOf` joins rules of a group into one alternative, which counts as the worst of them (#175,
 as in RINF Atlas): the ETCS level and the ETCS system compatibility (`rr:allOf "etcs"`), so ETCS
@@ -319,8 +328,12 @@ evaluator:
   radio only (no such track on 25 Dec 2026); the evaluator fails it.
 - A track with another ETCS level and no class B value is unknown to the evaluator but left out
   by TripleTrail (no value of the train on either path).
-- A track with level 0 and another class B system fails a train without ETCS in the evaluator,
-  but TripleTrail routes it (level 0 is among the train's values).
+- A track with level N and another class B system fails a train without ETCS in the evaluator,
+  but TripleTrail routes it (level N is among the train's values).
+
+For a train with a class B system the values of `rr:leavesToGroup` (NTC and level 0) are not
+written. The network build marks the tracks that have one and name no class B system, which stay
+in the search, and so do the tracks with only ETCS for a train that leaves its ETCS level empty.
 
 `rr:noneFrom rule:energySupplySystem` (contact line type, regenerative brake, pantograph head, contact wire heights, maximum train current) names the rule whose
 `compat:noneValue` says the system is absent: a track without a value that states that none value

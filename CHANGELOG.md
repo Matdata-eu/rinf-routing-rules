@@ -15,6 +15,13 @@ Atlas vendor a tag.
 - `rr:BrakeFitted` ("Fitted, use not stated") for the magnetic track brake and the eddy current
   brake, and `rr:forPathValue`: what ERATV's plain true or false stands for (viaferra#1008).
 - `rr:groupNoneReason`: the sentence for a track that asks for none of a group's systems.
+- `rr:leavesToGroup`: ETCS level NTC and level 0 say nothing about the national system, so they no
+  longer stand in for class B. A cab with NTC and ASFA fails on a track with NTC and TBL1+; where
+  the track names no class B system the result is unknown (viaferra#1238).
+- `rr:messageWhenEmpty`: a train that states its class B systems and leaves ETCS empty is unknown
+  on a line with only ETCS, with a sentence that asks for the ETCS level (viaferra#1233).
+- `rr:withoutTrackLabel`: a track with ETCS level N says "no ETCS" in a finding instead of the
+  code 10.
 
 ### Changed
 - A track that says "None" for class B radio asks for no class B radio, so a train with one no
@@ -31,6 +38,10 @@ Atlas vendor a tag.
   locomotive meant that an overloaded wagon was not checked at all (viaferra#994).
 - `axleLoad` is checked next to the line category when the axle load is above what the train's own
   category allows, such as 25 t with D4 (22.5 t). New term: `rr:upTo` (viaferra#996).
+
+### Fixed
+- The text of the service input: without a service the freight train length is checked, and freight
+  on high-speed lines is not. It said that every rule applies.
 
 ## [1.2.0] - 2026-12-25
 
