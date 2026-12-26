@@ -101,7 +101,9 @@ register", and the ENE TSI (Regulation (EU) No 1301/2014, 4.2.14 (2)) refers to 
 strip of a TSI material (RINF's 20, 50 and 60) on a track whose list does not name it is unknown,
 with `rr:mayMatch`: RINF does not say that the track refuses it. A strip of any other material
 fails there. It is not a pass either, because the ENE TSI does not say that every line accepts
-both TSI materials.
+both TSI materials. ERATV's words that say carbon but not which kind ("Carbon", "Composite Carbon",
+"graphite carbon", "Carbon with metal", "Metallized carbon" and its other spellings) are unknown on
+every track: they can stand for a TSI material or for another one (viaferra#1248).
 
 **Pantograph head, 1950 mm** (viaferra#1290). RINF has three names for the 1950 mm Type 1 head: with
 non-insulated horns (compliant heads 10), with insulated horns (50) and without a horn type (other

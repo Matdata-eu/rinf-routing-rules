@@ -17,6 +17,8 @@ Atlas vendor a tag.
   250 km/h; 6.8 m on 1520 and 1524 mm) gives level C instead of E (viaferra#1312).
 
 ### Changed
+- A contact strip that ERATV only calls "Carbon", or another word that doesn't say which kind of
+  carbon, is for the infrastructure manager to check (level B) instead of refused (viaferra#1248).
 - ERATV's "Autonomous", "Not Fitted", "hybrid" and "None (for hauled passenger vehicles and special
   vehicles)" count as "not electrified" for a train: no power supply check (viaferra#1291).
 - The three names of the 1950 mm Type 1 pantograph head fit each other (viaferra#1290).
