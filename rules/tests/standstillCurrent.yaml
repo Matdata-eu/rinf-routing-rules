@@ -33,3 +33,8 @@ cases:
     track: |
       <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:notApplicable era:maxCurrentStandstillPantograph .
     train: {"standstillCurrent": 150}
+  - expect: not_applicable
+    why: "the same, written as the value (MÁV, viaferra#1126)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:maxCurrentStandstillPantograph "NOT APPLICABLE"^^xsd:integer .
+    train: {"standstillCurrent": 150}

@@ -137,7 +137,9 @@ class Checker:
                 prop, inverse = steps[-1]
                 if not inverse and any((n, said, prop) in data for n in self.walk(data, TRACK, steps[:-1])):
                     return said
-        return None
+        words = set(map(str, self.g.objects(r, RR.notApplicableValue)))  # said as a value
+        there = map(str, self.read(data, TRACK, self.g.value(r, COMPAT.edgePath))) if words else ()
+        return ERA.notApplicable if words & set(there) else None
 
     def implied(self, r, data: Graph, start, stated=None) -> list:
         """rr:impliedValue, where RINF does not state something about the parameter itself."""
@@ -162,9 +164,10 @@ class Checker:
 
     def track_values(self, r, data: Graph) -> list:
         void = set(self.g.objects(r, RR.unknownValue))
+        said = set(map(str, self.g.objects(r, RR.notApplicableValue)))
 
         def useful(values):
-            return [v for v in values if v not in void and not any(number(v) == number(x) is not None for x in void)]
+            return [v for v in values if v not in void and str(v) not in said and not any(number(v) == number(x) is not None for x in void)]
 
         features = self.features(r, data)
         if features is None:
@@ -516,6 +519,11 @@ class Checker:
                 text = self.say(r, RR.messageWhenMaybe)
                 text = text.format(edge=self.values(edge), vehicle=self.shown(r, own), setBy=self.set_by, element="this track")
                 return Finding(UNKNOWN, text=text, check=True, shape=found[1], edge=tuple(edge))
+            unnamed = set(g.objects(r, RR.unnamedValue))
+            if unnamed & set(self.read(data, TRACK, g.value(r, COMPAT.edgePath))):  # it may be the train's
+                text = self.say(r, RR.messageWhenUnnamed)
+                text = text.format(edge=self.values(edge), vehicle=self.shown(r, own), setBy=self.set_by, element="this track")
+                return Finding(UNKNOWN, text=text, check=True, shape=shape, edge=tuple(edge))
         by_design = not ok and self.reaches_design(r, own, data)
         return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge), by_design=by_design)
 

@@ -270,6 +270,9 @@ rule:energySupplySystem a compat:Rule ;
     # Supplies on board or along the train, which no contact line has: train heating, and the 24 V of
     # special vehicles. "1.2kV" stays: Hamburg's S-Bahn runs on it (architect, viaferra#1291).
     rr:unknownValue esse:3x400v-50hz, esse:1000V-ac-16-2-3hz, esse:1000v-ac-50hz, esse:1500v-ac-50hz, esse:three-phase ;
+    # MAV gives lines without wires the code N, which ERA's list does not have: all 107 contact lines
+    # with it are of the type "not electrified", which counts then (26 Dec 2026, viaferra#827).
+    rr:unknownValue ess:N ;
     rr:noneReason "The train has its own energy supply (diesel): it does not need an electrified line here"@en ;
     # RINF says "not electrified" with the contact line's type, without an energy supply system.
     # Most managers add that the energy supply system does not apply, which says the same, so the
@@ -337,6 +340,10 @@ rule:pantographHead a compat:Rule ;
     # head they are. 23,233 tracks state 80 (18,981 in Switzerland, 0085), nearly all without a TSI
     # head, 1,520 state 50 and 43 state 60 (25 Dec 2026).
     rr:unknownValue <http://data.europa.eu/949/concepts/compliant-pantograph-heads/40>, <http://data.europa.eu/949/concepts/other-pantograph-heads/90>, <http://data.europa.eu/949/concepts/other-pantograph-heads/50>, <http://data.europa.eu/949/concepts/other-pantograph-heads/60>, <http://data.europa.eu/949/concepts/other-pantograph-heads/80> ;
+    # Next to a head that has a name, such a code still says that the track accepts another one:
+    # about 3,450 tracks (25 Dec 2026), so a train with a third head is not refused (viaferra#1156).
+    rr:unnamedValue <http://data.europa.eu/949/concepts/other-pantograph-heads/50>, <http://data.europa.eu/949/concepts/other-pantograph-heads/60>, <http://data.europa.eu/949/concepts/other-pantograph-heads/80> ;
+    rr:messageWhenUnnamed "The track accepts {edge} and another pantograph head, given by a code that ERA's list does not have. It may be the train's {vehicle}: check with the infrastructure manager."@en ;
     # ERATV's own "1800 mm" is RINF's only head of that width, "1800 mm (NO,SE)" (ERA's code lists;
     # viaferra#1039: the IORE on Kiruna - Narvik).
     rr:valueAlias [ rr:value <http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40> ; rr:sameAs <http://data.europa.eu/949/concepts/other-pantograph-heads/30> ] ;
@@ -504,6 +511,8 @@ rule:standstillCurrent a compat:Rule ;
     compat:vehiclePath ( era:configDependentParameter era:maxCurrentStandstillPantograph ) ;
     compat:edgePath ( era:contactLineSystem era:maxCurrentStandstillPantograph ) ;
     compat:constraint sh:minInclusive ;
+    # MAV writes this on 2,245 contact lines: the limit is about direct current (viaferra#1126)
+    rr:notApplicableValue "NOT APPLICABLE" ;
     rr:noneFrom rule:energySupplySystem ;
     rr:missingReason "No contact line"@en ;
     rr:combineBy rr:Max ;
@@ -587,6 +596,8 @@ rule:raisedPantographs a compat:Rule ;
         rr:edgePart "up to {edge} km/h"@en ;
     ] ;
     rr:combineBy rr:Sum ;
+    rr:noneFrom rule:energySupplySystem ;
+    rr:missingReason "No contact line"@en ;
     rr:vehicleDefault 1 ;
     rr:category rr:Operational ;
     rr:scope rr:RaisedPantographs ;

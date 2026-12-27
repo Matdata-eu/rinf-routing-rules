@@ -12,11 +12,19 @@ Atlas vendor a tag.
 - `rr:edgePart` and `rr:vehiclePart`: a rule over records says what each side has. The raised pantographs
   finding now gives the number, distance and speed the track allows and those of the train
   (viaferra#1306).
+- `rr:unnamedValue` and `rr:messageWhenUnnamed`: where a track accepts a TSI pantograph head and one more
+  by a code that ERA's list doesn't have, a train with a third head is for the infrastructure manager
+  to check (level B) instead of refused (viaferra#1156).
+- `rr:notApplicableValue`: "NOT APPLICABLE" written as the current at standstill counts as RINF's own
+  statement, not as a missing value (viaferra#1126).
 - `rr:designLimit` and `rr:messageWhenDesignLimit`: a pantograph that stays below the track's stated
   maximum contact wire height but reaches the TSI's maximum design height (6.2 m; 5.3 m from
   250 km/h; 6.8 m on 1520 and 1524 mm) gives level C instead of E (viaferra#1312).
 
 ### Changed
+- A track without wires has no raised pantographs requirement to miss: the rule doesn't apply there
+  (viaferra#1126).
+- Hungary's energy supply code `N` on lines without wires counts as "not electrified" (viaferra#827).
 - A contact strip that ERATV only calls "Carbon", or another word that doesn't say which kind of
   carbon, is for the infrastructure manager to check (level B) instead of refused (viaferra#1248).
 - ERATV's "Autonomous", "Not Fitted", "hybrid" and "None (for hauled passenger vehicles and special

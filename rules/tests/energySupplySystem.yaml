@@ -143,3 +143,8 @@ cases:
     track: |
       <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/AC10> .
     train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/eratv/three-phase"]}
+  - expect: fail
+    why: "Hungary's code N on a contact line of the type not electrified (viaferra#827)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:c> . <urn:c> era:contactLineSystemType <http://data.europa.eu/949/concepts/contact-line-systems/40> ; era:energySupplySystem <http://data.europa.eu/949/concepts/energy-supply-systems/N> .
+    train: {"energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10"]}

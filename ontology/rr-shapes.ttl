@@ -24,6 +24,7 @@ rrsh:Rule a sh:NodeShape ;
         rrsh:paramGroup, rrsh:unit, rrsh:datatype, rrsh:requires, rrsh:impliedValue, rrsh:option,
         rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:withoutTrackLabel, rrsh:leavesToGroup, rrsh:messageWhenEmpty, rrsh:brakingDistance,
         rrsh:anyOf, rrsh:unknownValue, rrsh:noCheckValue, rrsh:noCheckReason, rrsh:groupNoneReason, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
+        rrsh:unnamedValue, rrsh:messageWhenUnnamed, rrsh:notApplicableValue,
         rrsh:valueFrom, rrsh:trafficCodes, rrsh:designLimit, rrsh:messageWhenDesignLimit .
 
 rrsh:checkMessage sh:path rr:checkMessage ;
@@ -334,6 +335,28 @@ rrsh:messageWhenMaybe sh:path rr:messageWhenMaybe ;
     sh:languageIn ( "en" ) ;
     sh:pattern "^(?:[^{}]|\\{(?:edge|vehicle|setBy|element)\\})*$" ;
     sh:message "rr:messageWhenMaybe is one English template; placeholders are {edge}, {vehicle}, {setBy} and {element}." .
+
+rrsh:unnamedValue sh:path rr:unnamedValue ;
+    sh:nodeKind sh:IRI ;
+    sh:sparql [
+        sh:prefixes rrsh: ;
+        sh:message "An rr:unnamedValue is an rr:unknownValue too, and its rule has sh:hasValue and an rr:messageWhenUnnamed." ;
+        sh:select """SELECT DISTINCT $this ?value WHERE { $this $PATH ?value .
+            FILTER ( NOT EXISTS { $this rr:unknownValue ?value } || NOT EXISTS { $this rr:messageWhenUnnamed ?t }
+                || NOT EXISTS { $this compat:constraint sh:hasValue } ) }"""
+    ] ;
+    sh:message "rr:unnamedValue is the IRI of a track value." .
+
+rrsh:messageWhenUnnamed sh:path rr:messageWhenUnnamed ;
+    sh:maxCount 1 ;
+    sh:datatype rdf:langString ;
+    sh:languageIn ( "en" ) ;
+    sh:pattern "^(?:[^{}]|\\{(?:edge|vehicle|setBy|element)\\})*$" ;
+    sh:message "rr:messageWhenUnnamed is one English template; placeholders are {edge}, {vehicle}, {setBy} and {element}." .
+
+rrsh:notApplicableValue sh:path rr:notApplicableValue ;
+    sh:datatype xsd:string ;
+    sh:message "rr:notApplicableValue is a plain text." .
 
 rrsh:unknownValue sh:path rr:unknownValue ;
     sh:nodeKind sh:IRIOrLiteral ;
