@@ -96,6 +96,7 @@ def test_four_cases(key):
 def test_messages_render_with_both_values(key):
     rule = _rule(key)
     values = {"edge": "EDGE", "vehicle": "TRAIN", "setBy": "Wagon 12", "element": "track 1"}
+    values |= {"edgeParts": "EDGE", "vehicleParts": "TRAIN"}
     msg = next(m for m in RULES.objects(rule, SH.message) if m.language == "en")
     text = str(msg).format_map(values)
     yes_no = (
@@ -110,9 +111,9 @@ def test_messages_render_with_both_values(key):
         # the train's side is a deceleration or a declared distance: the estimate's note names it (#316)
         assert "EDGE" in text
     elif len(list(RULES.objects(rule, COMPAT.field))) > 1:
-        # a record compares several values at once (raised pantographs and their spacing): a bare list
-        # of them reads as nonsense, so the sentence says what is not allowed
-        assert "TRAIN" in text and "Wagon 12" in text
+        # a record compares several values at once (raised pantographs and their spacing): each has its
+        # part in the sentence, for a bare list of them reads as nonsense
+        assert "{edgeParts}" in msg and "{vehicleParts}" in msg and "Wagon 12" in text
     else:
         assert "EDGE" in text and "TRAIN" in text
     missing = next(m for m in RULES.objects(rule, RR.messageWhenMissing) if m.language == "en")

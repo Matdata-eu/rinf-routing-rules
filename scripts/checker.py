@@ -66,6 +66,7 @@ class Finding:
     up_to: float | None = None
     by_design: bool = False  # rr:designLimit: below the stated maximum, not below the design's
     waived: bool = False  # rr:noCheckValue: the track declares that no check is needed
+    parts: dict = field(default_factory=dict)  # the message's {edgeParts} and {vehicleParts}
 
 
 def number(v) -> float | None:
@@ -305,6 +306,28 @@ class Checker:
         fields = [n for n in self.g.objects(r, COMPAT.field) if self.g.value(n, RR.key) is None]
         return list(dict.fromkeys(v for x in records for n in fields for v in self.read(data, x, self.g.value(n, COMPAT.edgePath))))
 
+    def parts(self, r, data: Graph, records: list, train: dict, own: list) -> dict[str, str]:
+        """{edgeParts} and {vehicleParts} of a message: what each record allows, and what the train has."""
+        g = self.g
+        nodes = sorted([*g.objects(r, COMPAT.field), *g.objects(r, COMPAT.selectBy)], key=lambda n: number(g.value(n, SH.order)) or 0)
+
+        def one(x) -> str:
+            out = []
+            for n in nodes:
+                void = set(map(number, g.objects(n, RR.unknownValue)))
+                vals = [v for v in self.read(data, x, g.value(n, COMPAT.edgePath)) if number(v) not in void]
+                if vals and (n, RR.edgePart, None) in g:
+                    out.append(self.say(n, RR.edgePart).format(edge=self.values(vals)))
+            return ", ".join(out)
+
+        said = []
+        for n in nodes:
+            key = g.value(n, RR.key)
+            vals = own if key is None else train.get(str(key), [])
+            if vals and (n, RR.vehiclePart, None) in g:
+                said.append(self.say(n, RR.vehiclePart).format(vehicle=self.values(vals)))
+        return {"edgeParts": "; or ".join(sorted({one(x) for x in records} - {""})), "vehicleParts": ", ".join(said)}
+
     def records_check(self, r, data: Graph, train: dict, own: list) -> Finding:
         """compat:field: one of the track's records (load capabilities, raised pantographs) at the
         train's speed allows the train. The speed is capped at the track's (rr:capPath)."""
@@ -361,9 +384,10 @@ class Checker:
         if doubtful and (found := judge(doubtful, False))[0]:
             return Finding(UNKNOWN, shape=found[1], edge=tuple(self.record_values(r, data, doubtful)), text=unstated)
         slower = [max(speeds(x)) for x in records if x not in here and judge([x], False)[0]]
+        said = self.parts(r, data, here or records, train, own)
         if not here and slower:  # RINF allows the train up to a lower speed: run slower
-            return Finding(FAIL, shape=shape, edge=edge, up_to=max(slower))
-        return Finding(FAIL, shape=shape, edge=edge, note="" if doubtful else unstated)
+            return Finding(FAIL, shape=shape, edge=edge, up_to=max(slower), parts=said)
+        return Finding(FAIL, shape=shape, edge=edge, note="" if doubtful else unstated, parts=said)
 
     def braking(self, r, data: Graph, train: dict, own: list) -> Finding:
         """rr:brakingDistance (docs/rules.md, "Braking distance"): arithmetic, so no shape."""
@@ -659,7 +683,7 @@ class Checker:
                 text = f"On the track: {edge}{on_track}. On the train: {vehicle}{unit}. That fits."
             f = replace(f, text=text, site=True)
         elif f.result == FAIL:
-            text = self.say(r, RR.messageWhenDesignLimit if f.by_design else SH.message).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track")
+            text = self.say(r, RR.messageWhenDesignLimit if f.by_design else SH.message).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track", **f.parts)
             f = replace(f, text=text)
         if f.up_to is not None:
             f = replace(f, note=f"It fits at up to {f.up_to:g} km/h.")

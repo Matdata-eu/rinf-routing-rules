@@ -28,3 +28,5 @@ def test_case(key, case):
     assert found.result == case["expect"], f"{case['why']}: {found}"
     if "level" in case:
         assert found.level == case["level"], f"{case['why']}: {found}"
+    if "says" in case:
+        assert found.text == case["says"]
