@@ -6,6 +6,10 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Changed
+- The message of a pantograph that reaches the TSI's maximum design height calls the train's height its
+  pantograph's declared range, which is what ERATV states (viaferra#1312).
+
 ## [1.4.0] - 2026-12-27
 
 ### Added
