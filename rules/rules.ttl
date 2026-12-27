@@ -883,6 +883,7 @@ rule:lineCategory a compat:Rule ;
         rr:capPath era:maximumPermittedSpeed ;
         rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
         rr:messageWhenMissing "RINF does not state the speed of this load capability."@en ;
+        rr:whenSlower rule:loadSpeedForPassengers ;
     ] ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
@@ -918,6 +919,7 @@ rule:axleLoad a compat:Rule ;
         rr:capPath era:maximumPermittedSpeed ;
         rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
         rr:messageWhenMissing "RINF does not state the speed of this load capability."@en ;
+        rr:whenSlower rule:loadSpeedForPassengers ;
     ] ;
     # EN 15528 places a vehicle by its axle load, mass per metre and axle spacing, and does not
     # apply to an assessment on axle load alone (rinf-atlas#166)
@@ -965,6 +967,7 @@ rule:massPerMetre a compat:Rule ;
         rr:capPath era:maximumPermittedSpeed ;
         rr:unknownValue 0 ;  # RINF has 0 where no speed is given (viaferra#820)
         rr:messageWhenMissing "RINF does not state the speed of this load capability."@en ;
+        rr:whenSlower rule:loadSpeedForPassengers ;
     ] ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
@@ -974,6 +977,13 @@ rule:massPerMetre a compat:Rule ;
     rr:checkMessage "Specific check needed: the infrastructure manager names structure check locations here ({check})."@en ;
     sh:message "The track's line category {edge} allows less than the train's mass per metre of {vehicle} t/m, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no load capability for this track."@en .
+
+# The speed RINF gives with a load capability is the one for wagons loaded to that category. Whether a
+# lighter passenger train may run faster there, RINF does not say, so it is unknown, not an operational
+# fail as for freight (architect, viaferra#1083).
+rule:loadSpeedForPassengers
+    rr:forService rr:PassengerService ;
+    rr:messageWhenSlower "RINF gives {edge} only up to {upTo} km/h and the train runs at up to {speed} km/h here. Ask the infrastructure manager for the category at that speed."@en .
 
 # EN 15528 line categories: maximum axle load (t) and mass per metre (t/m). D4xL ranks as D4.
 lclc:10  rule:maxAxleLoad 16.0 ; rule:maxMassPerMetre 5.0 .

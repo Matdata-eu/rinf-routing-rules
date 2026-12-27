@@ -442,7 +442,10 @@ out, so the filter compares every record and lets a track pass that the evaluato
 When no record applies at that speed but a record at a lower speed allows the train, RINF permits
 the load up to that speed: the rule fails as Operational (level C), with the message "Compatible
 up to X km/h.", `passes_with` `speed_at_most` X and the mitigation `replan_train` (architect,
-#383). With no record that allows the train at any speed it fails as the rule's category says.
+#383). For a passenger train (`rr:forService` in the sub-rule's `rr:whenSlower`) the result is unknown
+there instead (level B): the speed is the one for wagons loaded to that category, and RINF does not say
+whether a lighter train may run faster (architect, viaferra#1083). It counts as judged, so the axle load
+is not checked on its own beside the line category. With no record that allows the train at any speed it fails as the rule's category says.
 A record at the train's speed that does not allow it stays a fail of the rule's own category.
 RINF has a speed of 0 on many records (about 47,000 tracks' load capabilities). It means that no
 speed is given (`rr:unknownValue 0` on the sub-rule), so the record applies at any speed, like a

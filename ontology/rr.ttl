@@ -432,6 +432,15 @@ rr:checkMessage a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
 rr:capPath a owl:ObjectProperty ;
     rdfs:label "cap path" ;
     rdfs:comment "On a compat:selectBy: a SHACL path from the track (the rule's focus, not the record) to a number that caps the train value the records are selected by. With the train's maximum speed and era:maximumPermittedSpeed, the records at the lower of the two apply: a train never runs faster than the track allows (architect, rinf-atlas#176). Read by the planner's evaluator; the TripleTrail rule graphs leave such a compat:selectBy out, so the filter compares every record and stays permissive." .
+rr:whenSlower a owl:ObjectProperty ;
+    rdfs:label "when slower" ;
+    rdfs:comment "On a compat:selectBy with a speed: a node [ rr:forService s ; rr:messageWhenSlower text ]. Where no record holds at the train's speed and one at a lower speed allows the train, the result is unknown for a train with service s, with that text; for any other train it is an operational fail. A train that no record allows at any speed fails as usual (architect, viaferra#1083)." .
+rr:forService a owl:ObjectProperty ;
+    rdfs:label "for service" ;
+    rdfs:comment "The service (rr:PassengerService or rr:FreightService) of the trains a node is about, compared with the train's rr:Input with rr:key service. A train without a service is not one of them." .
+rr:messageWhenSlower a owl:AnnotationProperty ;
+    rdfs:label "message when slower" ;
+    rdfs:comment "The message of an rr:whenSlower, a language-tagged template: {edge} is the track's value, {upTo} the highest speed at which it allows the train and {speed} the speed the train runs at there." .
 
 # ---- trains, plans and the rest: classes only for now (see docs/architecture.md) ----
 
