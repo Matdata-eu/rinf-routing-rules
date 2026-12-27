@@ -88,3 +88,18 @@ cases:
     track: |
       <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20> .
     train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/70"]}
+  - expect: unknown
+    why: ERATV's "Carbon" doesn't say which kind, on a track that lists plain carbon and impregnated carbon (Paris-Nord)
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20>, <http://data.europa.eu/949/concepts/contact-strip-materials/50> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon"]}
+  - expect: unknown
+    why: ERATV's "Metallized carbon" on a track that lists only carbon with cladded copper
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/70> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/eratv/metallized-carbon"]}
+  - expect: pass
+    why: a train that also has plain carbon passes where the track lists it
+    track: |
+      <urn:track> era:contactStripMaterial <http://data.europa.eu/949/concepts/contact-strip-materials/20> .
+    train: {"contactStripMaterial": ["http://data.europa.eu/949/concepts/contact-strip-materials/eratv/carbon", "http://data.europa.eu/949/concepts/contact-strip-materials/20"]}
