@@ -83,3 +83,18 @@ cases:
       <urn:track> era:trackLoadCapability <urn:lc> . <urn:lc> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 100 .
     train: {"axleLoad": 21}
     incomplete: true
+  - expect: unknown
+    why: a passenger train above the speed RINF gives with the category (viaferra#1083)
+    track: |
+      <urn:track> era:trackLoadCapability <urn:d4> . <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 120 .
+    train: {"axleLoad": 21.5, "maxSpeed": 200, "service": ["http://w3id.org/rinf-routing/ns#PassengerService"]}
+  - expect: fail
+    why: a freight train above that speed, which has to run slower
+    track: |
+      <urn:track> era:trackLoadCapability <urn:d4> . <urn:d4> era:loadCapabilityLineCategory lclc:90 ; era:loadCapabilitySpeed 120 .
+    train: {"axleLoad": 21.5, "maxSpeed": 200, "service": ["http://w3id.org/rinf-routing/ns#FreightService"]}
+  - expect: fail
+    why: a passenger train that the track allows at no speed
+    track: |
+      <urn:track> era:trackLoadCapability <urn:c2> . <urn:c2> era:loadCapabilityLineCategory lclc:40 ; era:loadCapabilitySpeed 120 .
+    train: {"axleLoad": 22, "maxSpeed": 200, "service": ["http://w3id.org/rinf-routing/ns#PassengerService"]}

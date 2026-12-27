@@ -361,3 +361,11 @@ rrsh:notApplicableValue sh:path rr:notApplicableValue ;
 rrsh:unknownValue sh:path rr:unknownValue ;
     sh:nodeKind sh:IRIOrLiteral ;
     sh:message "rr:unknownValue is an IRI or a literal: a track value that says nothing." .
+
+rrsh:WhenSlower a sh:NodeShape ;
+    sh:targetObjectsOf rr:whenSlower ;
+    sh:property [ sh:path rr:forService ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( rr:PassengerService rr:FreightService ) ] ,
+        [ sh:path rr:messageWhenSlower ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype rdf:langString ; sh:languageIn ( "en" ) ;
+          sh:pattern "^(?:[^{}]|\\{(?:edge|upTo|speed)\\})*$" ] ,
+        [ sh:path [ sh:inversePath rr:whenSlower ] ; sh:nodeKind sh:BlankNodeOrIRI ; sh:node [ sh:property [ sh:path compat:edgePath ; sh:minCount 1 ] ] ] ;
+    sh:message "An rr:whenSlower, on a compat:selectBy, has one rr:forService and one English rr:messageWhenSlower; its placeholders are {edge}, {upTo} and {speed}." .

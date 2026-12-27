@@ -389,6 +389,13 @@ class Checker:
         slower = [max(speeds(x)) for x in records if x not in here and judge([x], False)[0]]
         said = self.parts(r, data, here or records, train, own)
         if not here and slower:  # RINF allows the train up to a lower speed: run slower
+            for node in g.objects(select, RR.whenSlower):  # or unknown, for the trains of one service
+                if g.value(node, RR.forService) in train.get("service", []):
+                    text = self.say(node, RR.messageWhenSlower)
+                    best = [x for x in records if x not in here and max(speeds(x)) == max(slower) and judge([x], False)[0]]
+                    named = tuple(self.record_values(r, data, best))
+                    text = text.format(edge=self.values(named), upTo=f"{max(slower):g}", speed=f"{speed:g}")
+                    return Finding(UNKNOWN, shape=shape, edge=named, text=text, up_to=max(slower))
             return Finding(FAIL, shape=shape, edge=edge, up_to=max(slower), parts=said)
         return Finding(FAIL, shape=shape, edge=edge, note="" if doubtful else unstated, parts=said)
 
@@ -468,6 +475,11 @@ class Checker:
         limits = [float(x) for v in others for x in g.objects(v, prop)] if prop is not None else []
         return bool(limits and own) and max(map(float, own)) > max(limits)
 
+    def judged(self, f: Finding) -> bool:
+        """The rule compared the train with the track; a passenger train above the speed RINF gives
+        is unknown and still compared (rr:whenSlower)."""
+        return f.result in (PASS, FAIL) or f.up_to is not None
+
     def judge(self, key: str, data: Graph, train: dict) -> Finding:
         """The rule on its own, before the alternatives of its group."""
         g, r = self.g, self.by_key[key]
@@ -477,7 +489,7 @@ class Checker:
         for node in g.objects(r, RR.notApplicableWhen):
             other = g.value(node, RR.rule)
             if other is not None:  # the line category is checked instead of the axle load
-                excluded = not self.above(node, own, train) and self.judge(str(g.value(other, RR.key)), data, train).result in (PASS, FAIL)
+                excluded = not self.above(node, own, train) and self.judged(self.judge(str(g.value(other, RR.key)), data, train))
             else:
                 excluded = g.value(node, RR.value) in train.get(str(g.value(node, RR.key)), [])
             if excluded:
