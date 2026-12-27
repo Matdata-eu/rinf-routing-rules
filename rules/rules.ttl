@@ -450,7 +450,7 @@ rule:maximumContactWireHeight a compat:Rule ;
     rr:designLimit [ sh:order 1 ; rr:value 6.8 ; rr:path era:wheelSetGauge ; rr:when gauge:40, gauge:50 ] ,
         [ sh:order 2 ; rr:value 5.3 ; rr:path era:maximumPermittedSpeed ; rr:from 250 ] ,
         [ sh:order 3 ; rr:value 6.2 ] ;
-    rr:messageWhenDesignLimit "RINF gives up to {edge} m for this line; the train reaches {vehicle} m, at least the TSI's maximum design height. Check with the infrastructure manager."@en ;
+    rr:messageWhenDesignLimit "RINF gives up to {edge} m for this line; the pantograph's declared range ends at {vehicle} m, at least the TSI's maximum design height. Check with the infrastructure manager."@en ;
     sh:message "The contact wire here is up to {edge} m high and the pantograph reaches {vehicle} m, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no maximum contact wire height for this track."@en .
 

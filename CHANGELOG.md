@@ -19,7 +19,8 @@ Atlas vendor a tag.
   statement, not as a missing value (viaferra#1126).
 - `rr:designLimit` and `rr:messageWhenDesignLimit`: a pantograph that stays below the track's stated
   maximum contact wire height but reaches the TSI's maximum design height (6.2 m; 5.3 m from
-  250 km/h; 6.8 m on 1520 and 1524 mm) gives level C instead of E (viaferra#1312).
+  250 km/h; 6.8 m on 1520 and 1524 mm) gives level C instead of E. The message calls the train's height
+  its pantograph's declared range, which is what ERATV states (viaferra#1312).
 - `rr:whenSlower`, `rr:forService` and `rr:messageWhenSlower`: a passenger train above the speed that
   RINF gives with the track's load capability is for the infrastructure manager to check (level B), no
   longer an operational fail (level C). Freight stays level C (viaferra#1083).
