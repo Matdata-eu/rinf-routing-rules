@@ -6,6 +6,8 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+## [1.4.0] - 2026-12-27
+
 ### Added
 - Inputs `tareMass`, `loadMass` and `axleCount` of a vehicle, which no rule reads: the planner makes
   the train's gross mass of them (viaferra#1307).
