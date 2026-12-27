@@ -38,3 +38,44 @@ cases:
     track: |
       <urn:track> era:trackId "1" .
     train: {"maximumContactWireHeight": 6.5, "energySupplySystem": ["http://data.europa.eu/949/concepts/energy-supply-systems/AC10", "http://data.europa.eu/949/concepts/contact-line-systems/40"]}
+  - expect: fail
+    level: C
+    why: "reaches the TSI's 6.2 m design height, below RINF's 6.3 m (viaferra#1312)"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:maximumContactWireHeight 6.3 .
+    train: {"maximumContactWireHeight": 6.2}
+  - expect: fail
+    level: E
+    why: "below the design height"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:maximumContactWireHeight 6.3 .
+    train: {"maximumContactWireHeight": 6.0}
+  - expect: pass
+    why: "above RINF's maximum"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> . <urn:cls> era:maximumContactWireHeight 6.3 .
+    train: {"maximumContactWireHeight": 6.5}
+  - expect: fail
+    level: C
+    why: "from 250 km/h the design height is 5.3 m"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> ; era:maximumPermittedSpeed 250 . <urn:cls> era:maximumContactWireHeight 5.5 .
+    train: {"maximumContactWireHeight": 5.3}
+  - expect: fail
+    level: E
+    why: "5.3 m is not enough on a slower line"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> ; era:maximumPermittedSpeed 200 . <urn:cls> era:maximumContactWireHeight 5.5 .
+    train: {"maximumContactWireHeight": 5.3}
+  - expect: fail
+    level: E
+    why: "on 1520 mm the design height is 6.8 m"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> ; era:wheelSetGauge <http://data.europa.eu/949/concepts/nominal-track-gauges/40> . <urn:cls> era:maximumContactWireHeight 6.9 .
+    train: {"maximumContactWireHeight": 6.5}
+  - expect: fail
+    level: C
+    why: "and 6.8 m reaches it"
+    track: |
+      <urn:track> era:contactLineSystem <urn:cls> ; era:wheelSetGauge <http://data.europa.eu/949/concepts/nominal-track-gauges/40> . <urn:cls> era:maximumContactWireHeight 6.9 .
+    train: {"maximumContactWireHeight": 6.8}

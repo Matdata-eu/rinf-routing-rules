@@ -26,3 +26,5 @@ CASES = [
 def test_case(key, case):
     found = CHECKER.check(key, case["track"], case["train"], incomplete=case.get("incomplete", False))
     assert found.result == case["expect"], f"{case['why']}: {found}"
+    if "level" in case:
+        assert found.level == case["level"], f"{case['why']}: {found}"

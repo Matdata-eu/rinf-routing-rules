@@ -1,4 +1,4 @@
-# Temperature range (ported from RINF Atlas): the train's EN 50125-1 range covers the track's.
+# Temperature range (ported from RINF Atlas): a range of each vehicle covers the track's.
 rule: temperatureRange
 cases:
   - expect: pass
@@ -26,8 +26,18 @@ cases:
     track: |
       <urn:track> era:temperatureRange <http://data.europa.eu/949/concepts/temperature-ranges/20> .
     train: {"temperatureRange": ["http://data.europa.eu/949/concepts/temperature-ranges/40"]}
+  - expect: pass
+    why: "a vehicle with T1 and T2 fits a T2 track: one of its ranges is enough (viaferra#1286)"
+    track: |
+      <urn:track> era:temperatureRange <http://data.europa.eu/949/concepts/temperature-ranges/20> .
+    train: {"temperatureRange": ["http://data.europa.eu/949/concepts/temperature-ranges/10", "http://data.europa.eu/949/concepts/temperature-ranges/20"]}
+  - expect: pass
+    why: "and a T1 track"
+    track: |
+      <urn:track> era:temperatureRange <http://data.europa.eu/949/concepts/temperature-ranges/10> .
+    train: {"temperatureRange": ["http://data.europa.eu/949/concepts/temperature-ranges/10", "http://data.europa.eu/949/concepts/temperature-ranges/20"]}
   - expect: fail
-    why: a train of a T2 and a T3 vehicle covers only what both cover, T1 not T3
+    why: "T1 and T2 do not cover T3"
     track: |
       <urn:track> era:temperatureRange <http://data.europa.eu/949/concepts/temperature-ranges/30> .
-    train: {"temperatureRange": ["http://data.europa.eu/949/concepts/temperature-ranges/20", "http://data.europa.eu/949/concepts/temperature-ranges/30"]}
+    train: {"temperatureRange": ["http://data.europa.eu/949/concepts/temperature-ranges/10", "http://data.europa.eu/949/concepts/temperature-ranges/20"]}

@@ -208,3 +208,13 @@ cases:
     track: |
       <urn:track> era:etcs <urn:etcs> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/30> . <urn:etcs> era:etcsLevelType <http://data.europa.eu/949/concepts/etcs-levels/60> . <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/43> .
     train: {"etcsLevel": ["http://data.europa.eu/949/concepts/etcs-levels/30", "http://data.europa.eu/949/concepts/etcs-levels/60"], "protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/02"]}
+  - expect: not_checked
+    why: "SIFA is a vigilance device, no train protection (viaferra#1293)"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/SIFA"]}
+  - expect: pass
+    why: "PZB 90 counts, whatever else ERATV lists"
+    track: |
+      <urn:track> era:protectionLegacySystem <http://data.europa.eu/949/concepts/train-protection-legacy-systems/56> .
+    train: {"protectionLegacySystem": ["http://data.europa.eu/949/concepts/train-protection-legacy-systems/56", "http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/EBULA"]}

@@ -64,6 +64,7 @@ class Finding:
     shape: str = field(default="", repr=False)
     edge: tuple = ()
     up_to: float | None = None
+    by_design: bool = False  # rr:designLimit: below the stated maximum, not below the design's
     waived: bool = False  # rr:noCheckValue: the track declares that no check is needed
 
 
@@ -221,9 +222,11 @@ class Checker:
         return values + sorted(set(more) - set(values))
 
     def own(self, r, train: dict) -> list:
-        """The train's values for the rule: under its key, or those of its rr:valueFrom input."""
+        """The train's values for the rule: under its key, or those of its rr:valueFrom input. A term
+        that says nothing (rr:unknownValue) is no value."""
         source = self.g.value(r, RR.valueFrom)
-        return train.get(str(self.g.value(source if source is not None else r, RR.key)), [])
+        void = {v for v in self.g.objects(r, RR.unknownValue) if isinstance(v, URIRef)} - set(self.g.objects(r, COMPAT.noneValue))
+        return [v for v in train.get(str(self.g.value(source if source is not None else r, RR.key)), []) if v not in void]
 
     def options(self, r, own: list) -> list:
         source = self.g.value(r, RR.valueFrom)
@@ -489,7 +492,20 @@ class Checker:
                 text = self.say(r, RR.messageWhenMaybe)
                 text = text.format(edge=self.values(edge), vehicle=self.shown(r, own), setBy=self.set_by, element="this track")
                 return Finding(UNKNOWN, text=text, check=True, shape=found[1], edge=tuple(edge))
-        return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge))
+        by_design = not ok and self.reaches_design(r, own, data)
+        return Finding(PASS if ok else FAIL, shape=shape, edge=tuple(edge), by_design=by_design)
+
+    def reaches_design(self, r, own: list, data: Graph) -> bool:
+        """rr:designLimit: the train's value is at least what the line is designed for."""
+        g = self.g
+        for node in sorted(g.objects(r, RR.designLimit), key=lambda n: number(g.value(n, SH.order))):
+            path, least = g.value(node, RR.path), number(g.value(node, RR["from"]))
+            there = [] if path is None else self.read(data, TRACK, path)
+            if path is None or set(there) & set(g.objects(node, RR.when)) or (
+                least is not None and any(n >= least for n in map(number, there) if n is not None)
+            ):
+                return min(map(number, own)) >= number(g.value(node, RR.value))
+        return False
 
     def asks_nothing(self, r, edge: list) -> bool:
         """rr:trackNoneReason: the track states only that the system is absent."""
@@ -643,7 +659,7 @@ class Checker:
                 text = f"On the track: {edge}{on_track}. On the train: {vehicle}{unit}. That fits."
             f = replace(f, text=text, site=True)
         elif f.result == FAIL:
-            text = self.say(r, SH.message).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track")
+            text = self.say(r, RR.messageWhenDesignLimit if f.by_design else SH.message).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track")
             f = replace(f, text=text)
         if f.up_to is not None:
             f = replace(f, note=f"It fits at up to {f.up_to:g} km/h.")
@@ -660,7 +676,7 @@ class Checker:
         switch = g.value(r, RR.technicalUnless)
         if switch is not None and train.get(str(g.value(switch, RR.key))) == [Literal(False)]:
             return "E"
-        if f.up_to is not None or g.value(r, RR.category) == RR.Operational:
+        if f.up_to is not None or f.by_design or g.value(r, RR.category) == RR.Operational:
             return "C"
         return "D" if g.value(r, RR.derogable) == TRUE else "E"
 

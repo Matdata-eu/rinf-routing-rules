@@ -43,6 +43,11 @@ PREFIX country: <http://publications.europa.eu/resource/authority/country/>
 PREFIX clbe:   <http://data.europa.eu/949/concepts/train-protection-legacy-systems/eratv/>
 PREFIX opcw:   <http://data.europa.eu/949/concepts/other-protection-control-warning/>
 PREFIX cls:    <http://data.europa.eu/949/concepts/contact-line-systems/>
+PREFIX ess:    <http://data.europa.eu/949/concepts/energy-supply-systems/>
+PREFIX esse:   <http://data.europa.eu/949/concepts/energy-supply-systems/eratv/>
+PREFIX cph:    <http://data.europa.eu/949/concepts/compliant-pantograph-heads/>
+PREFIX oph:    <http://data.europa.eu/949/concepts/other-pantograph-heads/>
+PREFIX gauge:  <http://data.europa.eu/949/concepts/nominal-track-gauges/>
 
 # ---- gauge and dimensions ----
 
@@ -201,19 +206,18 @@ rule:minimumHorizontalRadius a compat:Rule ;
 
 rule:temperatureRange a compat:Rule ;
     rdfs:label "Temperature range"@en ;
-    rdfs:comment "The EN 50125-1 temperature range the train is designed for covers the track's, as in RINF Atlas (TSI OPE Appendix D1): T1 -25 to +40 °C, T2 -40 to +35 °C, T3 -25 to +45 °C, TRX -40 to +50 °C. A range covers the ranges that lie within it."@en ;
+    rdfs:comment "One of the temperature ranges each vehicle is designed for covers the track's: T1 -25 to +40 °C, T2 -40 to +35 °C, T3 -25 to +45 °C, Tx (TRX) -40 to +50 °C. A range covers the ranges that lie within it."@en ;
     rr:key "temperatureRange" ;
     rr:order 130 ;
     rr:paramGroup "Climate"@en ;
     rr:group "gauge" ;
     compat:vehiclePath era:temperatureRange ;
     compat:edgePath era:temperatureRange ;
-    compat:constraint sh:in ;
-    rr:option [ rr:choice tr:10 ; rdfs:label "T1 (-25 to +40 °C)"@en ; sh:order 1 ; rr:matches tr:10 ] ,
-        [ rr:choice tr:20 ; rdfs:label "T2 (-40 to +35 °C)"@en ; sh:order 2 ; rr:matches tr:20 ] ,
-        [ rr:choice tr:30 ; rdfs:label "T3 (-25 to +45 °C)"@en ; sh:order 3 ; rr:matches tr:10, tr:30 ] ,
-        [ rr:choice tr:40 ; rdfs:label "TRX (-40 to +50 °C)"@en ; sh:order 4 ; rr:matches tr:10, tr:20, tr:30, tr:40 ] ;
-    rr:combineBy rr:Union ;
+    compat:constraint sh:hasValue ;
+    # A vehicle meets the TSI "within one (or several) of the temperature ranges" T1, T2 and T3
+    # (Regulation (EU) No 1302/2014, 4.2.6.1.1 (1)): any range it has is enough for the track, and
+    # every vehicle of the train needs one (architect, viaferra#1286).
+    rr:alsoFits [ rr:value tr:30 ; rr:fits tr:10 ] , [ rr:value tr:40 ; rr:fits tr:20, tr:30 ] ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:ReplanTrain, rr:OtherRoute ;
@@ -258,7 +262,14 @@ rule:energySupplySystem a compat:Rule ;
     compat:vehiclePath era:energySupplySystem ;
     compat:edgePath ( era:contactLineSystem era:energySupplySystem ) ;
     compat:constraint sh:hasValue ;
-    compat:noneValue <http://data.europa.eu/949/concepts/contact-line-systems/40> ;
+    # ERATV names a train that takes nothing from a contact line in four ways of its own. "hybrid" names no
+    # voltage: a vehicle that also runs under wires lists its electric systems next to it, and is
+    # bi-mode then (architect, viaferra#1291).
+    compat:noneValue cls:40, esse:autonomous, esse:hybrid, ess:notFitted,
+        esse:none-for-hauled-passenger-vehicles-and-special-vehicles ;
+    # Supplies on board or along the train, which no contact line has: train heating, and the 24 V of
+    # special vehicles. "1.2kV" stays: Hamburg's S-Bahn runs on it (architect, viaferra#1291).
+    rr:unknownValue esse:3x400v-50hz, esse:1000V-ac-16-2-3hz, esse:1000v-ac-50hz, esse:1500v-ac-50hz, esse:three-phase ;
     rr:noneReason "The train has its own energy supply (diesel): it does not need an electrified line here"@en ;
     # RINF says "not electrified" with the contact line's type, without an energy supply system.
     # Most managers add that the energy supply system does not apply, which says the same, so the
@@ -329,6 +340,14 @@ rule:pantographHead a compat:Rule ;
     # ERATV's own "1800 mm" is RINF's only head of that width, "1800 mm (NO,SE)" (ERA's code lists;
     # viaferra#1039: the IORE on Kiruna - Narvik).
     rr:valueAlias [ rr:value <http://data.europa.eu/949/concepts/compliant-pantograph-heads/eratv/40> ; rr:sameAs <http://data.europa.eu/949/concepts/other-pantograph-heads/30> ] ;
+    # 1950 mm Type 1 is one geometry under three names: with non-insulated horns (cph:10), with
+    # insulated horns (cph:50) and without saying which (oph:130). Its horns decide nothing:
+    # "Insulated or non-insulated materials for the horns are both permitted." (Regulation (EU) No
+    # 1302/2014, 4.2.8.2.9.2.2 (2)). Type 2 (oph:10) and Poland's 1950 mm (oph:20) are other
+    # geometries and fit only themselves (architect, viaferra#1290).
+    rr:alsoFits [ rr:value cph:10 ; rr:fits cph:50, oph:130 ] ,
+        [ rr:value cph:50 ; rr:fits cph:10, oph:130 ] ,
+        [ rr:value oph:130 ; rr:fits cph:10, cph:50 ] ;
     rr:noneFrom rule:energySupplySystem ;
     rr:missingReason "No contact line"@en ;
     rr:category rr:Technical ; rr:derogable false ;
@@ -407,6 +426,15 @@ rule:maximumContactWireHeight a compat:Rule ;
     rr:category rr:Technical ; rr:derogable false ;
     rr:scope rr:RaisedPantographs ;
     rr:mitigation rr:TractionChange, rr:OtherRoute ;
+    # RINF gives the highest wire of the whole section, often one level crossing. The ENE TSI
+    # (Regulation (EU) No 1301/2014, table 4.2.9.1) designs a line's wire no higher than 6.2 m, 5.3 m
+    # from 250 km/h, and 6.8 m on the 1520 mm system (4.2.9.1 (4)). A pantograph that reaches that far
+    # suits a line built to the TSI, so the rest is for the infrastructure manager to judge
+    # (architect, viaferra#1312).
+    rr:designLimit [ sh:order 1 ; rr:value 6.8 ; rr:path era:wheelSetGauge ; rr:when gauge:40, gauge:50 ] ,
+        [ sh:order 2 ; rr:value 5.3 ; rr:path era:maximumPermittedSpeed ; rr:from 250 ] ,
+        [ sh:order 3 ; rr:value 6.2 ] ;
+    rr:messageWhenDesignLimit "RINF gives up to {edge} m for this line; the train reaches {vehicle} m, at least the TSI's maximum design height. Check with the infrastructure manager."@en ;
     sh:message "The contact wire here is up to {edge} m high and the pantograph reaches {vehicle} m, set by {setBy}."@en ;
     rr:messageWhenMissing "RINF has no maximum contact wire height for this track."@en .
 
@@ -578,6 +606,8 @@ rule:etcsLevel a compat:Rule ;
     compat:edgePath ( era:etcs era:etcsLevelType ) ;
     compat:constraint sh:hasValue ;
     rr:impliedValue [ rr:path era:notApplicable ; rr:when era:etcs ; rr:value etcsl:10 ] ;
+    # "ETCS under construction" is no level a train has, and no track states it (viaferra#1293).
+    rr:unknownValue etcsl:70 ;
     rr:withoutValue etcsl:10 ;
     rr:withoutLabel "No ETCS installed"@en ;
     rr:withoutTrackLabel "no ETCS"@en ;
@@ -639,6 +669,10 @@ rule:protectionLegacySystem a compat:Rule ;
     compat:noneValue <http://data.europa.eu/949/concepts/train-protection-legacy-systems/00>, opcw:100 ;
     rr:trackNoneReason "The track has no class B train protection, so it asks for none in the cab"@en ;
     rr:groupNoneReason "the track asks for no train protection"@en ;
+    # ERATV's list also has equipment that protects no train: a timetable display, the radio, the
+    # driver's vigilance device, speed recorders, and "no information" in Latvian. They say nothing
+    # about class B (architect, viaferra#1293). KARM, VEPS, VAD, RS, SA and CA stay: unidentified.
+    rr:unknownValue clbe:EBULA, clbe:GSMR, clbe:SIFA, clbe:TACHYMETRIE, clbe:ATESS, clbe:ATESS-BRS, clbe:nav-informacijas ;
     # ERATV has its own list (eratv/...), which no track uses. A name is an alias only where ERA's
     # "List of CCS Class B systems" (ERA/TD/2011-11 V 4.0, 11/06/2019, section 3.2) has one system
     # of that name, so both lists mean the same one: PZB 90 (Germany, Austria), EuroSIGNUM and

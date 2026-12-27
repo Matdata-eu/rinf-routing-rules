@@ -83,7 +83,9 @@ def test_four_cases(key):
         if c["expect"] == "not_applicable" and (_rule(key), RR.trafficCodes, None) in RULES:
             continue  # also for a train that states no service
         if c["expect"] == "not_checked":
-            assert c.get("incomplete") or not c["train"].get(key)
+            void = {str(v) for v in RULES.objects(_rule(key), RR.unknownValue)}
+            own = c["train"].get(key) or []
+            assert c.get("incomplete") or not own or set(own) <= void  # a value that says nothing
         else:
             # rr:messageWhenEmpty: a train that leaves this value empty and has one for the group
             empty = c["expect"] == "unknown" and (_rule(key), RR.messageWhenEmpty, None) in RULES and c["train"]

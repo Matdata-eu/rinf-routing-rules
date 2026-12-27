@@ -6,6 +6,20 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Added
+- `rr:designLimit` and `rr:messageWhenDesignLimit`: a pantograph that stays below the track's stated
+  maximum contact wire height but reaches the TSI's maximum design height (6.2 m; 5.3 m from
+  250 km/h; 6.8 m on 1520 and 1524 mm) gives level C instead of E (viaferra#1312).
+
+### Changed
+- ERATV's "Autonomous", "Not Fitted", "hybrid" and "None (for hauled passenger vehicles and special
+  vehicles)" count as "not electrified" for a train: no power supply check (viaferra#1291).
+- The three names of the 1950 mm Type 1 pantograph head fit each other (viaferra#1290).
+- One of a vehicle's temperature ranges is enough, and every vehicle needs one; before, each range
+  had to cover the track's (viaferra#1286).
+- `rr:unknownValue` also covers a vehicle's value: supplies that no contact line has, seven ERATV
+  names that are no train protection, and "ETCS under construction" (viaferra#1291, viaferra#1293).
+
 ## [1.3.0] - 2026-12-26
 
 ### Added
