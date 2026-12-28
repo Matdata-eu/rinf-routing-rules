@@ -75,7 +75,7 @@ def vocabulary(g: Graph) -> str:
 
 def rules(g: Graph) -> str:
     parts = []
-    for r in sorted(g.subjects(RDF.type, COMPAT.Rule), key=str):
+    for r in sorted({*g.subjects(RDF.type, COMPAT.Rule), *g.subjects(RDF.type, RR.StopRule)}, key=str):
         if not str(r).startswith(RULE):
             continue
         name = str(r)[len(RULE) :]

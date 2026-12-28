@@ -12,6 +12,8 @@ Atlas vendor a tag.
   stays derogable, level D (viaferra#870).
 - Inputs `loadHeight` and `loadWidth` of a load, which no rule reads: for the request for an exceptional
   transport (viaferra#870).
+- `rule:platformLength`, the first `rr:StopRule`: a passenger train longer than every platform where it stops is an
+  operational failure, level C. The search doesn't read it (viaferra#922).
 - `rr:byRegion`: an infrastructure manager whose languages differ per region (viaferra#1041).
 
 ### Changed
