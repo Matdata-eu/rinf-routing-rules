@@ -6,6 +6,17 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Added
+- `rr:outsideValue`, `rr:outsideLabel` and `rr:messageWhenOutside`, and the gauging value `rr:OutOfGauge`: a load that
+  exceeds every gauging profile fails the gauging rule on every track, also where RINF gives no profile. It
+  stays derogable, level D (viaferra#870).
+- Inputs `loadHeight` and `loadWidth` of a load, which no rule reads: for the request for an exceptional
+  transport (viaferra#870).
+- `rr:byRegion`: an infrastructure manager whose languages differ per region (viaferra#1041).
+
+### Changed
+- `rr:uopid` and `rr:transferTo` say where else they are used: ends of curated sections, and facilities.
+
 ## [1.5.0] - 2026-12-28
 
 ### Changed

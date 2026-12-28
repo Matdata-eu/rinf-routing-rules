@@ -296,6 +296,15 @@ rr:upTo a owl:ObjectProperty ;
 rr:notApplicableReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "not applicable reason" ;
     rdfs:comment "Why a rule with rr:notApplicableWhen does not concern the train (It is a passenger train)." .
+rr:outsideValue a owl:ObjectProperty ; rdfs:domain compat:Rule ; rdfs:range rr:Choice ;
+    rdfs:label "outside value" ;
+    rdfs:comment "The IRI a vehicle picks to say that it is outside every value a track can have (a load that exceeds every gauging profile), labelled by rr:outsideLabel. One such vehicle decides for the whole train, whatever the other vehicles or the same vehicle also state. The rule then fails on every track, also on one without a value, with rr:messageWhenOutside. In the train profile the value is written as it is: no track has it, so TripleTrail refuses every track with a value and keeps the ones without, which the evaluator then fails (architect, Matdata-eu/viaferra#870)." .
+rr:outsideLabel a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "outside label" ;
+    rdfs:comment "What the vehicle editor calls the rr:outsideValue; it is offered after the other values." .
+rr:messageWhenOutside a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
+    rdfs:label "message when outside" ;
+    rdfs:comment "The sentence of a train with the rr:outsideValue, instead of sh:message. {edge} is what the track states, or no value." .
 rr:noneReason a owl:AnnotationProperty ; rdfs:domain compat:Rule ;
     rdfs:label "none reason" ;
     rdfs:comment "Why a rule with compat:noneValue does not concern a train that has that value (it has its own energy supply): the finding is not applicable, with this reason. Shown by the rules explorer." .
@@ -362,11 +371,13 @@ rr:linked a owl:ObjectProperty ; rdfs:domain compat:Rule ;
 rr:featureClass a owl:ObjectProperty ; rdfs:label "feature class" ; rdfs:comment "The class of the linked features, for rr:linked." .
 rr:valuePath a owl:ObjectProperty ; rdfs:label "value path" ; rdfs:comment "A SHACL path from a linked feature to the compared value, for rr:linked." .
 
+rr:OutOfGauge a rr:Choice ; rdfs:label "Out of gauge"@en ;
+    rdfs:comment "What a vehicle picks as its gauging profile when its load exceeds every one (rr:outsideValue)."@en .
 rr:BrakeNotFitted a rr:Choice ; rdfs:label "Not fitted"@en .
 rr:BrakeEmergencyOnly a rr:Choice ; rdfs:label "Emergency brake only"@en .
 rr:BrakeFitted a rr:Choice ; rdfs:label "Fitted, use not stated"@en .
 rr:BrakeService a rr:Choice ; rdfs:label "Service and emergency brake"@en .
-rr:Choice a owl:Class ; rdfs:label "Choice" ; rdfs:comment "A value a vehicle carries for a rule with rr:option." .
+rr:Choice a owl:Class ; rdfs:label "Choice" ; rdfs:comment "A value a vehicle carries for a rule with rr:option or rr:outsideValue." .
 
 rr:pathValue a owl:AnnotationProperty ;
     rdfs:label "path value" ;
@@ -411,6 +422,12 @@ rr:loadMass a owl:DatatypeProperty ; rdfs:range xsd:double ;
 rr:axleCount a owl:DatatypeProperty ; rdfs:range xsd:integer ;
     rdfs:label "axle count" ;
     rdfs:comment "The number of axles of one vehicle (rule axleCount). ERA has no vehicle type property for it." .
+rr:loadHeight a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "load height above rail" ;
+    rdfs:comment "The highest point of the load above the top of the rails, in metres (rule loadHeight). No rule reads it: it is for the request for an exceptional transport." .
+rr:loadWidth a owl:DatatypeProperty ; rdfs:range xsd:double ;
+    rdfs:label "load width" ;
+    rdfs:comment "The largest width of the load, in metres (rule loadWidth). No rule reads it: it is for the request for an exceptional transport." .
 rr:checkPath a owl:ObjectProperty ; rdfs:domain compat:Rule ;
     rdfs:label "check path" ;
     rdfs:comment "A SHACL path from the track to values that ask for a specific check (gauging check locations, a train detection system's specific check, structure check locations, more braking requirements). Where the track has a value there that is not an rr:checkIgnore, a pass becomes unknown (level B) with the mitigation rr:SpecificCheck and the message rr:checkMessage; a failure stays a failure. Read by the planner's evaluator only, so TripleTrail lets the track pass. Replaces rr:caveatPath, which only the braking distance had (architect, rinf-atlas#162)." .
@@ -465,8 +482,8 @@ rr:TractionChange a rr:HandoverKind .
 rr:GaugeChange a rr:HandoverKind ; rdfs:label "gauge change" ;
     rdfs:comment "Change the wheelsets or bogies, or run variable-gauge wheelsets through a gauge changer." .
 rr:kind a owl:ObjectProperty ; rdfs:domain rr:Facility ; rdfs:range rr:HandoverKind .
-rr:uopid a owl:DatatypeProperty ; rdfs:domain rr:Facility ; rdfs:range xsd:string ;
-    rdfs:comment "The primary location code (era:uopid) of the operational point the facility is at: the link to RINF." .
+rr:uopid a owl:DatatypeProperty ; rdfs:range xsd:string ;
+    rdfs:comment "The primary location code (era:uopid) of the operational point the facility is at: the link to RINF. Also on an end of a curated section of line, where it names RINF's own point." .
 rr:atOperationalPoint a owl:ObjectProperty ; rdfs:domain rr:Facility ; rdfs:range <http://data.europa.eu/949/OperationalPoint> ;
     rdfs:comment "An operational point of the environment with the facility's UOPID, written by the build (each version of the point)." .
 rr:handlesGauge a owl:ObjectProperty ; rdfs:domain rr:Facility ;
@@ -476,7 +493,7 @@ rr:handlesGauge a owl:ObjectProperty ; rdfs:domain rr:Facility ;
 rr:curated a owl:DatatypeProperty ; rdfs:range xsd:boolean ;
     rdfs:comment "True on an element of data/curated: not RINF data, curated from the public sources in its dct:source (network/curated.py)." .
 rr:transferTo a owl:DatatypeProperty ; rdfs:range xsd:string ;
-    rdfs:comment "On a curated operational point: the UOPID of the RINF operational point of the same place. The build links the two both ways at cost 0, so a leg can continue on the RINF network." .
+    rdfs:comment "On a curated operational point: the UOPID of the RINF operational point of the same place. The build links the two both ways at cost 0, so a leg can continue on the RINF network. On a facility: the UOPID of the second point it links, where RINF has one point per track gauge (Záhony, Małaszewicze)." .
 rr:NotInRinf a owl:Class ; rdfs:label "Not in RINF"@en ;
     rdfs:comment "The rule of the finding the Reporter adds on a curated track: unknown, so the track is level B at best and the plan shows that part of the journey is not RINF data."@en .
 
@@ -488,6 +505,8 @@ rr:forCountry a owl:ObjectProperty ; rdfs:domain rr:OperatingLanguages ;
     rdfs:comment "The country (EU authority table IRI) whose IMs the entry is for." .
 rr:infrastructureManager a owl:ObjectProperty ; rdfs:domain rr:OperatingLanguages ;
     rdfs:comment "The IM the entry is for (era:infrastructureManager's value)." .
+rr:byRegion a owl:DatatypeProperty ; rdfs:domain rr:OperatingLanguages ; rdfs:range xsd:boolean ;
+    rdfs:comment "True where the infrastructure manager designates its languages by region (Belgium, Switzerland, Finland): the entry lists them all, and a driver who speaks one of them, not all, is covered with the language marked as not checked (Matdata-eu/viaferra#1041)." .
 rr:language a owl:DatatypeProperty ; rdfs:domain rr:OperatingLanguages ; rdfs:range xsd:string ;
     rdfs:comment "An ISO 639-1 code; any one of the entry's languages is enough." .
 rr:requiredLevel a owl:DatatypeProperty ; rdfs:domain rr:OperatingLanguages ; rdfs:range xsd:string ;

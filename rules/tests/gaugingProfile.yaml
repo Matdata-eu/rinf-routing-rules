@@ -18,6 +18,21 @@ cases:
     track: |
       <urn:track> a era:RunningTrack .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
+  - expect: fail
+    why: the load exceeds every profile (rr:outsideValue, viaferra#870)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
+    train: {"gaugingProfile": ["http://w3id.org/rinf-routing/ns#OutOfGauge"]}
+  - expect: fail
+    why: it does so also where RINF gives no profile
+    track: |
+      <urn:track> a era:RunningTrack .
+    train: {"gaugingProfile": ["http://w3id.org/rinf-routing/ns#OutOfGauge"]}
+  - expect: fail
+    why: one load outside every profile decides, whatever else the train states
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30", "http://w3id.org/rinf-routing/ns#OutOfGauge"]}
   - expect: not_checked
     why: the train has no value
     track: |

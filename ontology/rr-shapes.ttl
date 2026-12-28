@@ -25,7 +25,8 @@ rrsh:Rule a sh:NodeShape ;
         rrsh:noneFrom, rrsh:linked, rrsh:withoutValue, rrsh:withoutMatches, rrsh:withoutTrackLabel, rrsh:leavesToGroup, rrsh:messageWhenEmpty, rrsh:brakingDistance,
         rrsh:anyOf, rrsh:unknownValue, rrsh:noCheckValue, rrsh:noCheckReason, rrsh:groupNoneReason, rrsh:checkMessage, rrsh:mayMatch, rrsh:messageWhenMaybe,
         rrsh:unnamedValue, rrsh:messageWhenUnnamed, rrsh:notApplicableValue,
-        rrsh:valueFrom, rrsh:trafficCodes, rrsh:designLimit, rrsh:messageWhenDesignLimit .
+        rrsh:valueFrom, rrsh:trafficCodes, rrsh:designLimit, rrsh:messageWhenDesignLimit,
+        rrsh:outsideValue, rrsh:outsideLabel, rrsh:messageWhenOutside .
 
 rrsh:checkMessage sh:path rr:checkMessage ;
     sh:maxCount 1 ;
@@ -170,6 +171,24 @@ rrsh:anyOf sh:path rr:anyOf ;
     sh:datatype xsd:string ;
     sh:pattern "^[a-z][A-Za-z0-9]*$" ;
     sh:message "A rule has at most one rr:anyOf, a lowerCamelCase group name." .
+
+rrsh:outsideValue sh:path rr:outsideValue ;
+    sh:maxCount 1 ;
+    sh:nodeKind sh:IRI ;
+    sh:sparql [
+        sh:message "A rule with an rr:outsideValue compares with sh:hasValue and has an rr:outsideLabel and an rr:messageWhenOutside." ;
+        sh:prefixes rrsh: ;
+        sh:select "SELECT $this WHERE { $this rr:outsideValue ?v . FILTER( NOT EXISTS { $this rr:outsideLabel ?l } || NOT EXISTS { $this rr:messageWhenOutside ?m } || NOT EXISTS { $this <http://w3id.org/tripletrail/compat#constraint> <http://www.w3.org/ns/shacl#hasValue> } ) }" ;
+    ] ;
+    sh:message "A rule has at most one IRI rr:outsideValue." .
+rrsh:outsideLabel sh:path rr:outsideLabel ;
+    sh:uniqueLang true ;
+    sh:languageIn ( "en" ) ;
+    sh:message "rr:outsideLabel is one English label." .
+rrsh:messageWhenOutside sh:path rr:messageWhenOutside ;
+    sh:uniqueLang true ;
+    sh:languageIn ( "en" ) ;
+    sh:message "rr:messageWhenOutside is one English sentence." .
 
 rrsh:withoutValue sh:path rr:withoutValue ;
     sh:maxCount 1 ;
