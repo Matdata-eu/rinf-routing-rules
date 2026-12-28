@@ -93,8 +93,14 @@ The planner adds these values to each vehicle's own before combining, so a GC lo
 GA wagons makes a GC train instead of one with no common profile. The train profile TripleTrail
 filters on is written from the combined values, so the filter sees the same values. The
 gauging rule nests G1 ⊂ GA ⊂ GB ⊂ GC (UIC 506, EN 15273; ERA's `gaugings` scheme states no
-containment); G2, GB1, GB2 and the national profiles match only themselves until an entry cites
-a source.
+containment). The entries for GB1, GB2, G2 and the national profiles, and what is left out, are listed
+in the comments of `rule:gaugingProfile`: a profile without an entry matches only itself.
+
+`rr:outsideValue v` is what a vehicle picks when it is outside every value a track can have: a load
+that exceeds every gauging profile (`rr:OutOfGauge`; architect, viaferra#870). One such vehicle decides
+for the train. The rule fails on every track, also on one without a value, with
+`rr:messageWhenOutside`; `rr:outsideLabel` names the choice in the vehicle editor. `loadHeight` and
+`loadWidth` (m) are inputs that no rule reads, for the request to the infrastructure manager.
 
 **Contact strip material** (viaferra#1121). Regulation (EU) No 1302/2014 (LOC&PAS TSI), point
 4.2.8.2.9.4.2 (2): "Plain carbon or impregnated carbon with additive material shall be permitted."

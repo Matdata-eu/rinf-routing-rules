@@ -91,6 +91,11 @@ rule:gaugingProfile a compat:Rule ;
     rr:category rr:Technical ; rr:derogable true ;
     rr:scope rr:AllVehicles ;
     rr:mitigation rr:OtherRoute, rr:ExceptionalTransport, rr:Transloading ;
+    # A load outside every profile fits no track, also where RINF gives none. An exceptional
+    # transport may still be possible, so it stays derogable (architect, viaferra#870).
+    rr:outsideValue rr:OutOfGauge ;
+    rr:outsideLabel "Out of gauge: exceeds every profile"@en ;
+    rr:messageWhenOutside "The load on {setBy} exceeds every gauging profile: an exceptional transport request is needed. The track's gauging profiles: {edge}."@en ;
     # A vehicle built to a profile also fits the profiles listed after it (direct steps; the
     # planner takes the closure). Only fit relations, no dimensions (Matdata-eu/viaferra#696).
     # - G1 ⊂ GA ⊂ GB ⊂ GC: architect, #229.
@@ -1118,6 +1123,34 @@ rule:axleCount a rr:Input ;
     rr:group "load" ;
     compat:vehiclePath rr:axleCount ;
     rr:combineBy rr:Sum ;
+    rr:scope rr:AllVehicles .
+
+# Inputs that no rule reads: the size of a load outside every gauging profile, for the request to the
+# infrastructure manager (architect, viaferra#870).
+rule:loadHeight a rr:Input ;
+    rdfs:label "Load height above rail"@en ;
+    rdfs:comment "The highest point of the load above the top of the rails, on its wagon (m). For the request for an exceptional transport; not checked on the track."@en ;
+    rr:key "loadHeight" ;
+    rr:order 21 ;
+    rr:paramGroup "Gauge and dimensions"@en ;
+    rr:unit "m" ;
+    rr:datatype xsd:double ;
+    rr:group "gauge" ;
+    compat:vehiclePath rr:loadHeight ;
+    rr:combineBy rr:Max ;
+    rr:scope rr:AllVehicles .
+
+rule:loadWidth a rr:Input ;
+    rdfs:label "Load width"@en ;
+    rdfs:comment "The largest width of the load (m). For the request for an exceptional transport; not checked on the track."@en ;
+    rr:key "loadWidth" ;
+    rr:order 22 ;
+    rr:paramGroup "Gauge and dimensions"@en ;
+    rr:unit "m" ;
+    rr:datatype xsd:double ;
+    rr:group "gauge" ;
+    compat:vehiclePath rr:loadWidth ;
+    rr:combineBy rr:Max ;
     rr:scope rr:AllVehicles .
 
 # An input: not checked on its own, read by the rules' compat:selectBy sub-rules (rr:key

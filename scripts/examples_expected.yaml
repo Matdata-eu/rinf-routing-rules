@@ -59,6 +59,7 @@ gaugingProfile:
   GA wagons: DAAAB
   GB wagons: DDAAB
   GC wagons: DDDAB
+  Load outside every profile: DDDDD
 hotAxleBox:
   Detectable by trackside detectors: ABAA
   On-board monitoring: AAAA

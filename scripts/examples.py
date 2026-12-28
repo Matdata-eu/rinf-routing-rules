@@ -124,6 +124,7 @@ def tables(name) -> dict[str, tuple[list, list]]:
     # gauge and dimensions
     values("wheelSetGauge", "nominal-track-gauges", ("30", "40", "50", "70"), "{} mm wheelsets", "{} mm")
     values("gaugingProfile", "gaugings", ("40", "10", "20", "30"), "{} wagons", "{} line")
+    out["gaugingProfile"][0].append(("Load outside every profile", {"gaugingProfile": [str(RR.OutOfGauge)]}))
     limits("minWheelDiameter", "{} mm wheels", (300, 330, 760, 840), "Needs at least {} mm", (330, 760),
            lambda v: states("minimumWheelDiameter", v))
     limits("minimumHorizontalRadius", "Takes curves from {} m", (80, 150, 250), "Curves down to {} m", (150, 250),

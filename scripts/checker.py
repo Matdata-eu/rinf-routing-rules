@@ -64,6 +64,7 @@ class Finding:
     shape: str = field(default="", repr=False)
     edge: tuple = ()
     up_to: float | None = None
+    outside: bool = False  # rr:outsideValue: the train fits no track
     by_design: bool = False  # rr:designLimit: below the stated maximum, not below the design's
     waived: bool = False  # rr:noCheckValue: the track declares that no check is needed
     parts: dict = field(default_factory=dict)  # the message's {edgeParts} and {vehicleParts}
@@ -242,7 +243,8 @@ class Checker:
         names = [self.say(o, RDFS.label) for o in self.options(r, own)]
         if not names:
             without = self.g.value(r, RR.withoutValue)
-            names = [self.say(r, RR.withoutLabel) if v == without is not None else self.label(v) for v in own]
+            said = {without: RR.withoutLabel, self.g.value(r, RR.outsideValue): RR.outsideLabel}
+            names = [self.say(r, said[v]) if v in said else self.label(v) for v in own]
         return ", ".join(names)
 
     # --- TripleTrail ---------------------------------------------------------------------
@@ -503,6 +505,8 @@ class Checker:
         if set(own) & set(g.objects(r, COMPAT.noneValue)):
             return Finding(NOT_APPLICABLE, text=(self.say(r, RR.noneReason) or "The train does without this system") + ".")
         edge = self.track_values(r, data)
+        if g.value(r, RR.outsideValue) in own:  # it fits no track, also without a value
+            return Finding(FAIL, edge=tuple(edge), outside=True)
         if self.features(r, data) == []:
             return Finding(PASS, text="The track has no tunnel, so nothing is asked of the train.", site=True)
         if g.value(r, RR.requires) == TRUE:
@@ -703,7 +707,9 @@ class Checker:
                 text = f"On the track: {edge}{on_track}. On the train: {vehicle}{unit}. That fits."
             f = replace(f, text=text, site=True)
         elif f.result == FAIL:
-            text = self.say(r, RR.messageWhenDesignLimit if f.by_design else SH.message).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track", **f.parts)
+            say = RR.messageWhenOutside if f.outside else RR.messageWhenDesignLimit if f.by_design else SH.message
+            edge = edge or "no value"
+            text = self.say(r, say).format(edge=edge, vehicle=vehicle, setBy=self.set_by, element="this track", **f.parts)
             f = replace(f, text=text)
         if f.up_to is not None:
             f = replace(f, note=f"It fits at up to {f.up_to:g} km/h.")
