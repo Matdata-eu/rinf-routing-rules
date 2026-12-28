@@ -6,6 +6,8 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+## [1.6.0] - 2026-12-29
+
 ### Added
 - `rr:outsideValue`, `rr:outsideLabel` and `rr:messageWhenOutside`, and the gauging value `rr:OutOfGauge`: a load that
   exceeds every gauging profile fails the gauging rule on every track, also where RINF gives no profile. It
