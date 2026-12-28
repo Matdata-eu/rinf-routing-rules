@@ -98,13 +98,15 @@ rule:gaugingProfile a compat:Rule ;
     rr:messageWhenOutside "The load on {setBy} exceeds every gauging profile: an exceptional transport request is needed. The track's gauging profiles: {edge}."@en ;
     # GI1, GI2 and GI3 are profiles of the lower parts only. They say nothing about the upper part, which
     # this rule compares, on the track's side and on the vehicle's (architect, viaferra#1497). So are GEI1 and
-    # GEI2, for 1668 mm: Regulation (EU) No 1299/2014 (INF TSI), Appendix P. Nothing we found says it of GEI3
+    # GEI2, for 1668 mm: Regulation (EU) No 1299/2014 (INF TSI), Appendix P. And GEE10, for metre gauge:
+    # ERA's alternative label says "Specific case Spain - METRIC - lower parts". Nothing we found says it of GEI3
     # and GEI14, so they are not listed.
     rr:unknownValue <http://data.europa.eu/949/concepts/gaugings/340> ,  # "GI1"
                     <http://data.europa.eu/949/concepts/gaugings/350> ,  # "GI2"
                     <http://data.europa.eu/949/concepts/gaugings/360> ,  # "GI3"
                     <http://data.europa.eu/949/concepts/gaugings/421> ,  # "GEI1"
-                    <http://data.europa.eu/949/concepts/gaugings/422> ;  # "GEI2"
+                    <http://data.europa.eu/949/concepts/gaugings/422> ,  # "GEI2"
+                    <http://data.europa.eu/949/concepts/gaugings/370> ;  # "GEE10"
     # A vehicle built to a profile also fits the profiles listed after it (direct steps; the
     # planner takes the closure). Only fit relations, no dimensions (Matdata-eu/viaferra#696).
     # - G1 ⊂ GA ⊂ GB ⊂ GC: architect, #229.

@@ -63,6 +63,11 @@ cases:
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/422> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/130"]}
+  - expect: unknown
+    why: GEE10 is the profile of the lower parts for metre gauge (ERA's label), GED10 the upper one
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/370> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/380"]}
   - expect: not_checked
     why: a vehicle with only GI2 has no profile of the upper part
     track: |
