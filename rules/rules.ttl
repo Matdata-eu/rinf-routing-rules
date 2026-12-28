@@ -1063,7 +1063,7 @@ rule:platformLength a rr:StopRule ;
     rr:mitigation rr:ReplanTrain ;
     rr:whenMissing rr:NotApplicable ;
     rr:missingReason "RINF gives no platform length here"@en ;
-    sh:message "The train ({vehicle} m) is longer than every platform at {place} (longest {edge} m)."@en ;
+    sh:message "The train ({vehicle} m) is longer than every platform at {place} (the longest in RINF is {edge} m)."@en ;
     rr:messageWhenPassed "At {place} at least one platform is as long as the train ({vehicle} m): the longest is {edge} m."@en ;
     rr:messageWhenMissing "RINF gives no platform length at {place}, so it is not checked whether the train fits. Ask the infrastructure manager."@en .
 

@@ -15,7 +15,8 @@ Atlas vendor a tag.
 - Inputs `loadHeight` and `loadWidth` of a load, which no rule reads: for the request for an exceptional
   transport (viaferra#870).
 - `rule:platformLength`, the first `rr:StopRule`: a passenger train longer than every platform where it stops is an
-  operational failure, level C. The search doesn't read it (viaferra#922).
+  operational failure, level C. The search doesn't read it (viaferra#922). Its message says that the platform
+  length is RINF's.
 - `rr:byRegion`: an infrastructure manager whose languages differ per region (viaferra#1041).
 
 ### Changed
