@@ -96,6 +96,11 @@ rule:gaugingProfile a compat:Rule ;
     rr:outsideValue rr:OutOfGauge ;
     rr:outsideLabel "Out of gauge: exceeds every profile"@en ;
     rr:messageWhenOutside "The load on {setBy} exceeds every gauging profile: an exceptional transport request is needed. The track's gauging profiles: {edge}."@en ;
+    # GI1, GI2 and GI3 are profiles of the lower parts only. They say nothing about the upper part, which
+    # this rule compares, on the track's side and on the vehicle's (architect, viaferra#1497).
+    rr:unknownValue <http://data.europa.eu/949/concepts/gaugings/340> ,  # "GI1"
+                    <http://data.europa.eu/949/concepts/gaugings/350> ,  # "GI2"
+                    <http://data.europa.eu/949/concepts/gaugings/360> ;  # "GI3"
     # A vehicle built to a profile also fits the profiles listed after it (direct steps; the
     # planner takes the closure). Only fit relations, no dimensions (Matdata-eu/viaferra#696).
     # - G1 ⊂ GA ⊂ GB ⊂ GC: architect, #229.
@@ -165,7 +170,7 @@ rule:gaugingProfile a compat:Rule ;
     rr:checkPath era:gaugingCheckLocation, era:gaugingTransversalDocument ;
     rr:checkMessage "Specific check needed: the infrastructure manager names gauging check locations or a transversal document here ({check})."@en ;
     sh:message "The track's gauging profiles are {edge} and the train fits {vehicle}, set by {setBy}."@en ;
-    rr:messageWhenMissing "RINF has no gauging profile for this track."@en .
+    rr:messageWhenMissing "RINF has no gauging profile for this track: it gives none, or only one for the lower parts of vehicles (GI1, GI2 or GI3)."@en .
 
 rule:minWheelDiameter a compat:Rule ;
     rdfs:label "Minimum wheel diameter"@en ;

@@ -33,6 +33,36 @@ cases:
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30", "http://w3id.org/rinf-routing/ns#OutOfGauge"]}
+  - expect: unknown
+    why: GI2 is a profile of the lower parts, so a track with only that says nothing about the upper part (viaferra#1497)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/350> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40"]}
+  - expect: unknown
+    why: also for a vehicle that has GI2 next to G1
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/350> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40", "http://data.europa.eu/949/concepts/gaugings/350"]}
+  - expect: pass
+    why: a vehicle with G1 and GI2 is compared by its G1
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/40> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40", "http://data.europa.eu/949/concepts/gaugings/350"]}
+  - expect: pass
+    why: its G1 also fits a GB track, through the fit relations
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/20> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40", "http://data.europa.eu/949/concepts/gaugings/350"]}
+  - expect: fail
+    why: GI2 on both sides does not make up for an upper part that does not fit
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/40>, <http://data.europa.eu/949/concepts/gaugings/350> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30", "http://data.europa.eu/949/concepts/gaugings/350"]}
+  - expect: not_checked
+    why: a vehicle with only GI2 has no profile of the upper part
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/350"]}
   - expect: not_checked
     why: the train has no value
     track: |

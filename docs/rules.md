@@ -140,6 +140,9 @@ side, and a value that is also the rule's `compat:noneValue` stays the vehicle's
 - Class B (viaferra#1293): EBULA, GSMR, SIFA, TACHYMETRIE, ATESS, ATESS-BRS and "nav informācijas"
   (Latvian for "no information") are no train protection.
 - ETCS level (viaferra#1293): "ETCS under construction".
+- Gauging profile (viaferra#1497): GI1, GI2 and GI3 are profiles of the lower parts of a vehicle, and the
+  rule compares the upper part. ERATV gives them next to the upper profile (G1 and GI1). They are dropped on
+  the track's side too: a track that lists only one of them is unknown. No rule compares lower parts yet.
 
 ### Design limits
 
