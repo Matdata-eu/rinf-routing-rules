@@ -512,7 +512,20 @@ plain comparison:
 - A failure is operational (level C) and suggests `rr:SpecialPermission`: the train needs a
   special permission from the infrastructure manager.
 
-The usable length of platforms and sidings, TSI OPE Appendix D1's own check, is #105.
+### Platforms at the stops
+
+`rule:platformLength` is an `rr:StopRule`, not a `compat:Rule` (viaferra#922, architect): it is checked at the operational
+points where a passenger train stops, on the plan that the search has found. So TripleTrail doesn't compile it, no track
+is checked for it, and no route is lost by it. The stops are the start and the end of the journey, and the via points
+entered as passenger stops; a freight train, or one without a service (`rr:onlyWhen`), has none.
+
+The train's length (`rr:lengthFrom`) is compared with the longest platform edge (`rr:stopValue era:lengthOfPlatform`,
+parameter 1.2.1.0.6.4) of the point: one platform is enough. A train longer than every platform fails, an operational
+failure (level C), because it can still call there with some doors kept closed. `rr:whenMissing rr:NotApplicable` makes a point
+without any length a note that leaves the level alone. Without that line and `rr:missingReason` it is unknown, level B.
+
+It has no file in `rules/tests`, which holds cases on a track; the planner tests it. The usable length of sidings is
+not checked.
 
 ### Freight on high-speed lines
 

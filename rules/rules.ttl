@@ -1033,6 +1033,29 @@ rule:trainLength a compat:Rule ;
     sh:message "Freight trains up to {edge} m run here without special permission and the train is {vehicle} m: it needs a special permission from the infrastructure manager."@en ;
     rr:messageWhenMissing "RINF publishes no freight length limit for this track."@en .
 
+# Checked where the train stops for passengers, not on a track: no compat:Rule, so the search never
+# reads it and no route is lost by it (architect, viaferra#922). One platform edge (parameter
+# 1.2.1.0.6.4) as long as the train is enough. rr:whenMissing decides what a stop without any length
+# in RINF means: as it is, a note that leaves the level alone; without this line and rr:missingReason
+# the stop is unknown, level B.
+rule:platformLength a rr:StopRule ;
+    rdfs:label "Platform length at passenger stops"@en ;
+    rdfs:comment "Where a passenger train stops, at least one platform is as long as the train (m): at the start and the end of the journey, and at the via points entered as passenger stops. Other trains are not concerned."@en ;
+    rr:key "platformLength" ;
+    rr:order 115 ;
+    rr:unit "m" ;
+    rr:group "length" ;
+    rr:lengthFrom "trainLength" ;
+    rr:onlyWhen [ rr:key "service" ; rr:value rr:PassengerService ] ;
+    rr:stopValue era:lengthOfPlatform ;
+    rr:category rr:Operational ;
+    rr:mitigation rr:ReplanTrain ;
+    rr:whenMissing rr:NotApplicable ;
+    rr:missingReason "RINF gives no platform length here"@en ;
+    sh:message "The train ({vehicle} m) is longer than every platform at {place} (longest {edge} m)."@en ;
+    rr:messageWhenPassed "At {place} at least one platform is as long as the train ({vehicle} m): the longest is {edge} m."@en ;
+    rr:messageWhenMissing "RINF gives no platform length at {place}, so it is not checked whether the train fits. Ask the infrastructure manager."@en .
+
 # Freight does not run on high-speed lines for passenger trains (Mathias and the architect,
 # viaferra#864). RINF names no such lines, but its TSI traffic codes tell: P1 is the code of the
 # fastest passenger lines, and a line that also takes freight has one of the freight codes F1 to
