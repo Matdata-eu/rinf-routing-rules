@@ -1054,7 +1054,7 @@ rule:platformLength a rr:StopRule ;
     rr:missingReason "RINF gives no platform length here"@en ;
     sh:message "The train ({vehicle} m) is longer than every platform at {place} (longest {edge} m)."@en ;
     rr:messageWhenPassed "At {place} at least one platform is as long as the train ({vehicle} m): the longest is {edge} m."@en ;
-    rr:messageWhenMissing "RINF gives no platform length at {place}, so it is not checked whether the train ({vehicle} m) fits. Ask the infrastructure manager."@en .
+    rr:messageWhenMissing "RINF gives no platform length at {place}, so it is not checked whether the train fits. Ask the infrastructure manager."@en .
 
 # Freight does not run on high-speed lines for passenger trains (Mathias and the architect,
 # viaferra#864). RINF names no such lines, but its TSI traffic codes tell: P1 is the code of the
