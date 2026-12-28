@@ -143,6 +143,7 @@ side, and a value that is also the rule's `compat:noneValue` stays the vehicle's
 - Gauging profile (viaferra#1497): GI1, GI2 and GI3 are profiles of the lower parts of a vehicle, and the
   rule compares the upper part. ERATV gives them next to the upper profile (G1 and GI1). They are dropped on
   the track's side too: a track that lists only one of them is unknown. No rule compares lower parts yet.
+  GEI1 and GEI2, for 1668 mm, are dropped too (Regulation (EU) No 1299/2014, Appendix P).
 
 ### Design limits
 

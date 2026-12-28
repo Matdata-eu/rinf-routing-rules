@@ -17,7 +17,7 @@ Atlas vendor a tag.
 - `rr:byRegion`: an infrastructure manager whose languages differ per region (viaferra#1041).
 
 ### Changed
-- The gauging rule leaves GI1, GI2 and GI3 out on both sides: they are profiles of the lower parts only. A
+- The gauging rule leaves GI1, GI2, GI3, GEI1 and GEI2 out on both sides: they are profiles of the lower parts only. A
   track that lists nothing else is now unknown (556 tracks, all in France); before, a wagon with the same
   GI profile passed there and any other failed (viaferra#1497).
 - `rr:uopid` and `rr:transferTo` say where else they are used: ends of curated sections, and facilities.

@@ -58,6 +58,11 @@ cases:
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/40>, <http://data.europa.eu/949/concepts/gaugings/350> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30", "http://data.europa.eu/949/concepts/gaugings/350"]}
+  - expect: unknown
+    why: GEI2 is the profile of the lower parts for 1668 mm (INF TSI, Appendix P)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/422> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/130"]}
   - expect: not_checked
     why: a vehicle with only GI2 has no profile of the upper part
     track: |
