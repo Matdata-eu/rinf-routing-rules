@@ -119,8 +119,14 @@ rule:gaugingProfile a compat:Rule ;
     #   1668 mm families PTb ⊂ PTb+ ⊂ PTc and GHE16 ⊂ GEA16 ⊂ GEB16 ⊂ GEC16: EN 15273-1:2013
     #   Annex C and Table E.1, by comparing reference profiles where the standard states no
     #   relation (Mathias, 2026-12-18). Not mapped: GA on FR-3.3 and GC on NL2 (a few mm short),
-    #   lower-part profiles (GI*, GEI*), and profiles outside EN 15273 (BE4, UK, IRL, GCZ3, ZOV 7,
+    #   lower-part profiles (GI*, GEI*), and profiles outside EN 15273 (BE4, UK, IRL, ZOV 7,
     #   EBV2/3_reduziert, AF*/AI*, metre gauge, tram-train).
+    # - GCZ3 (Czechia) takes GB and G2: Správa železnic, Prohlášení o dráze 2027 (network statement), the part on
+    #   clearance profiles (drawings in Annex H): "Posouzení na průjezdný průřez Z-GCZ3 nahrazuje posouzení na
+    #   průjezdné průřezy Z-GB a Z-G2." (An assessment for the clearance profile Z-GCZ3 replaces the assessments for
+    #   Z-GB and Z-G2.) DE3 is not mapped to it, because the statement only calls GCZ3 larger: "Referenční profil GCZ3 je
+    #   větší než referenční profil DE3." (The reference profile GCZ3 is larger than the reference profile DE3.)
+    #   Architect, viaferra#770.
     rr:alsoFits
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/40> ;   # "G1"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/10> ,    # "GA"
@@ -139,6 +145,7 @@ rule:gaugingProfile a compat:Rule ;
                   <http://data.europa.eu/949/concepts/gaugings/170> ,   # "SEa"
                   <http://data.europa.eu/949/concepts/gaugings/432> ,   # "EBV2"
                   <http://data.europa.eu/949/concepts/gaugings/429> ,   # "EBV3"
+                  <http://data.europa.eu/949/concepts/gaugings/419> ,   # "GCZ3"
                   <http://data.europa.eu/949/concepts/gaugings/70> ] ,  # "GB1"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/70> ;   # "GB1"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/80> ] ,  # "GB2"
@@ -152,6 +159,7 @@ rule:gaugingProfile a compat:Rule ;
                   <http://data.europa.eu/949/concepts/gaugings/400> ,   # "NL1"
                   <http://data.europa.eu/949/concepts/gaugings/410> ,   # "NL2"
                   <http://data.europa.eu/949/concepts/gaugings/170> ,   # "SEa"
+                  <http://data.europa.eu/949/concepts/gaugings/419> ,   # "GCZ3"
                   <http://data.europa.eu/949/concepts/gaugings/210> ,   # "Z-GČD"
                   <http://data.europa.eu/949/concepts/gaugings/420> ] , # "GČD"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/30> ;   # "GC"
