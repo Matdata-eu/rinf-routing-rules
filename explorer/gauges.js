@@ -3,7 +3,7 @@
   'use strict';
   var D = Site.data, h = Site.h, NS = 'http://www.w3.org/2000/svg';
   var $ = function (id) { return document.getElementById(id); };
-  var byId = {}, byLabel = {};
+  var byId = Object.create(null), byLabel = Object.create(null);
   D.gauges.forEach(function (g) { byId[g.id] = g; byLabel[g.label] = g.id; });
 
   var q = new URL(location.href).searchParams;
@@ -121,9 +121,9 @@
     if (!p) row(true, 'The same gauge', 'A vehicle fits the gauge it is built to.');
     else {
       var same = v.method === t.method && v.method === 'kinematic', w = worst(p), all = fitsAll(p);
-      row(p.by[state.r].fits, 'This drawing', here(p.by[state.r], v, t, state.r));
+      row(same ? p.by[state.r].fits : null, 'This drawing', here(p.by[state.r], v, t, state.r));
       var r = Number(w);
-      if (p.by[w].room < p.by[state.r].room - 0.5) row(p.by[w].fits, 'The tightest track', here(p.by[w], v, t, r));
+      if (p.by[w].room < p.by[state.r].room - 0.5) row(same ? p.by[w].fits : null, 'The tightest track', here(p.by[w], v, t, r));
       row(p.rule, 'The rule', p.rule ? 'A vehicle built to ' + v.label + ' passes on a track that lists ' + t.label + '.' : 'A vehicle built to ' + v.label + ' does not pass on a track that lists only ' + t.label + '.');
       var say = null;
       if (!same) say = 'These two can’t be compared by outline alone. ' + [v, t].filter(function (g) { return g.method !== 'kinematic'; }).map(function (g) { return g.label + ': ' + D.methods[g.method].charAt(0).toLowerCase() + D.methods[g.method].slice(1) + '.'; }).join(' ');
