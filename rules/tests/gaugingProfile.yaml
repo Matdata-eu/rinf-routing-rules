@@ -158,6 +158,16 @@ cases:
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/432> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/10"]}
+  - expect: fail
+    why: GB fits EBV2 only with restrictions (CH-TSI INF-001)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/432> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/20"]}
+  - expect: pass
+    why: GB fits EBV3, which is larger
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/429> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/20"]}
   - expect: pass
     why: EBV4 and GC are the same profile
     track: |

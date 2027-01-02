@@ -12,6 +12,8 @@ Atlas vendor a tag.
   FIN1, and the national profiles fit each other and the larger international ones where the sources show it. W6a
   fits G1, and ERATV's combined names ("G1/GI2") count as their upper part. Before, trains of a standard profile failed on
   every track in Finland, Portugal, Estonia and Latvia that gives a profile, and on Spain's 1668 mm tracks.
+- GB no longer fits the Swiss EBV2: the source admits GB there only with restrictions. A GB vehicle now fails, derogable (level D), on
+  tracks that list only EBV2, about 29,800 in RINF. G1 and GA still fit.
 - GEE10 is compared again, and GED10 fits it: it is a full profile for metre gauge, not one of the lower parts. 28 tracks in
   Spain list only GEE10; they were unknown.
 - GEI3 and ERATV's "Gl1" are left out, like the other profiles of the lower parts.

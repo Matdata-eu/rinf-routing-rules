@@ -114,9 +114,10 @@ rule:gaugingProfile a compat:Rule ;
     # - G1 ⊂ GA ⊂ GB ⊂ GC: architect, #229.
     # - SEa takes G1, G2, GA, GB and NO1, SEc takes GC: Trafikverket, Järnvägsnätsbeskrivning
     #   2025, 2.3.4.
-    # - EBV1-4 are the Swiss profiles (AB-EBV Art. 18/47, O1-O4): G1 runs everywhere, GB fits O2,
-    #   GC fits O4 (EU-CH Inland Transport Committee Decision 1/2024, CH-TSI INF-001); O3 encloses
-    #   O2 (AB-EBV sheets 8 N and 9 N). GA on O1 only with restrictions: not mapped.
+    # - EBV1-4 are the Swiss profiles (AB-EBV Art. 18/47, O1-O4): G1 runs everywhere,
+    #   GC fits O4 (EU-CH Inland Transport Committee Decision 1/2024, CH-TSI INF-001). The same source admits
+    #   GA on O1 and GB on O2 only with restrictions, because they widen more in curves: not mapped (Mathias,
+    #   2027-01-02). GB fits O3, which is larger (AB-EBV sheets 8 N and 9 N).
     # - BE1-3, FR-3.3, DE1-3, NL1-2, Z-GČD, GB ⊂ GB1 ⊂ GB2 ⊂ GC ⊂ GEC14, G2 ⊂ GC, and the
     #   1668 mm families PTb ⊂ PTb+ ⊂ PTc and GHE16 ⊂ GEA16 ⊂ GEB16 ⊂ GEC16: EN 15273-1:2013
     #   Annex C and Table E.1, by comparing reference profiles where the standard states no
@@ -165,7 +166,6 @@ rule:gaugingProfile a compat:Rule ;
                   <http://data.europa.eu/949/concepts/gaugings/110> ,   # "BE3"
                   <http://data.europa.eu/949/concepts/gaugings/50> ,    # "DE3"
                   <http://data.europa.eu/949/concepts/gaugings/170> ,   # "SEa"
-                  <http://data.europa.eu/949/concepts/gaugings/432> ,   # "EBV2"
                   <http://data.europa.eu/949/concepts/gaugings/429> ,   # "EBV3"
                   <http://data.europa.eu/949/concepts/gaugings/419> ,   # "GCZ3"
                   <http://data.europa.eu/949/concepts/gaugings/70> ] ,  # "GB1"
