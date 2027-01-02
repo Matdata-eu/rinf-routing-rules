@@ -6,6 +6,16 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Changed
+- The gauging rule was checked against EN 15273, the INF TSI and Spain's and Switzerland's gauging regulations for every profile in
+  ERA's list. New fits: what fits GB also fits PTb and GEB16, GC fits PTc, GEC16, GE14 and S, G1 fits GHE16, GB2 and DE3 fit
+  FIN1, and the national profiles fit each other and the larger international ones where the sources show it. W6a
+  fits G1, and ERATV's combined names ("G1/GI2") count as their upper part. Before, trains of a standard profile failed on
+  every track in Finland, Portugal, Estonia and Latvia that gives a profile, and on Spain's 1668 mm tracks.
+- GEE10 is compared again, and GED10 fits it: it is a full profile for metre gauge, not one of the lower parts. 28 tracks in
+  Spain list only GEE10; they were unknown.
+- GEI3 and ERATV's "Gl1" are left out, like the other profiles of the lower parts.
+
 ## [1.7.0] - 2027-01-02
 
 ### Changed
