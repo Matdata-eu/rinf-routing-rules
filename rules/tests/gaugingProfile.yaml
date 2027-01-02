@@ -63,11 +63,131 @@ cases:
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/422> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/130"]}
-  - expect: unknown
-    why: GEE10 is the profile of the lower parts for metre gauge (ERA's label), GED10 the upper one
+  - expect: pass
+    why: GEE10 is a full profile for metre gauge, and GED10 fits it (Orden FOM/1630/2015, table 1.5 bis)
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/370> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/380"]}
+  - expect: fail
+    why: GEE10 does not fit GED10
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/380> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/370"]}
+  - expect: unknown
+    why: GEI3 is a profile of the lower parts for 1668 mm (Orden FOM/1630/2015, 2.7.1)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/423> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/270"]}
+  - expect: pass
+    why: G1 fits GHE16 (the same order, table 1.4)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/270> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40"]}
+  - expect: fail
+    why: GA does not (the same table)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/270> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/10"]}
+  - expect: pass
+    why: GB fits GEB16 (the same table), also next to a lower part
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/290> , <http://data.europa.eu/949/concepts/gaugings/423> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/20"]}
+  - expect: fail
+    why: GC does not fit GEB16 (the same table)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/290> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
+  - expect: pass
+    why: GC fits GEC16 (the same table)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/300> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
+  - expect: pass
+    why: GHE16 fits GEC14, which encloses it (the same order, A.3.2.2)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/540> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/270"]}
+  - expect: pass
+    why: Portugal's PTb takes G1, through GB
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/130> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40"]}
+  - expect: fail
+    why: PTb does not take GB1, PTb+ does
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/130> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/70"]}
+  - expect: pass
+    why: PTb+ takes GB1
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/140> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/70"]}
+  - expect: pass
+    why: Finland's FIN1 takes G2, through DE3
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/160> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/60"]}
+  - expect: fail
+    why: GC is too wide at the top for FIN1
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/160> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
+  - expect: pass
+    why: S of the 1520 mm network takes GC (INF TSI, Appendix H)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/260> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
+  - expect: pass
+    why: DE2 fits GC, through DE3
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/200"]}
+  - expect: pass
+    why: BE1 fits BE3, through BE2
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/110> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/90"]}
+  - expect: fail
+    why: but BE3 does not fit BE2
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/100> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/110"]}
+  - expect: pass
+    why: GA fits EBV2 (AB-EBV, sheet 8 N)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/432> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/10"]}
+  - expect: pass
+    why: EBV4 and GC are the same profile
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/430"]}
+  - expect: fail
+    why: EBV3 does not fit EBV2
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/432> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/429"]}
+  - expect: pass
+    why: W6a fits G1
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/40> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/eratv/w6a-uk-network"]}
+  - expect: fail
+    why: G1 does not fit W6
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/240> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40"]}
+  - expect: pass
+    why: ERATV's G1/GI2 counts as G1, which fits GB
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/20> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/eratv/g1-gi2"]}
+  - expect: fail
+    why: IRL1 has no published drawing, so only IRL1 fits it
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/310> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40"]}
   - expect: not_checked
     why: a vehicle with only GI2 has no profile of the upper part
     track: |

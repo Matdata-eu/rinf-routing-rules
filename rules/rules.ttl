@@ -98,15 +98,17 @@ rule:gaugingProfile a compat:Rule ;
     rr:messageWhenOutside "The load on {setBy} exceeds every gauging profile: an exceptional transport request is needed. The track's gauging profiles: {edge}."@en ;
     # GI1, GI2 and GI3 are profiles of the lower parts only. They say nothing about the upper part, which
     # this rule compares, on the track's side and on the vehicle's (architect, viaferra#1497). So are GEI1 and
-    # GEI2, for 1668 mm: Regulation (EU) No 1299/2014 (INF TSI), Appendix P. And GEE10, for metre gauge:
-    # ERA's alternative label says "Specific case Spain - METRIC - lower parts". Nothing we found says it of GEI3
-    # and GEI14, so they are not listed.
+    # GEI2, for 1668 mm: Regulation (EU) No 1299/2014 (INF TSI), Appendix P. And GEI3: Spain's gauging order
+    # (Orden FOM/1630/2015, BOE-A-2015-8765, 2.7.1). "Gl1", with an l, is how ERATV writes GI1.
+    # GEE10 is not one of them, although ERA's alternative label says "METRIC - lower parts": the same order gives it an
+    # upper part too (2.9.1.1). Nothing we found defines GEI14, so it is not listed.
     rr:unknownValue <http://data.europa.eu/949/concepts/gaugings/340> ,  # "GI1"
                     <http://data.europa.eu/949/concepts/gaugings/350> ,  # "GI2"
                     <http://data.europa.eu/949/concepts/gaugings/360> ,  # "GI3"
                     <http://data.europa.eu/949/concepts/gaugings/421> ,  # "GEI1"
                     <http://data.europa.eu/949/concepts/gaugings/422> ,  # "GEI2"
-                    <http://data.europa.eu/949/concepts/gaugings/370> ;  # "GEE10"
+                    <http://data.europa.eu/949/concepts/gaugings/423> ,  # "GEI3"
+                    <http://data.europa.eu/949/concepts/gaugings/eratv/gl1> ;  # "Gl1"
     # A vehicle built to a profile also fits the profiles listed after it (direct steps; the
     # planner takes the closure). Only fit relations, no dimensions (Matdata-eu/viaferra#696).
     # - G1 ⊂ GA ⊂ GB ⊂ GC: architect, #229.
@@ -118,9 +120,24 @@ rule:gaugingProfile a compat:Rule ;
     # - BE1-3, FR-3.3, DE1-3, NL1-2, Z-GČD, GB ⊂ GB1 ⊂ GB2 ⊂ GC ⊂ GEC14, G2 ⊂ GC, and the
     #   1668 mm families PTb ⊂ PTb+ ⊂ PTc and GHE16 ⊂ GEA16 ⊂ GEB16 ⊂ GEC16: EN 15273-1:2013
     #   Annex C and Table E.1, by comparing reference profiles where the standard states no
-    #   relation (Mathias, 2026-12-18). Not mapped: GA on FR-3.3 and GC on NL2 (a few mm short),
-    #   lower-part profiles (GI*, GEI*), and profiles outside EN 15273 (BE4, UK, IRL, ZOV 7,
-    #   EBV2/3_reduziert, AF*/AI*, metre gauge, tram-train).
+    #   relation (Mathias, 2026-12-18). Not mapped: GA on FR-3.3 and GC on NL2 (a few mm short).
+    # - From the same annexes, with the widening in curves compared too (2027-01-02): BE1 ⊂ BE2 ⊂ BE3, DE2 ⊂ DE3,
+    #   DE3 in GC, BE3 and NL2, NL1 and GB2 in NL2, FR-3.3 in BE3, SEa ⊂ SEc; GB in PTb, GB1 in PTb+ and GC in PTc
+    #   (Portugal, 1668 mm); GB2, DE3 and BE3 in FIN1 (1524 mm; GC is too wide at the top). W6a in G1: EN
+    #   15273-1:2009, which still had the British profiles. The track gauge has its own rule (wheelSetGauge).
+    # - Spain: Orden FOM/1630/2015 (BOE-A-2015-8765, consolidated). Table 1.4, "independently of the track
+    #   gauge": G1 fits GHE16; GA and GB fit GEB16; GC fits GEC16 and GEC14. GEA16 encloses GHE16 and GA (2.7.1.1.2),
+    #   GEC14 encloses GHE16 and GC (A.3.2.2). Table 1.5 bis: GED10 fits GEE10. GC in GE14 by comparing A.3.2.3.
+    # - S, the structure gauge of the 1520 mm network, takes GC and so what fits GC: Regulation (EU) No 1299/2014,
+    #   Appendix H, by comparing it with GC's reference profile.
+    # - EBV1 ⊂ EBV2 ⊂ EBV3 ⊂ EBV4, EBV4 = GC, GA in EBV2: AB-EBV sheets 7 N to 10 N. EBV1 in G2, EBV2 in DE3 and EBV3 in
+    #   NL2: the same sheets against EN 15273-1.
+    # - ERATV's names for an upper and a lower part together ("G1/GI2"): the upper part.
+    # - No definition found, so each fits only itself: BE4, W6, FS, FR-3.4.1, FR-3.4.2, AFG, AFM 423/425/427,
+    #   AF4.*, AI4.0, M30, M80, tram-train, Métrique *, GB:GČD, GEI14, ZOV 7, EBV2/3_reduziert, and of ERATV's: ČSN 28 0312, DK1,
+    #   Galibo Renfe, GB-M6, "G1 with GIC2 upper parts", NL (Dutch network), NNTR BEK 1465, OCF-02. IRL1-3: the INF TSI
+    #   leaves their drawings open (Appendix O). UK1 is too wide in tight curves for G1, and UK1[D] varies per line.
+    #   "UIC 505-1" and its variants are only a suggestion for G1 that the user confirms (architect, viaferra#907).
     # - GCZ3 (Czechia) takes GB and G2: Správa železnic, Prohlášení o dráze 2027 (network statement), the part on
     #   clearance profiles (drawings in Annex H): "Posouzení na průjezdný průřez Z-GCZ3 nahrazuje posouzení na
     #   průjezdné průřezy Z-GB a Z-G2." (An assessment for the clearance profile Z-GCZ3 replaces the assessments for
@@ -129,16 +146,21 @@ rule:gaugingProfile a compat:Rule ;
     #   Architect, viaferra#770.
     rr:alsoFits
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/40> ;   # "G1"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/10> ,    # "GA"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/270> ,    # "GHE16"
+                  <http://data.europa.eu/949/concepts/gaugings/10> ,    # "GA"
                   <http://data.europa.eu/949/concepts/gaugings/431> ,   # "EBV1"
                   <http://data.europa.eu/949/concepts/gaugings/120> ,   # "FR-3.3"
                   <http://data.europa.eu/949/concepts/gaugings/190> ] , # "DE1"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/10> ;   # "GA"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/20> ,    # "GB"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/280> ,    # "GEA16"
+                  <http://data.europa.eu/949/concepts/gaugings/432> ,    # "EBV2"
+                  <http://data.europa.eu/949/concepts/gaugings/20> ,    # "GB"
                   <http://data.europa.eu/949/concepts/gaugings/60> ,    # "G2"
                   <http://data.europa.eu/949/concepts/gaugings/90> ] ,  # "BE1"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/20> ;   # "GB"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ,    # "GC"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/290> ,    # "GEB16"
+                  <http://data.europa.eu/949/concepts/gaugings/130> ,    # "PTb"
+                  <http://data.europa.eu/949/concepts/gaugings/30> ,    # "GC"
                   <http://data.europa.eu/949/concepts/gaugings/100> ,   # "BE2"
                   <http://data.europa.eu/949/concepts/gaugings/110> ,   # "BE3"
                   <http://data.europa.eu/949/concepts/gaugings/50> ,    # "DE3"
@@ -148,9 +170,12 @@ rule:gaugingProfile a compat:Rule ;
                   <http://data.europa.eu/949/concepts/gaugings/419> ,   # "GCZ3"
                   <http://data.europa.eu/949/concepts/gaugings/70> ] ,  # "GB1"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/70> ;   # "GB1"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/80> ] ,  # "GB2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/140> ,    # "PTb+"
+                  <http://data.europa.eu/949/concepts/gaugings/80> ] ,  # "GB2"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/80> ;   # "GB2"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ] ,  # "GC"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/410> ,    # "NL2"
+                  <http://data.europa.eu/949/concepts/gaugings/160> ,    # "FIN1"
+                  <http://data.europa.eu/949/concepts/gaugings/30> ] ,  # "GC"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/60> ;   # "G2"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ,    # "GC"
                   <http://data.europa.eu/949/concepts/gaugings/110> ,   # "BE3"
@@ -163,18 +188,76 @@ rule:gaugingProfile a compat:Rule ;
                   <http://data.europa.eu/949/concepts/gaugings/210> ,   # "Z-GČD"
                   <http://data.europa.eu/949/concepts/gaugings/420> ] , # "GČD"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/30> ;   # "GC"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/180> ,   # "SEc"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/300> ,    # "GEC16"
+                  <http://data.europa.eu/949/concepts/gaugings/530> ,    # "GE14"
+                  <http://data.europa.eu/949/concepts/gaugings/150> ,    # "PTc"
+                  <http://data.europa.eu/949/concepts/gaugings/260> ,    # "S"
+                  <http://data.europa.eu/949/concepts/gaugings/180> ,   # "SEc"
                   <http://data.europa.eu/949/concepts/gaugings/430> ,   # "EBV4"
                   <http://data.europa.eu/949/concepts/gaugings/540> ] , # "GEC14"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/n01> ;  # "NO1"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/170> ] ,       # "SEa"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/200> ;  # "DE2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/50> ] ,  # "DE3"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/50> ;  # "DE3"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ,  # "GC"
+                  <http://data.europa.eu/949/concepts/gaugings/110> ,  # "BE3"
+                  <http://data.europa.eu/949/concepts/gaugings/410> ,  # "NL2"
+                  <http://data.europa.eu/949/concepts/gaugings/160> ] ,  # "FIN1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/90> ;  # "BE1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/100> ] ,  # "BE2"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/100> ;  # "BE2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/110> ] ,  # "BE3"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/110> ;  # "BE3"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/160> ] ,  # "FIN1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/120> ;  # "FR-3.3"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/110> ] ,  # "BE3"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/400> ;  # "NL1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/410> ] ,  # "NL2"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/170> ;  # "SEa"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/180> ] ,  # "SEc"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/431> ;  # "EBV1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/432> ,  # "EBV2"
+                  <http://data.europa.eu/949/concepts/gaugings/60> ] ,  # "G2"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/432> ;  # "EBV2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/429> ,  # "EBV3"
+                  <http://data.europa.eu/949/concepts/gaugings/50> ] ,  # "DE3"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/429> ;  # "EBV3"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/430> ,  # "EBV4"
+                  <http://data.europa.eu/949/concepts/gaugings/410> ] ,  # "NL2"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/430> ;  # "EBV4"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ] ,  # "GC"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/380> ;  # "GED10"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/370> ] ,  # "GEE10"
+        # ERATV's names: the upper part decides
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/w6a-uk-network> ;  # "W6a (UK network)"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/40> ] ,  # "G1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/w6a-upper-lower-sectors-uk-network> ;  # "W6a upper and lower sectors (UK network)"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/40> ] ,  # "G1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/g1-gi1> ;  # "G1+GI1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/40> ] ,  # "G1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/g1-gi2> ;  # "G1/GI2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/40> ] ,  # "G1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/g1-gl1> ;  # "G1/Gl1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/40> ] ,  # "G1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/g1-up-and-gi2-down> ;  # "G1 up and GI2 down"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/40> ] ,  # "G1"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/gb-gi2> ;  # "GB/GI2"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/20> ] ,  # "GB"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/gc-gl1> ;  # "GC/Gl1"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/30> ] ,  # "GC"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/g2-gl1-with-timber-casette-20-feet> ;  # "G2/Gl1 (with timber cassette 20 feet)"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/60> ] ,  # "G2"
+        [ rr:value <http://data.europa.eu/949/concepts/gaugings/eratv/de3-lower-parts-gi2> ;  # "DE3 (Lower parts GI2)"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/50> ] ,  # "DE3"
         # 1668 mm families: Portugal and Spain
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/130> ;  # "PTb"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/140> ] , # "PTb+"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/140> ;  # "PTb+"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/150> ] , # "PTc"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/270> ;  # "GHE16"
-          rr:fits <http://data.europa.eu/949/concepts/gaugings/280> ] , # "GEA16"
+          rr:fits <http://data.europa.eu/949/concepts/gaugings/540> ,  # "GEC14"
+                  <http://data.europa.eu/949/concepts/gaugings/280> ] , # "GEA16"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/280> ;  # "GEA16"
           rr:fits <http://data.europa.eu/949/concepts/gaugings/290> ] , # "GEB16"
         [ rr:value <http://data.europa.eu/949/concepts/gaugings/290> ;  # "GEB16"

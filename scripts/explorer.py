@@ -211,7 +211,7 @@ def also_fits(r, values: list) -> list:
     """The train's values with what they also fit (rr:alsoFits, transitively)."""
     steps = {}
     for node in RULES.objects(r, RR.alsoFits):
-        steps.setdefault(RULES.value(node, RR.value), []).append(RULES.value(node, RR.fits))
+        steps.setdefault(RULES.value(node, RR.value), []).extend(sorted(RULES.objects(node, RR.fits)))
     out, todo = [], list(values)
     while todo:
         v = todo.pop(0)
