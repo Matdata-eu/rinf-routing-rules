@@ -1,0 +1,215 @@
+# The outlines on the explorer's "Compare gauges" page (scripts/gauges.py), read from figures in laws,
+# regulations and rules that are published free of charge. Nothing here comes from EN 15273 or a UIC
+# leaflet: those are paid documents, so a gauge that only they define has no outline (`missing` below).
+#
+# points: [height above the rail, half width] in mm, from 400 mm up, the part rule:gaugingProfile
+#   compares. Two points at one height are a step.
+# method: how a vehicle is checked against the outline. Only outlines with the same method compare directly.
+# curves: a formula in scripts/gauges.py for what may stick out further in a curve; `k` is the height
+#   range over which GA, GB and their relatives get their extra widening.
+
+sources:
+  boe:
+    name: Spain, Orden FOM/1630/2015 (gauging instruction), consolidated text
+    url: https://www.boe.es/buscar/act.php?id=BOE-A-2015-8765
+  ebo:
+    name: Germany, Eisenbahn-Bau- und Betriebsordnung (EBO)
+    url: https://www.gesetze-im-internet.de/ebo/
+  wag2006:
+    name: Decision 2006/861/EC (TSI freight wagons of 2006, no longer in force)
+    url: http://data.europa.eu/eli/dec/2006/861/oj
+  inf:
+    name: Regulation (EU) No 1299/2014 (TSI infrastructure)
+    url: http://data.europa.eu/eli/reg/2014/1299/oj
+  abebv:
+    name: Switzerland, AB-EBV (implementing provisions of the railway ordinance), 2024
+    url: https://www.bav.admin.ch/bav/de/home/rechtliches/rechtsgrundlagen-vorschriften/ab-ebv.html
+  tdok:
+    name: Sweden, Trafikverket TDOK 2015:0143, version 1.0
+    url: https://www.transportstyrelsen.se/globalassets/global/jarnvag/vagledning/godkannande/referens-10-tdok-2015.0143-fordonsprofiler.pdf
+
+methods:
+  kinematic: Kinematic reference profile
+  dynamic: Dynamic reference profile, which also holds the swaying that a kinematic profile leaves to the track's side
+  static: Vehicle gauge with rules of its own
+  structure: Structure gauge, the space that structures keep free, so a vehicle needs room to move inside it
+
+outlines:
+  - id: "40"  # G1
+    method: kinematic
+    track: 1435
+    source: [ebo, "Anlage 7; the same in Decision 2006/861/EC, Fig. C15"]
+    curves: [g1, wag2006, "Annex C, C.3.3; for radii between its values the formula of AB-EBV sheet 3 N"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3250, 1645], [3700, 1425], [4010, 1120], [4310, 525]]
+  - id: "60"  # G2
+    method: kinematic
+    track: 1435
+    source: [ebo, "Anlage 8; the same in Decision 2006/861/EC, Fig. C23"]
+    curves: [g1, wag2006, "Annex C, C.3.3, as for G1"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3530, 1645], [3835, 1470], [4680, 785]]
+  - id: "10"  # GA
+    method: kinematic
+    track: 1435
+    source: [boe, "Figure 2.36"]
+    curves: [g1, boe, "2.8.3.3 and table 2.16, with the formulas of table 2.7"]
+    k: [3250, 3880]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3250, 1645], [3880, 1360], [4080, 1090], [4350, 545]]
+  - id: "20"  # GB
+    method: kinematic
+    track: 1435
+    source: [boe, "Figure 2.36"]
+    curves: [g1, boe, "2.8.3.3 and table 2.16, with the formulas of table 2.7"]
+    k: [3250, 4110]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3250, 1645], [4110, 1360], [4350, 545]]
+  - id: "70"  # GB1
+    method: kinematic
+    track: 1435
+    source: [wag2006, "Annex C, Fig. C26"]
+    curves: [g1, wag2006, "Annex C, C.5.2.5: as GB, with its own heights"]
+    k: [3250, 4210]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3250, 1645], [4210, 1440], [4350, 545]]
+  - id: "30"  # GC
+    method: kinematic
+    track: 1435
+    source: [boe, "Figure 2.36"]
+    curves: [g1, boe, "2.8.3.1 and table 2.16, with the formulas of table 2.7"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3550, 1645], [4700, 1540]]
+  - id: "120"  # FR-3.3
+    method: kinematic
+    track: 1435
+    source: [wag2006, "Annex C, Fig. C28 (gauge 3.3)"]
+    curves: [fr33, wag2006, "Annex C, C.5.3.3.1"]
+    min_radius: 250
+    note: "Only compared down to a radius of 250 m: for tighter curves the source's formula and its limit contradict each other."
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3250, 1645], [3500, 1525], [3700, 1475], [3900, 1350], [4100, 1100], [4350, 550]]
+  - id: "431"  # EBV1
+    method: kinematic
+    track: 1435
+    source: [abebv, "Art. 18/47, sheet 7 N (O1)"]
+    curves: [g1, abebv, "Art. 18/47, sheet 3 N"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3330, 1645], [3880, 1360], [4530, 690]]
+  - id: "432"  # EBV2
+    method: kinematic
+    track: 1435
+    source: [abebv, "Art. 18/47, sheet 8 N (O2)"]
+    curves: [g1, abebv, "Art. 18/47, sheet 3 N"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3330, 1645], [3700, 1555], [4110, 1360], [4630, 690]]
+  - id: "429"  # EBV3
+    method: kinematic
+    track: 1435
+    source: [abebv, "Art. 18/47, sheet 9 N (O3)"]
+    curves: [g1, abebv, "Art. 18/47, sheet 3 N"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3330, 1645], [4210, 1440], [4410, 1330], [4630, 690]]
+  - id: "430"  # EBV4
+    method: kinematic
+    track: 1435
+    source: [abebv, "Art. 18/47, sheet 10 N (O4)"]
+    curves: [g1, abebv, "Art. 18/47, sheet 3 N"]
+    points: [[400, 1620], [1170, 1620], [1170, 1645], [3550, 1645], [4700, 1540]]
+  - id: "540"  # GEC14
+    method: kinematic
+    track: 1435
+    source: [boe, "A.3.2.2: GEC16's outline above 600 mm, GHE16's below"]
+    curves: [g1, boe, "A.3.3.1.4, as for GC"]
+    points: [[400, 1675], [600, 1675], [600, 1695], [1150, 1695], [1150, 1720], [3320, 1720], [4700, 1540]]
+  - id: "530"  # GE14
+    method: kinematic
+    track: 1435
+    source: [boe, "Figure A.3.3"]
+    curves: [g1, boe, "A.3.3.1.4, as for GC"]
+    points: [[400, 1620], [800, 1620], [800, 1920], [4850, 1920], [5050, 1720]]
+  - id: "270"  # GHE16
+    method: kinematic
+    track: 1668
+    source: [boe, "Figure 2.29"]
+    curves: [g1, boe, "Table 2.7"]
+    points: [[400, 1675], [600, 1675], [600, 1695], [1150, 1695], [1150, 1720], [3320, 1720], [3700, 1580], [4100, 1250], [4330, 800]]
+  - id: "280"  # GEA16
+    method: kinematic
+    track: 1668
+    source: [boe, "Figure 2.30"]
+    curves: [g1, boe, "Tables 2.7 and 2.9"]
+    k: [3320, 3700]
+    points: [[400, 1695], [1150, 1695], [1150, 1720], [3320, 1720], [3700, 1580], [4100, 1250], [4350, 761]]
+  - id: "290"  # GEB16
+    method: kinematic
+    track: 1668
+    source: [boe, "Figure 2.31"]
+    curves: [g1, boe, "Tables 2.7 and 2.9"]
+    k: [3320, 4110]
+    points: [[400, 1695], [1150, 1695], [1150, 1720], [3320, 1720], [3700, 1580], [4110, 1360], [4350, 761]]
+  - id: "300"  # GEC16
+    method: kinematic
+    track: 1668
+    source: [boe, "Figure 2.32"]
+    curves: [g1, boe, "Table 2.7"]
+    points: [[400, 1695], [1150, 1695], [1150, 1720], [3320, 1720], [4700, 1540]]
+  - id: "370"  # GEE10
+    method: kinematic
+    track: 1000
+    source: [boe, "Figure 2.40"]
+    curves: [metre, boe, "Table 2.18"]
+    points: [[400, 1530], [3550, 1530], [3900, 1185], [4100, 500]]
+  - id: "380"  # GED10
+    method: kinematic
+    track: 1000
+    source: [boe, "Figure 2.42"]
+    curves: [metre, boe, "Table 2.18"]
+    points: [[400, 1530], [3550, 1530], [3800, 1150], [3900, 750]]
+  - id: "170"  # SEa
+    method: dynamic
+    track: 1435
+    source: [tdok, "Figure 7"]
+    curves: [se, tdok, "Table 3"]
+    note: "With the zone between 780 and 1200 mm that vehicles running beside loading docks may not use."
+    points: [[400, 1635], [780, 1635], [780, 1660], [1200, 1850], [3780, 1850], [4790, 840]]
+  - id: "180"  # SEc
+    method: dynamic
+    track: 1435
+    source: [tdok, "Figure 9"]
+    curves: [se, tdok, "3.4.3, as for SEa"]
+    note: "With the zone between 780 and 1200 mm that vehicles running beside loading docks may not use."
+    points: [[400, 1635], [780, 1635], [780, 1860], [1500, 1980], [4990, 1980]]
+  - id: "160"  # FIN1
+    method: static
+    track: 1524
+    source: [wag2006, "Annex W, Figure W.1"]
+    curves: [fin1, wag2006, "Annex W, Appendix C"]
+    points: [[400, 1700], [4000, 1700], [4600, 1500], [5300, 900]]
+  - id: "260"  # S
+    method: structure
+    track: 1520
+    source: [inf, "Appendix H, Figure 3, tracks without overhead line (1,I to 1,I), the station side below 1100 mm"]
+    note: "The source gives no widening in curves."
+    points: [[400, 1920], [1100, 1920], [1100, 2450], [4300, 2450], [5550, 1600]]
+
+  - id: "240"  # W6
+    method: static
+    track: 1435
+    source: [wag2006, "Annex T, Figure T1 (wagons in Great Britain)"]
+    note: "The source gives no widening in curves as a formula per radius."
+    points: [[400, 1350], [1000, 1350], [1000, 1410], [3080, 1410], [3300, 1345], [3440, 1220], [3750, 795], [3965, 152.5]]
+
+# Where the rules take another view than the outlines. Every pair of kinematic outlines that the rules
+# say fit, and the outlines don't, needs its reason here (tests/test_gauges.py).
+differences:
+  - pair: "280>290"  # GEA16 on GEB16
+    reason: "Spain's gauging order says that GEB16 covers GEA16 (1.3.3). By its own formulas GEA16 may stick out further in curves around 3700 mm, so this fit rests on the order's statement, not on the outline."
+
+# Gauges without an outline, by reason. The ones rule:gaugingProfile treats as lower parts only, and
+# ERATV's names for an upper and a lower part together, are found from the rule.
+missing:
+  - reason: Only defined in EN 15273 (the 2013 or the 2009 edition), a paid standard
+    ids: ["90", "100", "110", "130", "140", "150", "190", "200", "50", "400", "410", "210", "420", "220", "230"]
+  - reason: The free source (Decision 2006/861/EC) shows an older outline than EN 15273 does now
+    ids: ["80"]
+  - reason: In the infrastructure manager's network statement, which we have not been able to open
+    ids: ["419"]
+  - reason: The TSI infrastructure leaves the drawing open (Appendix O)
+    ids: ["310", "320", "330"]
+  - reason: Lines are missing in the figure of the free source (Decision 2006/861/EC, Fig. C29)
+    ids: ["eratv/gb-m6"]
+  - reason: Only defined in a UIC leaflet, a paid document
+    ids: ["eratv/uic-505-1", "eratv/uic-505-1-excluding-doorsteps", "eratv/per-altesse-less-3250-mm-rispetta-uic-505-1", "eratv/per-altesse-greater-3250-mm-previsto-505-1"]
+  - reason: We know no published definition
+    ids: rest

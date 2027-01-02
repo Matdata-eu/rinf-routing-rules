@@ -6,6 +6,10 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Added
+- Rules explorer: **Compare gauges** (`/gauges`) draws one loading gauge over another, on straight track and in curves, and shows
+  whether the gauging rule agrees. 24 gauges have an outline, all from sources that are published free of charge.
+
 ### Changed
 - The gauging rule was checked against EN 15273, the INF TSI and Spain's and Switzerland's gauging regulations for every profile in
   ERA's list. New fits: what fits GB also fits PTb and GEB16, GC fits PTc, GEC16, GE14 and S, G1 fits GHE16, GB2 and DE3 fit

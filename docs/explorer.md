@@ -9,6 +9,7 @@ rule compiles to for that train, and the SHACL report on the tracks.
 | `/` | Try a train: a route on five made-up tracks |
 | `/one-rule` | One rule at a time: a small table for four rules |
 | `/all-rules` | Every rule with one example that fits and one that does not. `/all-rules#<key>` has the rule's table, its special cases and, in SHACL mode, the shape TripleTrail checked |
+| `/gauges` | Compare gauges: one loading gauge drawn over another, on straight track and in curves, next to what the gauging rule says. `/gauges?vehicle=GB&track=EBV2&curve=250` opens one comparison |
 | `/how-it-works` | From a rule to a level |
 | `/ns`, `/rules` | The terms, for the w3id.org identifiers |
 
@@ -18,6 +19,7 @@ rule compiles to for that train, and the SHACL report on the tracks.
 | [`scripts/explorer.py`](../scripts/explorer.py) | The build: writes the pages, `sitemap.xml` and `data/*.js` from `rules/rules.ttl`, `ontology/` and `rules/tests/` |
 | [`scripts/examples.py`](../scripts/examples.py) | The trains and tracks of the All rules tables, and the test cases in words |
 | [`scripts/checker.py`](../scripts/checker.py) | The result of one rule for one train on one track |
+| [`scripts/gauges.py`](../scripts/gauges.py), [`scripts/gauge_outlines.yaml`](../scripts/gauge_outlines.yaml) | The outlines of the gauges, and how one compares with another |
 
 ```sh
 pip install -r requirements.txt
@@ -61,6 +63,14 @@ wrong:
   compiles them into one shape.
 - The build stops when a result differs from `EXPECT` in the script, so a rule change that
   changes an example is noticed in CI rather than on the site.
+
+## The outlines of the gauges
+
+`scripts/gauge_outlines.yaml` holds the outlines, each with its source. Only take one from a source that is
+published free of charge, such as a law or an infrastructure manager's rules. **Never from EN 15273 or a UIC leaflet**:
+those are paid documents and this repository is public. A gauge without an outline is listed on the page with the
+reason. `tests/test_gauges.py` fails when the rule says that a gauge fits and its outline does not, unless
+`differences` gives the reason.
 
 ## Hosting: Cloudflare Pages
 
