@@ -1,0 +1,51 @@
+<!-- title: Compare loading gauges · ViaFerra rules explorer -->
+<!-- menu: Compare gauges -->
+<!-- description: Draw two loading gauges over each other, on straight track and in curves, and see whether one fits in the other and what the rule says. -->
+<!-- scripts: data/gauges.js site.js gauges.js -->
+  <section class="block" id="compare">
+    <div class="wrap">
+      <header>
+        <h1>Compare loading gauges</h1>
+        <p>Put the gauge a vehicle is built to over the gauge of a track, and check by eye whether the gauging rule is right. In a curve a gauge lets a vehicle stick out further, and not every gauge by as much, so look at the curves too.</p>
+      </header>
+      <div class="gauge-tool">
+        <form class="card builder" id="gauge-form">
+          <p><label for="vehicle">Vehicle built to</label><select id="vehicle"></select></p>
+          <p><label for="track">Track with gauge</label><select id="track"></select></p>
+          <p><button type="button" class="btn btn-plain" id="swap">Swap the two</button></p>
+          <fieldset><legend>Track</legend><div class="tabs" id="radius"></div></fieldset>
+          <fieldset><legend>Drawing</legend><div class="tabs" id="zoom"></div></fieldset>
+        </form>
+        <div class="card gauge-drawing">
+          <div id="drawing"></div>
+          <ul class="legend"><li><i class="v"></i><span id="legend-v"></span></li><li><i class="t"></i><span id="legend-t"></span></li><li><i class="out"></i>Sticks out</li></ul>
+        </div>
+        <div class="card detail" id="verdict" aria-live="polite"></div>
+      </div>
+      <details class="card detail" id="numbers"><summary>The numbers, per height</summary><div class="matrix" id="widths"></div></details>
+      <div class="tech"><div class="tech-grid" id="turtle"></div></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <header>
+        <h2>All pairs at once</h2>
+        <p>Every gauge with a kinematic reference profile against every other, over all the curves above. Click a cell to draw it.</p>
+      </header>
+      <ul class="legend" id="grid-legend"></ul>
+      <div class="card matrix gauge-grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <header>
+        <h2>Gauges without an outline</h2>
+        <p>The outlines here come from laws and rules that are published free of charge. The standard EN 15273 and the UIC leaflets are not, so a gauge that only they define has no drawing.</p>
+      </header>
+      <dl class="card detail missing" id="missing"></dl>
+      <h3 style="margin-top:24px">What is compared</h3>
+      <p>The outline from 400 mm above the rail, as in the rule: the parts below have profiles of their own. The track gauge has its own rule too. A comparison of outlines is not a gauging calculation: two gauges can also differ in how much a vehicle may sway.</p>
+    </div>
+  </section>

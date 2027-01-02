@@ -32,6 +32,7 @@ from rdflib.collection import Collection
 from rdflib.namespace import RDF, RDFS, SH, SKOS
 
 import examples
+import gauges
 import term_pages
 from checker import Checker
 
@@ -654,7 +655,7 @@ def verify(mats: list[dict], demo: dict) -> None:
 
 # --- the pages --------------------------------------------------------------------------------
 
-PAGES = ("index", "one-rule", "all-rules", "how-it-works")  # in the order of the menu
+PAGES = ("index", "one-rule", "all-rules", "gauges", "how-it-works")  # in the order of the menu
 SITE = "https://rules.viaferra.eu/"
 
 
@@ -700,6 +701,7 @@ def main(out: Path, accept: bool = False) -> None:
         "try": {**common, "demo": demo, "compileQuery": COMPILE.replace("KEY", "energySupplySystem")},
         "one-rule": {**common, "matrices": mats},
         "all-rules": {**common, "rules": rules},
+        "gauges": {**common, **gauges.page(RULES, ERA_LABELS, label), "turtle": snippets()["gaugingProfile"]},
     }
     (out / "data").mkdir()
     for name, content in data.items():
