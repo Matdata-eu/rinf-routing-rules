@@ -6,6 +6,10 @@ Atlas vendor a tag.
 
 ## Unreleased
 
+### Changed
+- A vehicle built to GB or G2, and so also to G1 or GA, fits tracks with the Czech gauging profile GCZ3. Before, nothing but GCZ3 itself fitted
+  there. Source: Správa železnic's network statement 2027 (viaferra#770).
+
 ## [1.6.0] - 2026-12-29
 
 ### Added

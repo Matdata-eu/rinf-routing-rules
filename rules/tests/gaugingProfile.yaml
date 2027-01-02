@@ -73,6 +73,31 @@ cases:
     track: |
       <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/30> .
     train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/350"]}
+  - expect: pass
+    why: Czechia's GCZ3 takes GB (viaferra#770)
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/419> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/20"]}
+  - expect: pass
+    why: it takes G2 too
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/419> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/60"]}
+  - expect: pass
+    why: and G1, which fits GB
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/419> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/40"]}
+  - expect: fail
+    why: GC does not fit GCZ3
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/419> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/30"]}
+  - expect: fail
+    why: nor does DE3, which the Czech network statement only calls smaller
+    track: |
+      <urn:track> era:gaugingProfile <http://data.europa.eu/949/concepts/gaugings/419> .
+    train: {"gaugingProfile": ["http://data.europa.eu/949/concepts/gaugings/50"]}
   - expect: not_checked
     why: the train has no value
     track: |
